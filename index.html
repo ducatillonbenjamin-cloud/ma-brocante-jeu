@@ -21,6 +21,66 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 button.wood{background:var(--wood)}button.gold{background:var(--gold);color:#2e2a27}button.ghost{background:transparent;color:var(--wood);box-shadow:none;border:2px solid #d9d3c8}
 .hide{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* ---- Aventure ---- */
+.avhome{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.avplace{position:relative;display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:2px;padding:0 0 10px;border-radius:16px;overflow:hidden;background:#fff;color:var(--ink);box-shadow:0 3px 0 #e7e2d9,0 8px 18px rgba(46,42,39,.08);min-height:0;font-weight:400}
+.avplace i{display:block;width:100%;aspect-ratio:4/3;background:center/cover no-repeat;margin-bottom:6px}
+.avplace .pn{font:800 14.5px/1.2 Nunito,sans-serif;padding:0 10px;color:var(--wood2)}
+.avplace .pd{font-size:12.5px;line-height:1.3;color:var(--soft);padding:0 10px}
+.avplace .pm{font-size:11px;font-weight:800;letter-spacing:.02em;text-transform:uppercase;color:var(--wood);padding:2px 10px 0}
+.avplace.lock{opacity:.62}.avplace.lock i{filter:grayscale(1) brightness(.75)}
+.avplace.hot{outline:3px solid var(--gold);animation:avglow 1.6s ease-in-out infinite}
+@keyframes avglow{50%{box-shadow:0 0 0 6px rgba(242,179,61,.35),0 8px 18px rgba(46,42,39,.08)}}
+.avbook{display:flex;gap:10px;align-items:center;text-align:left;width:100%;background:#fff8e6;border:1px dashed #c99a3a;color:var(--ink);border-radius:14px;padding:8px 12px;margin:4px 0 2px;font-weight:400;box-shadow:none}
+.avbook>span:first-child{font-size:28px}.avbook small{color:var(--soft);font-size:12.5px}
+.avscene{touch-action:none;user-select:none;-webkit-user-select:none}
+.avback{position:absolute;left:8px;top:8px;z-index:6;min-height:32px;padding:4px 12px;font-size:13px;border-radius:20px;background:rgba(255,255,255,.92);color:var(--wood2);box-shadow:0 2px 6px rgba(0,0,0,.15)}
+.avspot{position:absolute;background:transparent;box-shadow:none;border-radius:40%;padding:0;min-height:0;border:2px dashed rgba(255,255,255,.0);animation:avhint 2.4s ease-in-out infinite}
+@keyframes avhint{50%{border-color:rgba(255,248,220,.75);background:rgba(255,248,220,.12)}}
+.avspot.lift{animation:avlift .6s forwards}
+@keyframes avlift{40%{transform:translateY(-8%) scale(1.05);background:rgba(255,255,255,.55)}100%{transform:translateY(-2%);background:rgba(255,255,255,0);border-color:transparent}}
+.avspot.malle.hot{border-color:var(--gold);animation:avglow 1.4s infinite}
+.avpop{position:absolute;width:22%;transform:translate(-50%,-50%) scale(.3);z-index:5;filter:drop-shadow(0 6px 10px rgba(0,0,0,.4));animation:avpop .8s cubic-bezier(.2,1.4,.4,1) forwards;pointer-events:none}
+@keyframes avpop{to{transform:translate(-50%,-80%) scale(1)}}
+.avfloat{position:absolute;z-index:8;transform:translate(-50%,-110%);background:rgba(46,42,39,.92);color:#fff;font-size:12.5px;line-height:1.3;padding:6px 10px;border-radius:10px;max-width:70%;text-align:center;pointer-events:none;animation:avfl 2.6s forwards}
+@keyframes avfl{0%{opacity:0;margin-top:8px}10%,80%{opacity:1;margin-top:0}100%{opacity:0;margin-top:-10px}}
+.avcode{font:800 34px/1 Fraunces,Georgia,serif;letter-spacing:.2em;text-align:center;margin:10px 0;color:var(--wood2)}
+.avcode.bad{animation:avshake .4s;color:var(--red)}@keyframes avshake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.avpad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:260px;margin:0 auto 8px}.avpad button{min-height:46px;font-size:20px;background:#f3efe8;color:var(--ink);box-shadow:0 2px 0 #ddd6ca}
+.avstand{position:absolute;width:27%;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px;background:rgba(255,255,255,.93);border-radius:14px;color:var(--ink);box-shadow:0 6px 14px rgba(0,0,0,.18);min-height:0;font-weight:400}
+.avstand img{width:56%;aspect-ratio:1;object-fit:contain}.avstand small{font-size:11px;color:var(--soft)}.avstand b{font-size:11px;line-height:1.15;text-align:center;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.avstand em{font-style:normal;font-weight:800;font-size:13px;color:var(--wood2)}
+.avstand .avmap{font-size:40px;line-height:1.3}
+.avhaggle,.avauction{position:absolute;inset:auto 4% 4% 4%;z-index:7;background:rgba(255,255,255,.97);border-radius:16px;padding:12px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.hgwho{font-size:15px}.hgsay{font:italic 15px Georgia,serif;margin:4px 0 8px;color:#3b2a52}
+.hgbar{position:relative;height:16px;border-radius:99px;background:linear-gradient(90deg,#f0b6a6,#f7e3a8 30%,#f7e3a8 70%,#f0b6a6);margin:6px 0}
+.hgz{position:absolute;top:0;bottom:0;background:var(--sage);border-radius:99px;opacity:.9}.hgn{position:absolute;top:-5px;width:4px;height:26px;background:var(--ink);border-radius:3px;transform:translateX(-50%)}
+.hgbtns{display:flex;gap:6px;flex-wrap:wrap}.hgbtns button{flex:1;min-height:40px;font-size:13.5px;padding:4px 8px}
+.avdark{position:absolute;inset:0;z-index:3;pointer-events:none}
+.avhid{position:absolute;width:13%;transform:translate(-50%,-50%);background:none;box-shadow:none;padding:0;min-height:0;pointer-events:none;z-index:2}
+.avhid img{width:100%;filter:sepia(.25) brightness(.9)}.avhid .avkey{font-size:26px;filter:sepia(.6)}
+.avhid.got{z-index:5;animation:avgot .6s}@keyframes avgot{50%{transform:translate(-50%,-50%) scale(1.4)}}
+.avbat{position:absolute;right:8px;top:8px;z-index:6;background:rgba(255,255,255,.9);border-radius:12px;padding:3px 8px;font-size:12px;display:flex;gap:4px;align-items:center}.avbat i{display:block;width:44px;height:8px;border-radius:4px;background:var(--sage);max-width:44px}
+.avlist{position:absolute;left:50%;bottom:6px;transform:translateX(-50%);z-index:6;display:flex;gap:6px;background:rgba(255,255,255,.93);padding:5px 10px;border-radius:14px;box-shadow:0 4px 10px rgba(0,0,0,.15)}
+.avlist span{font-size:22px;opacity:.95}.avlist span.ok{opacity:.3;text-decoration:line-through}
+.avtiny{position:absolute;font-size:clamp(14px,4.2vw,21px);background:none;box-shadow:none;padding:4px;min-height:0;filter:sepia(.35) saturate(.85) drop-shadow(0 1px 1px rgba(0,0,0,.35));opacity:.9;z-index:2}
+.avtiny.got{animation:avfound .7s forwards}@keyframes avfound{50%{transform:translate(-50%,-50%) scale(1.8)}100%{opacity:0;transform:translate(-50%,-50%) scale(.5)}}
+.avgauge{position:absolute;left:8px;right:8px;top:46px;z-index:6;display:flex;gap:8px;align-items:center;background:rgba(255,255,255,.92);border-radius:12px;padding:4px 10px;font-size:13px}
+.avgauge i{flex:1;height:10px;border-radius:5px;background:#dfe9f2;overflow:hidden}.avgauge u{display:block;height:100%;width:0;background:linear-gradient(90deg,#7fb5d9,#f2b33d,#d9573c);transition:width .15s}
+.avring{position:absolute;width:12%;aspect-ratio:1;border:3px solid rgba(255,255,255,.9);border-radius:50%;transform:translate(-50%,-50%);z-index:4;pointer-events:none;box-shadow:0 0 0 3px rgba(47,122,107,.5)}
+.avdig{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);z-index:6;min-height:40px;padding:4px 18px}
+.avhole{position:absolute;width:7%;aspect-ratio:1.6;border-radius:50%;background:radial-gradient(#4a3523,#7a5a3a 60%,transparent 70%);transform:translate(-50%,-50%);z-index:3}
+.aulot{display:flex;gap:10px;align-items:center}.aulot img{width:56px;height:56px;object-fit:contain}.aulot small{color:var(--soft)}.aulot b{display:block;font-size:14px}.avcoffret{font-size:38px}
+.auprice{font:800 26px Fraunces,serif;color:var(--wood2);margin:4px 0}.auprice small{font:600 13px Nunito,sans-serif;color:var(--soft)}
+.auham{height:8px;border-radius:4px;background:#eee;overflow:hidden;margin-bottom:8px}.auham i{display:block;height:100%;width:0;background:var(--red)}
+.auwin{font:800 20px Fraunces,serif;text-align:center;padding:10px;color:var(--wood2)}.auwin small{display:block;font:400 13.5px Nunito,sans-serif;color:var(--soft);margin-top:6px}
+.aueasel{position:absolute;left:50%;top:44%;width:16%;transform:translate(-50%,-50%);z-index:2;filter:drop-shadow(0 6px 8px rgba(0,0,0,.35))}
+.avroad{height:46px;border-radius:12px;margin:0 0 10px;background:linear-gradient(#cfe6f0 55%,#8fb98a 55%,#8fb98a 70%,#8a8a8a 70%);position:relative;overflow:hidden}
+.avroad::after{content:'';position:absolute;left:0;right:0;bottom:6px;height:3px;background:repeating-linear-gradient(90deg,#fff 0 18px,transparent 18px 34px);animation:avlane .6s linear infinite}
+@keyframes avlane{to{background-position:-34px 0}}
+.avvan{position:absolute;left:40%;bottom:4px;font-size:30px;transform:scaleX(-1);animation:avbump .4s ease-in-out infinite alternate}@keyframes avbump{to{bottom:6px}}
+.avrepair{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);z-index:6}
+.avch{padding-left:20px;margin:0}.avch li{margin:0 0 8px;font-size:14.5px}.avch li.ok{color:var(--soft)}.avch li.ok b::after{content:' ✓';color:var(--sage)}.avch li.cur b{color:var(--wood2)}.avch li.lock{color:#bbb}
+.avrepair{white-space:nowrap}
 </style>
 </head>
 <body>
@@ -192,8 +252,8 @@ body.on-intro main{max-width:none;padding:0}
 #chinerScene.c4 .crate .lbl{font-size:10px;white-space:nowrap}#deliverBtn{grid-column:1/-1;background:linear-gradient(180deg,#f6d36b,#d9a12b)}#keepBtn{font-size:13px;line-height:1.25}
 </style>
 <section id="chiner" class="hide">
-  <h2>Vide-grenier du dimanche</h2>
-  <p class="sub"><span id="nbCartons">Trois</span> cartons vous attendent sur la table. Lequel prenez-vous ?</p>
+  <h2 id="chTitle">Où chiner aujourd’hui ?</h2>
+  <p class="sub" id="chSub"><span id="nbCartons" hidden>Trois</span></p>
   <div class="scene" id="chinerScene"></div>
   <div id="found" class="hide">
     <img id="foundImg" alt="">
@@ -373,7 +433,7 @@ body.big{zoom:1.12}
 .streak{display:flex;gap:6px;justify-content:center;margin:8px 0}.streak span{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#ebe6dc;font-size:13px;font-weight:800}.streak span.on{background:var(--gold)}
 </style>
 
-<script src="assets1.js?v=14"></script><script src="assets2.js?v=14"></script><script src="assets3.js?v=14"></script>
+<script src="assets1.js?v=15"></script><script src="assets2.js?v=15"></script><script src="assets3.js?v=15"></script><script src="assets4.js?v=15"></script>
 <script>
 {
 const ASSETS=window.__A;
@@ -674,9 +734,14 @@ const OBJECTS=[
   steps:[{"type": "rust", "zone": "all"}, {"type": "screw", "screws": [[318, 341], [421, 80], [441, 551]]}, {"type": "polish"}],
   fact:"Le premier timbre-poste français, le Cérès, a été mis en vente le 1er janvier 1849. Le prix d'une lettre dépendait de son poids : d'où l'utilité de la peser.",
   buyer:"Lucien, le facteur : « Ça, c'est un outil de professionnel ! »",
-  card:{"marque": "Ateliers de pesage Delplace", "modele": "« La Poste » 250 g", "annee": "vers 1900", "lieu": "Lille (Nord)", "matieres": "Laiton, fonte, ressort d'acier", "taille": "14 cm de haut", "etat": "Laiton terni, plateau faussé", "detail": "La graduation va jusqu'à 250 grammes : de quoi peser un gros paquet de lettres d'amour."}}
+  card:{"marque": "Ateliers de pesage Delplace", "modele": "« La Poste » 250 g", "annee": "vers 1900", "lieu": "Lille (Nord)", "matieres": "Laiton, fonte, ressort d'acier", "taille": "14 cm de haut", "etat": "Laiton terni, plateau faussé", "detail": "La graduation va jusqu'à 250 grammes : de quoi peser un gros paquet de lettres d'amour."}},
+ {id:"oiseau",name:"L’Oiseau d’or de la fête des Lys",draw:drawImgObj("oiseau"),price:600,found:"Terni, une aile tordue, la clé grippée… mais il est là !",
+  steps:[{"type": "rust", "zone": "all"}, {"type": "screw", "screws": [[307, 376], [305, 76], [212, 565]]}, {"type": "polish"}],
+  fact:"Dans un oiseau chanteur mécanique, ce n’est pas une boîte à musique qui chante : un petit soufflet envoie de l’air dans un sifflet, et un piston qui monte et descend dans le sifflet change la note. Ces automates ont eu un grand succès à partir de la seconde moitié du XIXe siècle, surtout en France.",
+  buyer:"Tout Saint-Chinon : « Il chante ! L’Oiseau d’or chante à nouveau ! »",
+  card:{"marque": "Maison Fauvette & Fils", "modele": "« Chanteur des Lys »", "annee": "vers 1890", "lieu": "Paris", "matieres": "Laiton doré, plumes, noyer, soufflet de peau", "taille": "28 cm de haut", "etat": "Dorure ternie, aile tordue, mécanisme grippé", "detail": "Sous le socle, une main a gravé : « Pour la fête des Lys, 1891 »."}}
 ];
-const COLL={"moulin": "cuisine", "boite": "cuisine", "marque": "cuisine", "poupee": "jouets", "cheval": "jouets", "tsf": "maison", "bassinoire": "chaleur", "lampe": "chaleur", "pyrogene": "bistrot", "attrape": "bistrot", "telephone": "maison", "accordeon": "bistrot", "couture": "lessive", "bruloir": "cuisine", "chaufferette": "chaleur", "siphon": "bistrot", "ours": "jouets", "encrier": "ecole", "gaufrier": "cuisine", "lampemine": "chaleur", "lessiveuse": "lessive", "toupie": "jouets", "phonographe": "maison", "balance": "cuisine", "moine": "chaleur", "bouteille": "bistrot", "voiture": "jouets", "plumier": "ecole", "fer": "lessive", "bougeoir": "chaleur", "broc": "lessive", "boitemusique": "maison", "baratte": "cuisine", "mouchettes": "chaleur", "briquet": "bistrot", "lanterne": "jouets", "ardoise": "ecole", "cafetiere": "cuisine", "rasoir": "lessive", "appareil": "maison", "lanternetempete": "chaleur", "stereoscope": "maison", "sonnaille": "cuisine", "oeuf": "lessive", "globe": "ecole", "machine": "maison", "boitesel": "cuisine", "barometre": "maison", "vaporisateur": "lessive", "montre": "maison", "friser": "lessive", "rabot": "metiers", "peselettre": "maison"};
+const COLL={"moulin": "cuisine", "boite": "cuisine", "marque": "cuisine", "poupee": "jouets", "cheval": "jouets", "tsf": "maison", "bassinoire": "chaleur", "lampe": "chaleur", "pyrogene": "bistrot", "attrape": "bistrot", "telephone": "maison", "accordeon": "bistrot", "couture": "lessive", "bruloir": "cuisine", "chaufferette": "chaleur", "siphon": "bistrot", "ours": "jouets", "encrier": "ecole", "gaufrier": "cuisine", "lampemine": "chaleur", "lessiveuse": "lessive", "toupie": "jouets", "phonographe": "maison", "balance": "cuisine", "moine": "chaleur", "bouteille": "bistrot", "voiture": "jouets", "plumier": "ecole", "fer": "lessive", "bougeoir": "chaleur", "broc": "lessive", "boitemusique": "maison", "baratte": "cuisine", "mouchettes": "chaleur", "briquet": "bistrot", "lanterne": "jouets", "ardoise": "ecole", "cafetiere": "cuisine", "rasoir": "lessive", "appareil": "maison", "lanternetempete": "chaleur", "stereoscope": "maison", "sonnaille": "cuisine", "oeuf": "lessive", "globe": "ecole", "machine": "maison", "boitesel": "cuisine", "barometre": "maison", "vaporisateur": "lessive", "montre": "maison", "friser": "lessive", "rabot": "metiers", "peselettre": "maison", "oiseau": "fetes"};
 const STEPINFO={
  dust:{label:'Dépoussiérer',ins:'Frottez du doigt pour enlever la poussière.',r:46,s:.8,f:1700,q:.8},
  rust:{label:'Dérouiller',ins:'Frottez fort sur le métal pour enlever la rouille.',r:34,s:.32,f:900,q:1.6},
@@ -1262,6 +1327,257 @@ $('musicBtn').onclick=()=>{audio();Music.set(!Music.on)};
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&Music.on){Music.set(false);S.music=true;save();window.__resume=1}else if(!document.hidden&&window.__resume){window.__resume=0;Music.set(true)}});
 updateTop();
 preload().then(()=>{$('introBg').style.backgroundImage=`url(${ASSETS.decor})`;applyStage(false);introDress();if(S.intro){toEtal();document.addEventListener('pointerdown',function f(){if(S.music!==false&&!Music.on)Music.set(true);document.removeEventListener('pointerdown',f)},{once:true})}else show('intro')}).catch(()=>{document.querySelector('main').insertAdjacentHTML('afterbegin','<p>Impossible de charger les illustrations. Rechargez la page.</p>')});
+/* ================= AVENTURE : Le secret d'Huguette + tournées en camionnette ================= */
+S.av=S.av||{ch:0,seen:{}};
+const AV_CH=[
+ null,
+ {t:'Le billet dans l’objet',goal:'Fouillez la cave voûtée, « là où dort la lumière ».',place:'cave'},
+ {t:'Bergamote',goal:'Réparez Bergamote, la vieille camionnette du garage (250 🪙).',place:'garage'},
+ {t:'Chez Marcelle',goal:'Partez en tournée vider la maison de Marcelle Leroux, la meilleure amie d’Huguette.',place:'debarras'},
+ {t:'La malle du grenier',goal:'Ouvrez la malle du grenier : le code est l’année où Huguette a ouvert sa boutique.',place:'grenier'},
+ {t:'L’autre moitié',goal:'Au vide-grenier, retrouvez l’autre moitié de la carte d’Huguette.',place:'vide'},
+ {t:'Sous le vieux saule',goal:'Sur les berges du Lys, cherchez sous le vieux saule avec le détecteur.',place:'riviere'},
+ {t:'Lot n° 7',goal:'À la salle des ventes, remportez le lot n° 7 avant M. Vautrin.',place:'ventes'},
+ {t:'L’Oiseau d’or',goal:'Restaurez l’Oiseau d’or à l’atelier.',place:null},
+ {t:'La fête des Lys',goal:'Le secret d’Huguette est percé. Continuez à chiner où vous voulez !',place:null}
+];
+const PLACES=[
+ {id:'cartons',n:'Les cartons du dépôt',ic:'📦',d:'Trois cartons, une surprise.',mode:'Rapide',bg:'decor',ok:()=>true},
+ {id:'grenier',n:'Le grenier d’Huguette',ic:'🕯️',d:'Soulevez les draps, ouvrez les valises.',mode:'Fouille',bg:'av_grenier',ok:()=>true},
+ {id:'vide',n:'Vide-grenier de la place',ic:'🎪',d:'Choisissez un objet et marchandez.',mode:'Marchandage',bg:'av_vide',ok:()=>(S.nres||0)>=2||S.av.ch>=1,lock:'Après 2 objets restaurés'},
+ {id:'cave',n:'La cave voûtée',ic:'🔦',d:'Dans le noir, à la lampe torche.',mode:'Lampe torche',bg:'av_cave',ok:()=>S.av.ch>=1,lock:'Suivez le carnet d’Huguette'},
+ {id:'debarras',n:'La maison de Marcelle',ic:'🏠',d:'Un débarras : retrouvez la liste d’objets.',mode:'Cherche et trouve',bg:'av_maison',trip:1,ok:()=>S.av.ch>=3,lock:'Il faut la camionnette'},
+ {id:'riviere',n:'Les berges du Lys',ic:'📡',d:'Détecteur : chaud… froid… creusez !',mode:'Détecteur',bg:'av_riviere',trip:1,ok:()=>S.av.ch>=6,lock:'Suivez le carnet d’Huguette'},
+ {id:'ventes',n:'La salle des ventes',ic:'🔨',d:'Enchérissez contre M. Vautrin.',mode:'Enchères',bg:'av_ventes',trip:1,ok:()=>S.av.ch>=7,lock:'Suivez le carnet d’Huguette'}
+];
+const FUEL=15;
+function avImg(k){return ASSETS[k]||ASSETS.decor}
+function avSave(){save();try{renderTabs(document.body.dataset.scr)}catch(e){}}
+/* ---------- tirage d'objet (commun à tous les lieux) ---------- */
+function drawPick(boost=0){
+  const unseen=ORDER.filter(id=>!S.album[id]).map(id=>OBJECTS.find(o=>o.id===id)),seen=Object.keys(S.album).length;
+  const ords=(S.orders||[]).filter(o=>S.album[o.id]),ord=ords.length&&Math.random()<.22?ords[Math.floor(Math.random()*ords.length)]:null;
+  let obj;if(ord){const b0=OBJECTS.find(o=>o.id===ord.id);obj=unseen.length?b0:varObj(b0,pickVar(b0))}else if(unseen.length)obj=unseen[0];else{const b0=pickBase();obj=varObj(b0,pickVar(b0))}
+  const pep=seen===0?false:(S.freePep?(S.freePep=false,save(),true):Math.random()<pepChance((unseen.length?.18:.35)+boost));
+  return {obj,pep}}
+function drawCandidates(n){const out=[],ids=new Set();const unseen=ORDER.filter(id=>!S.album[id]);
+  for(const id of unseen){if(out.length>=n)break;out.push(OBJECTS.find(o=>o.id===id));ids.add(id)}
+  let g=0;while(out.length<n&&g++<60){const b=pickBase();if(b.id==='oiseau'||ids.has(b.id))continue;ids.add(b.id);out.push(varObj(b,pickVar(b)))}
+  return out}
+function showFound(obj,pep,extra){pick={obj,pep};
+  $('foundImg').src=imgO(obj,pep);$('foundName').textContent=obj.name+(orderFor(obj.id)?' 📜':'');$('foundBrand').textContent=obj.card.marque+' · '+obj.card.annee;
+  $('foundRar').textContent=(pep?`✨ Pépite dorée — valeur ×${pepMult()}`:obj.vi!=null?'🎨 Coloris rare — valeur ×1,5':'Objet commun')+(orderFor(obj.id)?' · 📜 commandé !':'');$('foundRar').className='rar'+(pep?' pep':'');
+  $('foundTxt').innerHTML=(extra?extra+'<br>':'')+obj.found;$('found').classList.remove('hide');setTimeout(()=>$('found').scrollIntoView({behavior:'smooth',block:'center'}),60);
+  if(pep)chime();else tone(880,.3,'sine',.12,0,.25)}
+/* ---------- écran « Où chiner ? » ---------- */
+function chinerHome(){pick=null;$('found').classList.add('hide');$('chTitle').textContent='Où chiner aujourd’hui ?';
+  const c=S.av.ch,ch=AV_CH[c];
+  $('chSub').innerHTML=c?`<button class="avbook" id="avBook"><span>📔</span><span><b>Carnet d’Huguette · ${c<9?'Chapitre '+c:'Terminé'}</b><br><small>${ch.goal}</small></span></button>`:'Chaque lieu se fouille à sa façon. D’autres s’ouvriront en chemin…';
+  const sc=$('chinerScene');sc.className='avhome';sc.style.backgroundImage='none';
+  sc.innerHTML=PLACES.map(p=>{const ok=p.ok(),hot=ch&&ch.place===p.id;return `<button class="avplace${ok?'':' lock'}${hot?' hot':''}" data-p="${p.id}" ${ok?'':'disabled'}><i style="background-image:url(${avImg(p.bg)})"></i><span class="pn">${p.ic} ${p.n}</span><span class="pd">${ok?p.d:'🔒 '+p.lock}</span><span class="pm">${p.mode}${p.trip?` · 🚐 ${FUEL} 🪙`:''}${hot?' · 📔':''}</span></button>`}).join('')+(c===2?`<button class="avplace hot" data-p="garage"><i style="background-image:url(${avImg('av_garage')})"></i><span class="pn">🔧 Le garage</span><span class="pd">Bergamote attend sous sa bâche.</span><span class="pm">Réparation · 250 🪙 · 📔</span></button>`:'');
+  sc.querySelectorAll('.avplace').forEach(b=>b.onclick=()=>{audio();click();goPlace(b.dataset.p)});
+  if($('avBook'))$('avBook').onclick=()=>{audio();click();carnetDlg()};
+  show('chiner')}
+function goPlace(id){if(id==='garage')return garage();const p=PLACES.find(x=>x.id===id);
+  if(p.trip){if(S.coins<FUEL){toast(`⛽ Il faut ${FUEL} 🪙 d’essence pour partir en tournée.`);return}S.coins-=FUEL;save();updateTop();return roadTrip(p,trip=>openPlace(p,trip))}
+  openPlace(p,{boost:0})}
+function sceneFor(p,title,sub){$('chTitle').textContent=title||p.n;$('chSub').innerHTML=sub||p.d;const sc=$('chinerScene');sc.className='scene avscene av-'+p.id;sc.style.backgroundImage=`url(${avImg(p.bg)})`;sc.innerHTML='';
+  const back=document.createElement('button');back.className='avback';back.textContent='‹ Lieux';back.onclick=()=>{audio();click();chinerHome()};sc.appendChild(back);window.scrollTo(0,0);return sc}
+function openPlace(p,trip){pick=null;$('found').classList.add('hide');
+  ({cartons:fCartons,grenier:fGrenier,vide:fVide,cave:fCave,debarras:fDebarras,riviere:fRiviere,ventes:fVentes})[p.id](p,trip||{boost:0})}
+/* ---------- 📦 Cartons (mode d'origine) ---------- */
+function fCartons(p){const sc=sceneFor(p,'Les cartons du dépôt','Trois cartons vous attendent. Lequel prenez-vous ?');sc.classList.add('cart');
+  sc.style.backgroundImage=`url(${stageImg(stageOf())})`;
+  const NC=crates();sc.classList.toggle('c4',NC>3);sc.insertAdjacentHTML('beforeend',[...Array(NC).keys()].map(i=>`<button class="crate" data-i="${i}" style="left:${NC>3?15+i*12.3:18+i*15.5}%;${NC>3?'width:12.5%':''}" aria-label="Carton ${i+1}"><span class="tape"></span><img alt=""><span class="fl"></span><span class="fr"></span><span class="lbl">${NC>3?'n°':'Lot n°'} ${i+1}</span></button>`).join(''));
+  sc.querySelectorAll('.crate').forEach(b=>b.onclick=()=>openBox(b))}
+/* ---------- 🕯️ Grenier : draps, valises, malle à code ---------- */
+const GSPOTS=[{l:0,t:51,w:14,h:24,n:'drap'},{l:29,t:38,w:16,h:27,n:'drap'},{l:56,t:47,w:13,h:21,n:'drap'},{l:16,t:78,w:16,h:15,n:'valise'},{l:0,t:77,w:15,h:23,n:'cartons'},{l:64,t:61,w:7,h:11,n:'valise'}];
+const GJUNK=['Une chaise bancale… rien d’autre.','Une souris file entre vos pieds ! 🐭','Une pièce oubliée au fond : +3 🪙','Une photo de classe de 1958, toute jaunie.','Des pelotes de laine mitées.','Un vieil almanach de 1971.','Un nid de guêpes (vide, ouf).'];
+function fGrenier(p,trip){const sc=sceneFor(p,'Le grenier d’Huguette','Touchez les draps, les valises et les cartons pour fouiller.');
+  const spots=GSPOTS.slice().sort(()=>Math.random()-.5).slice(0,5),win=Math.floor(Math.random()*spots.length);let done=false,tries=0;
+  spots.forEach((s,i)=>{const b=document.createElement('button');b.className='avspot '+s.n;Object.assign(b.style,{left:s.l+'%',top:s.t+'%',width:s.w+'%',height:s.h+'%'});b.setAttribute('aria-label','Fouiller');
+    b.onclick=()=>{if(done||b.dataset.done)return;b.dataset.done=1;tries++;b.classList.add('lift');puffs(b);tone(260,.15,'triangle',.08,420);
+      if(i===win||tries>=4){done=true;const r=drawPick(trip.boost||0);setTimeout(()=>{popItem(sc,b,imgO(r.obj,r.pep));showFound(r.obj,r.pep,'Sous le '+(s.n==='drap'?'drap':s.n==='valise'?'couvercle de la valise':'carton')+'…')},450)}
+      else{const j=GJUNK[Math.floor(Math.random()*GJUNK.length)];if(j.includes('+3')){S.coins+=3;save();updateTop();coin()}floatTxt(sc,b,j)}};
+    sc.appendChild(b)});
+  const m=document.createElement('button');m.className='avspot malle'+(S.av.ch===4?' hot':'');Object.assign(m.style,{left:'22%',top:'55%',width:'18%',height:'16%'});m.setAttribute('aria-label','La malle');
+  m.onclick=()=>{audio();if(S.av.ch===4)return codeDlg();if(S.av.ch>4)return floatTxt(sc,m,'La malle est vide : son secret est dans votre carnet.');floatTxt(sc,m,'Une grosse malle bombée, fermée par un cadenas à 4 chiffres.')};sc.appendChild(m)}
+function popItem(sc,el,src){const r=el.getBoundingClientRect(),q=sc.getBoundingClientRect(),i=document.createElement('img');i.className='avpop';i.src=src;i.style.left=(r.left-q.left+r.width/2)+'px';i.style.top=(r.top-q.top+r.height/2)+'px';sc.appendChild(i)}
+function floatTxt(sc,el,txt){const r=el.getBoundingClientRect(),q=sc.getBoundingClientRect(),d=document.createElement('div');d.className='avfloat';d.textContent=txt;d.style.left=Math.min(Math.max(r.left-q.left+r.width/2,80),q.width-80)+'px';d.style.top=(r.top-q.top)+'px';sc.appendChild(d);setTimeout(()=>d.remove(),2600)}
+function codeDlg(){let v='';const draw=()=>{$('avCode').textContent=(v+'____').slice(0,4).split('').join(' ')};
+  letterBox(`<div class="head"><span>Le grenier</span><span>Cadenas à 4 chiffres</span></div><h3>La malle d’Huguette</h3>
+  <div class="body"><p class="hand">« Ma malle n’ouvre que pour qui connaît l’année de mes débuts. » — Huguette</p><div class="avcode" id="avCode">_ _ _ _</div>
+  <div class="avpad">${[1,2,3,4,5,6,7,8,9,'⌫',0,'OK'].map(k=>`<button data-k="${k}">${k}</button>`).join('')}</div>
+  <p class="tiny" id="avHint" style="color:#6f6a63">Indice : relisez la toute première lettre, celle du notaire.</p></div>
+  <div class="btns"><button class="ghost" id="avClose">Plus tard</button></div>`);
+  $('avClose').onclick=closeLetter;
+  document.querySelectorAll('.avpad button').forEach(b=>b.onclick=()=>{click();const k=b.dataset.k;
+    if(k==='⌫')v=v.slice(0,-1);else if(k==='OK'){if(v==='1962'){chime();buzz([30,40,30]);avAdvance(5)}else{tone(180,.3,'square',.06);$('avCode').classList.remove('bad');void $('avCode').offsetWidth;$('avCode').classList.add('bad');v=''}}else if(v.length<4)v+=k;if($('avCode'))draw()});draw()}
+/* ---------- 🎪 Vide-grenier : choix + marchandage ---------- */
+const SELLERS=[['👵','Mme Pruvost'],['🧔','Le grand Léon'],['👴','M. Delcourt'],['👩‍🦰','Sandrine'],['🧑‍🌾','Le père Morel']];
+function fVide(p,trip){const sc=sceneFor(p,'Vide-grenier de la place','Trois stands. Choisissez un objet, puis marchandez !');
+  const C=drawCandidates(3),sel=SELLERS.slice().sort(()=>Math.random()-.5);const pos=[[2,40],[36,38],[70,40]];
+  const story=S.av.ch===5,mapStand=story?1:-1;
+  C.forEach((o,i)=>{const b=document.createElement('button');b.className='avstand';b.style.left=pos[i][0]+'%';b.style.top=pos[i][1]+'%';
+    const isMap=i===mapStand,price=isMap?40:Math.max(8,Math.round(o.price*.35/5)*5);
+    b.innerHTML=isMap?`<span class="avmap">🗺️</span><b>Un bout de carte déchirée</b><small>${sel[i][0]} ${sel[i][1]}</small><em>${price} 🪙</em>`:`<img src="${imgO(o,false)}" alt=""><b>${o.name}</b><small>${sel[i][0]} ${sel[i][1]}</small><em>${price} 🪙</em>`;
+    b.onclick=()=>{audio();click();haggle(sc,isMap?null:o,price,sel[i],trip)};sc.appendChild(b)})}
+function haggle(sc,obj,price,who,trip){const ov=document.createElement('div');ov.className='avhaggle';let tries=2,cur=price,run=true,x=0,dir=1,zone=[25+Math.random()*45];zone[1]=zone[0]+16;
+  ov.innerHTML=`<div class="hgbox"><div class="hgwho">${who[0]} <b>${who[1]}</b></div><div class="hgsay" id="hgSay">« ${cur} pièces, et c’est donné ! »</div>
+  <div class="hgbar"><i class="hgz"></i><i class="hgn"></i></div><p class="tiny">Arrêtez l’aiguille dans la zone verte pour faire baisser le prix.</p>
+  <div class="hgbtns"><button class="gold" id="hgStop">Marchander ! (${tries})</button><button class="wood" id="hgBuy">Acheter ${cur} 🪙</button><button class="ghost" id="hgNo">Non merci</button></div></div>`;
+  sc.appendChild(ov);const z=ov.querySelector('.hgz'),n=ov.querySelector('.hgn');const setZ=()=>{z.style.left=zone[0]+'%';z.style.width=(zone[1]-zone[0])+'%'};setZ();
+  const upd=()=>{ov.querySelector('#hgBuy').textContent=`Acheter ${cur} 🪙`;ov.querySelector('#hgStop').textContent=tries?`Marchander ! (${tries})`:'Plus de marchandage';ov.querySelector('#hgStop').disabled=!tries};
+  (function loop(){if(!run)return;x+=dir*1.9;if(x>100||x<0){dir*=-1;x=Math.max(0,Math.min(100,x))}n.style.left=x+'%';requestAnimationFrame(loop)})();
+  ov.querySelector('#hgStop').onclick=()=>{if(!tries)return;tries--;const say=ov.querySelector('#hgSay');
+    if(x>=zone[0]&&x<=zone[1]){const cut=Math.round(cur*(x>=zone[0]+5&&x<=zone[1]-5?.3:.18));cur=Math.max(5,cur-cut);say.textContent=`« Bon… allez, ${cur} pièces, pour vous. »`;coin()}
+    else if(Math.abs(x-(zone[0]+zone[1])/2)>35){cur=Math.round(cur*1.1);say.textContent=`« Vous vous moquez de moi ? Ce sera ${cur} ! »`;tone(200,.25,'square',.05)}
+    else say.textContent='« Hmm… non, je ne bouge pas. »';
+    zone=[15+Math.random()*55];zone[1]=zone[0]+(tries?13:16);setZ();upd()};
+  ov.querySelector('#hgNo').onclick=()=>{run=false;ov.remove()};
+  ov.querySelector('#hgBuy').onclick=()=>{if(S.coins<cur){toast(`Il vous manque ${cur-S.coins} 🪙… Essayez le grenier, c’est gratuit !`);return}
+    run=false;S.coins-=cur;save();updateTop();coin();ov.remove();sc.querySelectorAll('.avstand').forEach(b=>b.disabled=true);
+    if(!obj){avAdvance(6);return}
+    const pep=Math.random()<pepChance(.22+(trip.boost||0));showFound(obj,pep,`Acheté ${cur} 🪙 à ${who[1]}.`)};upd()}
+/* ---------- 🔦 Cave : lampe torche ---------- */
+function fCave(p,trip){const story=S.av.ch===1;const sc=sceneFor(p,'La cave voûtée',story?'Il fait noir… Promenez la lampe : trouvez ce qu’Huguette a caché « là où dort la lumière ».':'Promenez la lampe torche et touchez l’objet caché.');
+  const r=drawPick(trip.boost||0);const items=[];
+  if(story)items.push({k:'key',x:86,y:48,html:'<span class="avkey">🗝️</span>'});
+  const spots=[[30,78],[52,86],[70,80],[40,62],[15,88],[62,66],[45,92]],s=spots[Math.floor(Math.random()*spots.length)];
+  items.push({k:'obj',x:s[0],y:s[1],html:`<img src="${imgO(r.obj,r.pep)}" alt="">`});
+  const dark=document.createElement('div');dark.className='avdark';sc.appendChild(dark);
+  const bat=document.createElement('div');bat.className='avbat';bat.innerHTML='🔋 <i></i>';sc.appendChild(bat);
+  let L=100,rad=17,found=0;const t0=performance.now();
+  items.forEach(it=>{const e=document.createElement('button');e.className='avhid';e.style.left=it.x+'%';e.style.top=it.y+'%';e.innerHTML=it.html;sc.insertBefore(e,dark);it.el=e});
+  let px=50,py=40;const move=e=>{const q=sc.getBoundingClientRect();px=(e.clientX-q.left)/q.width*100;py=(e.clientY-q.top)/q.height*100;paint()};
+  const paint=()=>{dark.style.background=`radial-gradient(circle at ${px}% ${py}%,transparent 0,transparent ${rad*.55}%,rgba(8,6,12,.5) ${rad*.8}%,rgba(8,6,12,.9) ${rad}%)`};paint();
+  sc.addEventListener('pointermove',move);sc.addEventListener('pointerdown',e=>{move(e);const q=sc.getBoundingClientRect();
+    items.forEach(it=>{if(it.got)return;const dx=(px-it.x)*q.width/100,dy=(py-it.y)*q.height/100;if(Math.hypot(dx,dy)<q.width*.07){it.got=true;found++;it.el.classList.add('got');chime();buzz(30);
+      if(it.k==='key'){floatTxt(sc,it.el,'Une vieille clé, avec une étiquette : « GARAGE » !');S.av.key=1;save()}
+      if(found===items.length){dark.style.transition='opacity 1s';dark.style.opacity=0;setTimeout(()=>{showFound(r.obj,r.pep,story?'Et à côté de la clé…':'Sous la lumière de la lampe…');if(story)setTimeout(()=>avAdvance(2,null,true),2200)},700)}}})});
+  (function tick(){if(!sc.isConnected||found===items.length)return;L=Math.max(0,100-(performance.now()-t0)/350);bat.querySelector('i').style.width=L+'%';rad=L>0?17:11;paint();if(L<=0&&!sc.dataset.low){sc.dataset.low=1;toast('La pile faiblit… la lumière rétrécit !')}requestAnimationFrame(tick)})()}
+/* ---------- 🏠 Débarras : cherche et trouve ---------- */
+const HID=['🔑','🧦','🕯️','🧵','👓','🧸','⏰','🥄','📷','🎩','🪀','🧷','🪡','📯'];
+function fDebarras(p,trip){const story=S.av.ch===3;const sc=sceneFor(p,'La maison de Marcelle',story?'Marcelle vous a confié ses clés. Retrouvez les objets de la liste… et ce qu’Huguette lui avait laissé.':'Retrouvez les objets de la liste cachés dans la pièce.');
+  const pool=HID.slice().sort(()=>Math.random()-.5).slice(0,story?3:4);if(story)pool.push('✉️');
+  const spots=[[8,30],[18,62],[30,44],[44,72],[56,36],[66,58],[78,28],[88,66],[26,84],[72,86],[50,52],[92,44]].sort(()=>Math.random()-.5);
+  const list=document.createElement('div');list.className='avlist';list.innerHTML=pool.map(e=>`<span data-e="${e}">${e}</span>`).join('');sc.appendChild(list);
+  let got=0;const r=drawPick((trip.boost||0)+.05);
+  pool.forEach((e,i)=>{const b=document.createElement('button');b.className='avtiny';b.textContent=e;b.style.left=spots[i][0]+'%';b.style.top=spots[i][1]+'%';b.style.transform=`translate(-50%,-50%) rotate(${Math.round(Math.random()*50-25)}deg)`;
+    b.onclick=ev=>{ev.stopPropagation();if(b.dataset.ok)return;b.dataset.ok=1;b.classList.add('got');got++;tone(700+got*120,.15,'sine',.1);list.querySelector(`[data-e="${e}"]`).classList.add('ok');
+      if(e==='✉️')floatTxt(sc,b,'Une lettre d’Huguette, adressée à Marcelle !');
+      if(got===pool.length){setTimeout(()=>{showFound(r.obj,r.pep,'Marcelle vous offre ce trésor pour vous remercier :');if(story)setTimeout(()=>avAdvance(4,null,true),2200)},500)}};sc.appendChild(b)});
+  sc.addEventListener('click',e=>{if(e.target===sc){tone(160,.12,'triangle',.05);buzz(15)}})}
+/* ---------- 📡 Berges : détecteur ---------- */
+const RJUNK=['une capsule rouillée','un vieux clou tordu','une boîte de sardines vide','une cuillère de pique-nique','un bouchon de pêche'];
+function fRiviere(p,trip){const story=S.av.ch===6;const sc=sceneFor(p,'Les berges du Lys',story?'La carte d’Huguette indique le vieux saule. Promenez le détecteur… puis creusez !':'Promenez le détecteur : plus ça bipe, plus c’est près. Puis creusez !');
+  const tx=story?16+Math.random()*12:10+Math.random()*45,ty=story?64+Math.random()*10:66+Math.random()*24;let digs=3,px=50,py=75,last=0,done=false;
+  const g=document.createElement('div');g.className='avgauge';g.innerHTML='<b id="avTemp">Froid</b><i><u></u></i><span id="avDigs">⛏️ 3</span>';sc.appendChild(g);
+  const ring=document.createElement('div');ring.className='avring';sc.appendChild(ring);
+  const dist=()=>{const q=sc.getBoundingClientRect();return Math.hypot((px-tx)*q.width/100,(py-ty)*q.height/100)/q.width*100};
+  const upd=()=>{const d=dist(),h=Math.max(0,1-d/45);ring.style.left=px+'%';ring.style.top=py+'%';g.querySelector('u').style.width=Math.round(h*100)+'%';
+    $('avTemp').textContent=d<6?'🔥 Brûlant !':d<14?'Chaud':d<26?'Tiède':'Froid';const now=performance.now(),gap=120+d*18;if(now-last>gap){last=now;tone(600+h*900,.05,'square',.04)}};
+  sc.addEventListener('pointermove',e=>{if(done)return;const q=sc.getBoundingClientRect();px=(e.clientX-q.left)/q.width*100;py=(e.clientY-q.top)/q.height*100;upd()});
+  const dig=document.createElement('button');dig.className='gold avdig';dig.textContent='⛏️ Creuser ici';sc.appendChild(dig);
+  sc.addEventListener('pointerdown',e=>{if(e.target===dig||done)return;const q=sc.getBoundingClientRect();px=(e.clientX-q.left)/q.width*100;py=(e.clientY-q.top)/q.height*100;upd()});
+  dig.onclick=ev=>{ev.stopPropagation();if(done)return;audio();const d=dist();const hole=document.createElement('span');hole.className='avhole';hole.style.left=px+'%';hole.style.top=py+'%';sc.appendChild(hole);tone(140,.2,'triangle',.1,90);
+    if(d<8||digs<=1){done=true;const r=drawPick((trip.boost||0)+(d<8?.08:0));if(d>=8){floatTxt(sc,ring,'Moustache gratte la terre juste à côté… Bravo, Moustache !')}
+      setTimeout(()=>{if(story){floatTxt(sc,ring,'Une boîte en fer ! Dedans : un reçu de la salle des ventes, « lot n° 7 ».')}showFound(r.obj,r.pep,story?'Et dans la boîte en fer, il y avait aussi…':'Dans le trou, vous trouvez…');if(story)setTimeout(()=>avAdvance(7,null,true),2400)},600)}
+    else{digs--;$('avDigs').textContent='⛏️ '+digs;floatTxt(sc,ring,'Rien que '+RJUNK[Math.floor(Math.random()*RJUNK.length)]+'…')}};upd()}
+/* ---------- 🔨 Salle des ventes : enchères ---------- */
+function fVentes(p,trip){const story=S.av.ch===7;const sc=sceneFor(p,'La salle des ventes',story?'Lot n° 7 : un coffret scellé « succession Vasseur ». M. Vautrin est au premier rang…':'Levez la main avant que le marteau ne tombe !');
+  let obj,pep;if(story){obj=OBJECTS.find(o=>o.id==='oiseau');pep=false}else{const r=drawPick((trip.boost||0)+.15);obj=r.obj;pep=r.pep}
+  const start=story?120:Math.max(10,Math.round(obj.price*.3/5)*5),step=story?20:Math.max(5,Math.round(obj.price*.08/5)*5);
+  const rivals=[{n:'M. Vautrin',e:'🕴️',max:story?300:Math.round(start*(1.3+Math.random()*.9))},{n:'La dame au chapeau',e:'👒',max:story?180:Math.round(start*(1.1+Math.random()*.7))}];
+  let price=start,lead=null,t=0,over=false,any=false;const HAM=3200;
+  const ov=document.createElement('div');ov.className='avauction';
+  ov.innerHTML=`<div class="aulot">${story?'<span class="avcoffret">🎁</span>':`<img src="${imgO(obj,pep)}" alt="">`}<div><small>${story?'Lot n° 7':'Lot n° '+(10+Math.floor(Math.random()*80))}</small><b>${story?'Coffret scellé, succession Vasseur':obj.name}</b></div></div>
+  <div class="auprice"><span id="auP">${price}</span> 🪙 <small id="auW">Mise à prix</small></div><div class="auham"><i id="auH"></i></div>
+  <div class="hgbtns"><button class="gold" id="auBid">✋ ${price+step} 🪙</button><button class="ghost" id="auQuit">Je laisse</button></div><p class="tiny">Vous avez ${S.coins} 🪙.</p>`;
+  sc.appendChild(ov);const H=ov.querySelector('#auH');sc.insertAdjacentHTML('beforeend',story?'<span class="aueasel" style="font-size:52px;width:auto">🎁</span>':`<img class="aueasel" src="${imgO(obj,pep)}" alt="">`);
+  const set=(who)=>{lead=who;any=true;t=performance.now();ov.querySelector('#auP').textContent=price;ov.querySelector('#auW').textContent=who?who.e+' '+who.n:'✋ Vous !';ov.querySelector('#auBid').textContent=`✋ ${price+step} 🪙`;tone(who?420:700,.1,'triangle',.08);
+    if(who)floatTxt(sc,ov.querySelector('.auprice'),who.n==='M. Vautrin'?['« Ce sera pour moi. »','« Vous n’avez pas les moyens. »','« Mon parking vous dit merci. »'][Math.floor(Math.random()*3)]:'« Hm hm. »');
+    if(!who){const nx=rivals.filter(r=>r.max>=price+step);if(nx.length){const r=nx[Math.floor(Math.random()*nx.length)];clearTimeout(ov._r);ov._r=setTimeout(()=>{if(!over&&lead===null){price+=step;set(r)}},700+Math.random()*1400)}}};
+  ov.querySelector('#auBid').onclick=()=>{if(over)return;audio();if(S.coins<price+step){toast(`Pas assez de pièces (il faut ${price+step} 🪙).`);return}price+=step;buzz(20);set(null)};
+  ov.querySelector('#auQuit').onclick=()=>{over=true;clearTimeout(ov._r);chinerHome()};
+  t=performance.now();setTimeout(()=>{if(!over&&!any)set(rivals[Math.random()<.6?0:1])},900);
+  (function loop(){if(over||!sc.isConnected)return;const k=(performance.now()-t)/HAM;H.style.width=Math.min(100,k*100)+'%';
+    if(k>=1){over=true;tone(120,.35,'square',.08);
+      if(!any){floatTxt(sc,ov,'Personne ? Le lot est retiré.');setTimeout(chinerHome,1800);return}
+      if(lead===null){S.coins-=price;save();updateTop();coin();ov.innerHTML=`<div class="auwin">🔨 Adjugé ! <b>${price} 🪙</b></div>`;
+        if(story){setTimeout(()=>avAdvance(8),900)}else setTimeout(()=>showFound(obj,pep,`Remporté aux enchères pour ${price} 🪙 !`),700)}
+      else{ov.innerHTML=`<div class="auwin">🔨 Adjugé à ${lead.e} ${lead.n}… <small>${story?'Le commissaire-priseur vous glisse : « M. Vautrin a payé avec un chèque sans provision ! Revenez, le lot sera remis en vente. »':'Ce sera pour une prochaine fois.'}</small></div>`;setTimeout(chinerHome,story?4200:2200)}
+      return}
+    requestAnimationFrame(loop)})()}
+/* ---------- 🚐 Tournée en camionnette ---------- */
+const EVENTS=[
+ {q:'Un auto-stoppeur avec un panier d’œufs vous fait signe.',a:[['Le prendre',r=>{r.boost+=.06;return 'Il connaît tous les greniers du coin : il vous donne un tuyau. ✨ Pépite plus probable !'}],['Passer',r=>'Vous filez. Bergamote ronronne.']]},
+ {q:'Un raccourci par un chemin de terre…',a:[['Tenter le raccourci',r=>{if(Math.random()<.5){S.coins=Math.max(0,S.coins-10);return 'Crevaison ! La rustine coûte 10 🪙.'}r.boost+=.05;return 'Gagné ! Vous arrivez les premiers. ✨'}],['Rester sur la route',r=>'Prudence est mère de sûreté.']]},
+ {q:'Une ferme vend des crêpes au bord de la route.',a:[['Une crêpe (5 🪙)',r=>{S.coins=Math.max(0,S.coins-5);r.boost+=.03;return 'Délicieuse. Vous voilà d’humeur à dénicher des merveilles.'}],['Non merci',r=>'Votre ventre gargouille un peu.']]},
+ {q:'Un vieux monsieur vous fait signe depuis sa grange.',a:[['S’arrêter',r=>{const g=10+Math.floor(Math.random()*15);S.coins+=g;return `Il vous revend de vieux clous de tapissier. Vous les revendrez : +${g} 🪙.`}],['Continuer',r=>'Vous lui faites un signe de la main.']]},
+ {q:'Un orage éclate sur la départementale !',a:[['Attendre sous un pont',r=>'La pluie passe. Arc-en-ciel sur les champs.'],['Foncer',r=>{if(Math.random()<.4){S.coins=Math.max(0,S.coins-8);return 'Les essuie-glaces lâchent : 8 🪙 de réparation.'}return 'Bergamote est une championne !'}]]},
+ {q:'Un troupeau de vaches traverse la route.',a:[['Klaxonner',r=>'Pouêt ! Les vaches vous regardent, pas pressées du tout.'],['Attendre patiemment',r=>{r.boost+=.03;return 'Le fermier vous remercie et vous indique une bonne adresse. ✨'}]]},
+ {q:'Moustache s’est caché dans la camionnette !',a:[['L’emmener',r=>{r.boost+=.04;return 'Moustache a du flair pour les trésors. ✨'}],['Le ramener',r=>'Petit détour… il boude sur son coussin.']]}
+];
+function roadTrip(p,then){const r={boost:0},ev=EVENTS.slice().sort(()=>Math.random()-.5).slice(0,2);let k=0;
+  const step=()=>{if(k>=ev.length){closeLetter();updateTop();save();return then(r)}const e=ev[k];
+    letterBox(`<div class="head"><span>🚐 En tournée avec Bergamote</span><span>⛽ −${FUEL} 🪙</span></div><div class="avroad"><span class="avvan">🚐</span></div>
+    <h3>Vers ${p.n.replace(/^(La |Les |Le )/,m=>m.toLowerCase())}</h3><div class="body"><p>${e.q}</p><p class="hand" id="avRes"></p></div>
+    <div class="btns">${e.a.map((a,i)=>`<button class="${i?'ghost':'gold'}" data-i="${i}">${a[0]}</button>`).join('')}</div>`);
+    document.querySelectorAll('#letter .btns button').forEach(b=>b.onclick=()=>{click();const res=e.a[+b.dataset.i][1](r);$('avRes').textContent=res;
+      document.querySelector('#letter .btns').innerHTML=`<button class="gold" id="avNext">${k+1<ev.length?'Reprendre la route':'Arriver !'}</button>`;$('avNext').onclick=()=>{k++;step()}})};
+  step()}
+/* ---------- 🔧 Garage ---------- */
+function garage(){const sc=sceneFor({id:'garage',bg:'av_garage',n:'Le garage',d:''},'Le garage d’Huguette','Sous la bâche : Bergamote, la camionnette d’Huguette. Elle a besoin d’un peu d’amour.');
+  const b=document.createElement('button');b.className='gold avrepair';b.textContent='🔧 Réparer Bergamote (250 🪙)';sc.appendChild(b);
+  b.onclick=()=>{if(S.coins<250){toast(`Il manque ${250-S.coins} 🪙. Restaurez et vendez encore quelques objets !`);return}S.coins-=250;save();updateTop();coin();confetti();avAdvance(3)}}
+/* ---------- 📔 Chapitres ---------- */
+const AV_LET={
+ 1:o=>`<div class="head"><span>Un papier jauni</span><span>caché dans un objet restauré</span></div><h3>« Là où dort la lumière »</h3>
+  <div class="body"><p>En restaurant votre objet, un petit papier plié en huit tombe sur l’établi. L’écriture penchée d’Huguette :</p>
+  <p class="hand">« Si quelqu’un trouve ce mot, c’est que mes vieux objets ont retrouvé des mains habiles. En 1987, j’ai dû cacher la plus belle pièce de la boutique pour la protéger. Je ne pouvais pas la laisser à n’importe qui. Commence par descendre là où dort la lumière… »</p>
+  <p>Là où dort la lumière ? Huguette rangeait ses vieilles lampes à pétrole… à la cave !</p></div>
+  <div class="reward"><span>🔦</span><span>Nouveau lieu : <b>la cave voûtée</b> (fouille à la lampe torche)</span></div>`,
+ 2:()=>`<div class="head"><span>Chapitre 2</span><span>La cave</span></div><h3>Bergamote</h3><div class="body"><p>La clé étiquetée « GARAGE » ouvre la vieille porte au fond de la cour. Sous une bâche poussiéreuse : une petite camionnette crème, avec « Bergamote » peint à la main sur la portière.</p>
+  <p class="hand">Une photo est coincée sous l’essuie-glace : Huguette, jeune, devant Bergamote chargée de meubles. Au dos : « Nos tournées, avec Marcelle. »</p></div>
+  <div class="reward"><span>🔧</span><span>Réparez Bergamote (250 🪙) pour partir en tournée</span></div>`,
+ 3:()=>`<div class="head"><span>Chapitre 3</span><span>Bergamote roule !</span></div><h3>« Nos tournées, avec Marcelle »</h3><div class="body"><p>Le moteur tousse, crachote… et démarre ! Bergamote est prête pour les tournées.</p><p>Au café, on vous apprend que Marcelle Leroux, la meilleure amie d’Huguette, part en maison de retraite. Elle cherche quelqu’un pour vider sa maison.</p></div>
+  <div class="reward"><span>🏠</span><span>Nouveau lieu : <b>la maison de Marcelle</b> (cherche et trouve, en tournée)</span></div>`,
+ 4:()=>`<div class="head"><span>Chapitre 4</span><span>Lettre trouvée chez Marcelle</span></div><h3>« Ma chère Marcelle »</h3><div class="body"><p class="hand">« Vautrin père veut racheter toute la place, et il lorgne sur l’Oiseau d’or, l’oiseau chanteur qui ouvrait chaque année la fête des Lys. Je l’ai mis à l’abri. Si un jour il m’arrive quelque chose, la suite est dans ma malle, au grenier. Elle n’ouvre que pour qui connaît l’année de mes débuts. »</p>
+  <p>Marcelle sourit : « L’Oiseau d’or… Depuis qu’il a disparu, il n’y a plus jamais eu de fête des Lys. »</p></div>
+  <div class="reward"><span>🔒</span><span>Ouvrez la malle du grenier (code à 4 chiffres)</span></div>`,
+ 5:()=>`<div class="head"><span>Chapitre 5</span><span>La malle s’ouvre</span></div><h3>La moitié d’une carte</h3><div class="body"><p>Clic ! Dans la malle, sous des nappes brodées : le carnet de 1987 d’Huguette, et la <b>moitié d’une carte</b> dessinée à la main. On y voit la rivière… mais l’autre moitié manque.</p>
+  <p class="hand">Dernière page du carnet : « J’ai déchiré la carte en deux. L’autre moitié est partie dans un lot du vide-grenier. Qui saura la retrouver méritera l’Oiseau. »</p></div>
+  <div class="reward"><span>🎪</span><span>Cherchez la carte déchirée au vide-grenier</span></div>`,
+ 6:()=>`<div class="head"><span>Chapitre 6</span><span>Les deux moitiés</span></div><h3>« Sous le vieux saule »</h3><div class="body"><p>Les deux moitiés s’emboîtent parfaitement. Une croix est tracée au bord du Lys, au pied du vieux saule, avec ces mots : « À l’abri de l’eau et des curieux. »</p></div>
+  <div class="reward"><span>📡</span><span>Nouveau lieu : <b>les berges du Lys</b> (détecteur, en tournée)</span></div>`,
+ 7:()=>`<div class="head"><span>Chapitre 7</span><span>La boîte en fer</span></div><h3>Lot n° 7</h3><div class="body"><p>Dans la boîte : un reçu de dépôt de la salle des ventes, daté de 1987. « Coffret scellé, lot n° 7. À ne remettre qu’à la famille Vasseur. »</p>
+  <p>Mauvaise nouvelle : après tant d’années, le coffret est mis aux enchères ce week-end… et M. Vautrin a été vu dans la salle.</p></div>
+  <div class="reward"><span>🔨</span><span>Nouveau lieu : <b>la salle des ventes</b>. Prévoyez au moins 320 🪙 !</span></div>`,
+ 8:()=>`<div class="head"><span>Chapitre 8</span><span>Le coffret</span></div><h3>L’Oiseau d’or</h3><div class="body"><p>Vous ouvrez le coffret avec précaution. Dans la ouate : un petit oiseau mécanique doré, terni, une aile tordue. L’Oiseau d’or de la fête des Lys !</p><p>Il ne chante plus… mais vous savez quoi faire.</p></div>
+  <div class="reward"><span>🛠️</span><span>Restaurez l’Oiseau d’or à l’atelier</span></div>`,
+ 9:()=>`<div class="head"><span>Épilogue</span><span>Saint-Chinon-sur-Lys</span></div><h3>La fête des Lys</h3><div class="body"><p>Sur la place pavoisée, l’Oiseau d’or chante à nouveau, pour la première fois depuis 1987. Marcelle pleure de joie, Firmin offre la tournée.</p>
+  <p>Au fond de la foule, M. Vautrin s’approche, chapeau à la main : « Ma mère dansait à cette fête… Gardez la place. Je construirai mon parking ailleurs. »</p><p class="hand">Et quelque part, on jurerait entendre Huguette rire.</p></div>
+  <div class="reward"><span>🏅</span><span>+500 🪙 · Titre : <b>Gardien de la fête des Lys</b></span></div>`
+};
+function avAdvance(n,obj,stay){S.av.ch=n;S.av.seen=S.av.seen||{};save();updateTop();
+  const html=AV_LET[n](obj);if(n===9){S.coins+=500;save();updateTop()}
+  letterBox(html+`<div class="btns"><button class="gold" id="avGo">${n===8?'À l’atelier !':n===9?'Quelle aventure !':'Noter dans le carnet'}</button></div>`);confetti();chime();
+  $('avGo').onclick=()=>{closeLetter();if(stay)return;if(n===8){const o=OBJECTS.find(x=>x.id==='oiseau');startAtelier(o,true)}else if(n===9)toEtal();else chinerHome()}}
+function carnetDlg(){const c=S.av.ch;
+  letterBox(`<div class="head"><span>📔 Le carnet d’Huguette</span><span>${Math.min(c,9)} / 9</span></div><h3>Le secret d’Huguette</h3>
+  <div class="body"><ol class="avch">${AV_CH.slice(1).map((h,i)=>{const k=i+1;return `<li class="${k<c?'ok':k===c?'cur':'lock'}"><b>${k<=c?h.t:'???'}</b>${k===c?`<br><small>${h.goal}</small>`:''}</li>`}).join('')}</ol></div>
+  <div class="btns">${c>1?'<button class="ghost" id="avRe">Relire la dernière page</button>':''}<button class="gold" id="avOk">Fermer</button></div>`);
+  $('avOk').onclick=closeLetter;if($('avRe'))$('avRe').onclick=()=>avAdvance(c)}
+/* déclencheur du chapitre 1 + Oiseau d'or */
+const _finish=finish;finish=function(){_finish();if(R&&R.obj.id==='oiseau'){$('deliverBtn').classList.remove('hide');$('deliverBtn').innerHTML='🎶 Rendre l’Oiseau d’or au village';$('sellBtn').classList.add('hide');$('keepBtn').classList.add('hide');$('teaser').classList.add('hide');$('rvTitle').textContent='L’Oiseau d’or revit !'}else{$('sellBtn').classList.remove('hide');$('keepBtn').classList.remove('hide')}};
+const _deliver=deliver;$('deliverBtn').onclick=()=>{if(R&&R.obj.id==='oiseau'){S.nres=(S.nres||0)+1;R=null;save();show('etal');toEtal();avAdvance(9);return}_deliver()};
+const _pickBase=pickBase;pickBase=function(){let b,g=0;do b=_pickBase();while(b.id==='oiseau'&&g++<20);return b};
+$('chinerBtn').onclick=()=>{audio();chinerHome()};
+
+const _afterSale=afterSale;afterSale=function(base,obj,pep){S.av.last=obj&&obj.name;return _afterSale(base,obj,pep)};
+const _toEtal=toEtal;toEtal=function(){_toEtal();if(S.notaire&&S.av.ch===0&&(S.nres||0)>=3)setTimeout(()=>{if($('story').classList.contains('hide'))avAdvance(1,{name:S.av.last||'l’objet'})},700)};
+
 }
 </script>
 </body>
