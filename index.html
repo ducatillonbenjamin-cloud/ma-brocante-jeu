@@ -361,6 +361,10 @@ main>section:not(.hide){animation:scrIn .28s ease-out}
 .lbar{width:220px;height:10px;border-radius:9px;background:rgba(255,255,255,.15);overflow:hidden;margin:0 auto}.lbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#c88a2a,#f0c968);transition:width .2s}
 #loader.out{opacity:0;pointer-events:none}
 body.big{zoom:1.12}
+.dustfx{position:absolute;inset:0;z-index:1;pointer-events:none;transition:opacity 1.2s;background:radial-gradient(circle at 20% 30%,rgba(120,100,70,.35),transparent 40%),radial-gradient(circle at 75% 60%,rgba(120,100,70,.3),transparent 45%),repeating-radial-gradient(circle at 50% 50%,rgba(90,70,45,.10) 0 2px,transparent 2px 7px);mix-blend-mode:multiply}
+.dustfx .web{position:absolute;font-size:44px;opacity:.55;filter:grayscale(1)}.dustfx .w1{top:2%;left:1%}.dustfx .w2{top:2%;right:1%;transform:scaleX(-1)}
+.warmfx{position:absolute;inset:0;z-index:1;pointer-events:none;transition:opacity 1.5s;background:radial-gradient(ellipse at 60% 35%,rgba(255,214,140,.35),transparent 60%);mix-blend-mode:soft-light}
+.scene{transition:background-image .8s}
 .ledger.compact{padding:8px 12px}.ledger.compact .acts{display:none}
 .setrow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px dashed #e7e2d9}
 .setrow small{display:block;color:#6f6a63;font-size:12.5px}
@@ -369,7 +373,7 @@ body.big{zoom:1.12}
 .streak{display:flex;gap:6px;justify-content:center;margin:8px 0}.streak span{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#ebe6dc;font-size:13px;font-weight:800}.streak span.on{background:var(--gold)}
 </style>
 
-<script src="assets1.js"></script><script src="assets2.js"></script>
+<script src="assets1.js"></script><script src="assets2.js"></script><script src="assets3.js"></script>
 <script>
 {
 const ASSETS=window.__A;
@@ -919,7 +923,7 @@ function notaire(){
   <div class="sig">Maître Delattre</div>
   <div class="btns"><button class="gold" id="takeBtn">Je reprends la boutique !</button></div>`);
   $('takeBtn').onclick=()=>{S.notaire=true;save();closeLetter();chime&&chime();toEtal()}}
-function renderLedger(){const L=$('ledger');if(!L)return;const p=S.paid||0,left=debtLeft();
+function renderLedger(){const L=$('ledger');if(!L)return;const p=S.paid||0,left=debtLeft();try{applyStage(true)}catch(e){}
   $('etalScene').classList.toggle('lit',p>=1);
   let sg=$('etalScene').querySelector('.opensign');if(!sg){sg=document.createElement('div');sg.className='opensign';sg.innerHTML='<span></span>';$('etalScene').appendChild(sg)}
   sg.classList.toggle('on',p>=2);sg.firstChild.textContent=p>=2?'OUVERT':'FERMÉ';
@@ -1147,6 +1151,16 @@ function saveDlg(){const code=btoa(unescape(encodeURIComponent(JSON.stringify(S)
   $('svLoad').onclick=()=>{try{const o=JSON.parse(decodeURIComponent(escape(atob($('svIn').value.trim()))));if(!o||typeof o.album!=='object')throw 0;S=Object.assign(S,o);save();closeLetter();toEtal();toast('💾 Partie restaurée !')}catch(e){$('svMsg').textContent='Ce code ne fonctionne pas. Vérifiez qu’il est complet.'}};
   $('svClose').onclick=closeLetter}
 
+/* ---------- La boutique qui se transforme ---------- */
+const STAGE_TXT=['','La lumière revient dans la boutique !','La boutique a fait peau neuve : plantes, fleurs et belle lumière !','Votre boutique de rêve, en fête : Saint-Chinon tout entier est fier de vous !'];
+function stageOf(){if((S.paid||0)<1)return 0;try{if(qDone('ville'))return 3;if(qDone('place'))return 2}catch(e){}return 1}
+function stageImg(n){for(let k=n;k>=0;k--){const key=k===1?'decor':'decor_s'+k;if(ASSETS[key])return ASSETS[key]}return ASSETS.decor}
+function applyStage(celebrate){const n=stageOf(),img=stageImg(n);['etalScene','chinerScene'].forEach(id=>{const e=$(id);if(e&&e.dataset.img!==String(n)){e.style.backgroundImage=`url(${img})`;e.dataset.img=n}});
+  const sc=$('etalScene');if(sc){let d=sc.querySelector('.dustfx');if(!d){d=document.createElement('div');d.className='dustfx';sc.appendChild(d)}
+   const nres=S.nres||0;d.style.opacity=n===0?Math.max(0,1-nres/6).toFixed(2):0;
+   let g=sc.querySelector('.warmfx');if(!g){g=document.createElement('div');g.className='warmfx';sc.appendChild(g)}g.style.opacity=Math.min(1,nres/40).toFixed(2)}
+  if(celebrate&&S.stage!==undefined&&n>S.stage&&STAGE_TXT[n]){setTimeout(()=>{confetti();chime();toast('✨ '+STAGE_TXT[n],3600)},900)}
+  if(S.stage!==n){S.stage=n;save()}}
 /* ---------- Confort : onglets, réglages, cadeau du jour ---------- */
 const TABSCR=['etal','chiner','ville'];
 function renderTabs(id){const T=$('tabs');if(!T)return;const vis=TABSCR.includes(id);T.classList.toggle('hide',!vis);document.body.classList.toggle('tabbed',vis);
@@ -1247,7 +1261,7 @@ const Music=(()=>{let on=false,timer=null,next=0,step=0,master=null;const BPM=11
 $('musicBtn').onclick=()=>{audio();Music.set(!Music.on)};
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&Music.on){Music.set(false);S.music=true;save();window.__resume=1}else if(!document.hidden&&window.__resume){window.__resume=0;Music.set(true)}});
 updateTop();
-preload().then(()=>{['introBg','etalScene','chinerScene'].forEach(id=>$(id).style.backgroundImage=`url(${ASSETS.decor})`);introDress();if(S.intro){toEtal();document.addEventListener('pointerdown',function f(){if(S.music!==false&&!Music.on)Music.set(true);document.removeEventListener('pointerdown',f)},{once:true})}else show('intro')}).catch(()=>{document.querySelector('main').insertAdjacentHTML('afterbegin','<p>Impossible de charger les illustrations. Rechargez la page.</p>')});
+preload().then(()=>{$('introBg').style.backgroundImage=`url(${ASSETS.decor})`;applyStage(false);introDress();if(S.intro){toEtal();document.addEventListener('pointerdown',function f(){if(S.music!==false&&!Music.on)Music.set(true);document.removeEventListener('pointerdown',f)},{once:true})}else show('intro')}).catch(()=>{document.querySelector('main').insertAdjacentHTML('afterbegin','<p>Impossible de charger les illustrations. Rechargez la page.</p>')});
 }
 </script>
 </body>
