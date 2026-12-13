@@ -60,7 +60,7 @@ button.wood{background:var(--wood)}button.gold{background:var(--gold);color:#2e2
 .avhid img{width:100%;filter:sepia(.25) brightness(.9)}.avhid .avkey{font-size:26px;filter:sepia(.6)}
 .avhid.got{z-index:5;animation:avgot .6s}@keyframes avgot{50%{transform:translate(-50%,-50%) scale(1.4)}}
 .avbat{position:absolute;right:8px;top:8px;z-index:6;background:rgba(255,255,255,.9);border-radius:12px;padding:3px 8px;font-size:12px;display:flex;gap:4px;align-items:center}.avbat i{display:block;width:44px;height:8px;border-radius:4px;background:var(--sage);max-width:44px}
-.avlist{position:absolute;left:50%;bottom:6px;transform:translateX(-50%);z-index:6;display:flex;gap:6px;background:rgba(255,255,255,.93);padding:5px 10px;border-radius:14px;box-shadow:0 4px 10px rgba(0,0,0,.15)}
+.avlist{position:absolute;left:50%;bottom:4px;transform:translateX(-50%);z-index:6;pointer-events:none;display:flex;gap:6px;background:rgba(255,255,255,.93);padding:5px 10px;border-radius:14px;box-shadow:0 4px 10px rgba(0,0,0,.15)}
 .avlist span{font-size:22px;opacity:.95}.avlist span.ok{opacity:.3;text-decoration:line-through}
 .avtiny{position:absolute;font-size:clamp(14px,4.2vw,21px);background:none;box-shadow:none;padding:4px;min-height:0;filter:sepia(.35) saturate(.85) drop-shadow(0 1px 1px rgba(0,0,0,.35));opacity:.9;z-index:2}
 .avtiny.got{animation:avfound .7s forwards}@keyframes avfound{50%{transform:translate(-50%,-50%) scale(1.8)}100%{opacity:0;transform:translate(-50%,-50%) scale(.5)}}
@@ -82,6 +82,7 @@ button.wood{background:var(--wood)}button.gold{background:var(--gold);color:#2e2
 .avch{padding-left:20px;margin:0}.avch li{margin:0 0 8px;font-size:14.5px}.avch li.ok{color:var(--soft)}.avch li.ok b::after{content:' ✓';color:var(--sage)}.avch li.cur b{color:var(--wood2)}.avch li.lock{color:#bbb}
 .avrepair{white-space:nowrap}
 .avhand{position:absolute;z-index:4;font-size:26px;transform:translate(-50%,-20%);pointer-events:none;opacity:0;filter:drop-shadow(0 0 6px rgba(255,230,150,.8))}
+.svobj{display:flex;gap:10px;align-items:center;background:#f3f7f4;border-radius:12px;padding:8px;margin-top:6px}.svobj img{width:72px;height:72px;object-fit:contain}.svobj small{color:var(--soft)}.avbook.sv{background:#eef6f2;border-color:var(--sage);margin-top:6px}
 </style>
 </head>
 <body>
@@ -434,7 +435,7 @@ body.big{zoom:1.12}
 .streak{display:flex;gap:6px;justify-content:center;margin:8px 0}.streak span{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#ebe6dc;font-size:13px;font-weight:800}.streak span.on{background:var(--gold)}
 </style>
 
-<script src="assets1.js?v=17"></script><script src="assets2.js?v=17"></script><script src="assets3.js?v=17"></script><script src="assets4.js?v=17"></script>
+<script src="assets1.js?v=18"></script><script src="assets2.js?v=18"></script><script src="assets3.js?v=18"></script><script src="assets4.js?v=18"></script>
 <script>
 {
 const ASSETS=window.__A;
@@ -880,9 +881,349 @@ const OBJECTS=[
   steps:[{"type": "rust", "zone": "all"}, {"type": "screw", "screws": [[319, 309], [108, 131], [529, 131]]}, {"type": "polish"}],
   fact:"Avant les réfrigérateurs, la glace était livrée en gros pains par le marchand de glace : on la cassait en morceaux pour remplir le seau et rafraîchir les bouteilles.",
   buyer:"Gaby, du bal musette : « Pour le champagne des grandes occasions ! »",
-  card:{"marque": "Orfèvrerie Vandamme", "modele": "« Anneaux »", "annee": "vers 1925", "lieu": "Paris", "matieres": "Métal argenté", "taille": "22 cm de haut", "etat": "Terni, petites bosses", "detail": "Les deux anses sont des anneaux tenus par des têtes de lion."}}
+  card:{"marque": "Orfèvrerie Vandamme", "modele": "« Anneaux »", "annee": "vers 1925", "lieu": "Paris", "matieres": "Métal argenté", "taille": "22 cm de haut", "etat": "Terni, petites bosses", "detail": "Les deux anses sont des anneaux tenus par des têtes de lion."}},
+ {id:"boulier",name:"Boulier compteur d’école",draw:drawImgObj("boulier"),price:55,found:"Plusieurs boules sont bloquées sur leur tringle…",
+  steps:[{"type": "dust"}, {"type": "glue", "rect": [100, 170, 217, 128]}, {"type": "color", "zone": "all"}],
+  fact:"Le boulier de classe aidait les élèves à compter : chaque rangée avait dix boules, et en les déplaçant on voyait les dizaines se former.",
+  buyer:"M. Lenoir, l’instituteur : « C'est avec lui que j'ai appris à compter à des générations d'élèves ! »",
+  card:{"marque": "Mobilier scolaire Martin-Rivière", "modele": "« Cent boules »", "annee": "vers 1910", "lieu": "Paris", "matieres": "Hêtre, tringles en fer, boules peintes", "taille": "80 cm de haut", "etat": "Boules bloquées, peinture écaillée", "detail": "Une boule rouge a été remplacée par une boule bleue, sans doute perdue."}},
+ {id:"cartable",name:"Cartable en cuir",draw:drawImgObj("cartable"),price:50,found:"Le cuir est sec et une boucle est cassée…",
+  steps:[{"type": "dust"}, {"type": "screw", "screws": [[319, 381], [550, 545], [82, 530]]}, {"type": "color", "zone": "all"}],
+  fact:"Le cartable d'écolier se portait à la main ou sur le dos : on y rangeait les cahiers, l'ardoise, le plumier et le goûter.",
+  buyer:"Les jumeaux Lefebvre : « Il est encore plus vieux que celui de papa ! »",
+  card:{"marque": "Maroquinerie Dupont", "modele": "« Certificat »", "annee": "vers 1950", "lieu": "Saint-Chinon-sur-Lys (Nord)", "matieres": "Cuir de vache, boucles en laiton", "taille": "38 cm de large", "etat": "Cuir sec, boucle cassée", "detail": "À l'intérieur du rabat, un nom est écrit à l'encre : « Paulette »."}},
+ {id:"taillecrayon",name:"Taille-crayon à manivelle",draw:drawImgObj("taillecrayon"),price:45,found:"La manivelle tourne mais rien ne taille…",
+  steps:[{"type": "rust", "zone": "all"}, {"type": "screw", "screws": [[362, 319], [86, 308], [480, 71]]}, {"type": "polish"}],
+  fact:"Le taille-crayon à manivelle se fixait sur le bureau du maître : deux petites fraises tournaient autour du crayon pour lui faire une pointe bien régulière.",
+  buyer:"M. Lenoir, l’instituteur : « La queue devant le taille-crayon, c'était tout un spectacle ! »",
+  card:{"marque": "Fonderie Wattrelos & Cie", "modele": "« Pointe fine »", "annee": "vers 1930", "lieu": "Roubaix (Nord)", "matieres": "Fonte peinte, fraises en acier", "taille": "14 cm de haut", "etat": "Fraises encrassées, peinture écaillée", "detail": "Un petit bouton règle la grosseur du crayon accepté."}},
+ {id:"equerre",name:"Équerre et rapporteur de tableau",draw:drawImgObj("equerre"),price:35,found:"Le bois est taché d'encre et une pointe est cassée…",
+  steps:[{"type": "dust"}, {"type": "glue", "rect": [68, 218, 217, 113]}, {"type": "color", "zone": "all"}],
+  fact:"Pour tracer au tableau noir, le maître utilisait de grands instruments en bois : une équerre, un rapporteur pour mesurer les angles, une règle et un compas.",
+  buyer:"M. Lenoir, l’instituteur : « Il manquait juste ça à ma classe ! »",
+  card:{"marque": "Mobilier scolaire Martin-Rivière", "modele": "« Tableau »", "annee": "vers 1920", "lieu": "Paris", "matieres": "Hêtre, graduations peintes", "taille": "Équerre 60 cm", "etat": "Taché d’encre, coin cassé", "detail": "Une poignée en bois est vissée au milieu pour bien la tenir contre le tableau."}},
+ {id:"microscope",name:"Microscope de laiton",draw:drawImgObj("microscope"),price:110,found:"Le laiton est noir et la vis de réglage est bloquée…",
+  steps:[{"type": "rust", "zone": "all"}, {"type": "screw", "screws": [[291, 377], [218, 73], [458, 557]]}, {"type": "polish"}],
+  fact:"Le petit miroir sous le microscope renvoie la lumière du jour à travers la lame de verre : on éclairait ainsi l'échantillon par en dessous, sans électricité.",
+  buyer:"Le docteur Morel : « Mon premier microscope de collégien ressemblait exactement à celui-ci. »",
+  card:{"marque": "Optique Vasseur & Cie", "modele": "« Collège »", "annee": "vers 1900", "lieu": "Paris", "matieres": "Laiton, fonte noire, verre", "taille": "30 cm de haut", "etat": "Laiton noirci, mise au point grippée", "detail": "Dans le tiroir du socle, deux lames de verre avec une aile de mouche."}},
+ {id:"cloche",name:"Cloche d’école",draw:drawImgObj("cloche"),price:45,found:"Le battant est rouillé et ne sonne plus qu'un « clonc »…",
+  steps:[{"type": "rust", "zone": "all"}, {"type": "screw", "screws": [[330, 412], [468, 72], [394, 240]]}, {"type": "polish"}],
+  fact:"Avant la sonnerie électrique, le maître ou un élève agitait la cloche à main pour annoncer l'entrée en classe et la fin de la récréation.",
+  buyer:"M. Lenoir, l’instituteur : « Le son de la récré ! Les enfants vont adorer. »",
+  card:{"marque": "Fonderie de cloches Lemoine", "modele": "« Récré »", "annee": "vers 1920", "lieu": "Douai (Nord)", "matieres": "Bronze, manche en bois tourné", "taille": "25 cm de haut", "etat": "Bronze terni, battant rouillé", "detail": "Sur le bronze, une petite étoile en relief sous le manche."}},
+ {id:"plumes",name:"Boîte de plumes d’écolier",draw:drawImgObj("plumes"),price:25,found:"Les plumes sont rouillées et collées entre elles…",
+  steps:[{"type": "rust", "zone": "all"}, {"type": "screw", "screws": [[270, 385], [475, 480], [81, 276]]}, {"type": "polish"}],
+  fact:"Les élèves écrivaient avec une plume en acier fixée sur un porte-plume en bois : il fallait la tremper dans l'encrier toutes les trois ou quatre lignes.",
+  buyer:"M. Lenoir, l’instituteur : « Pleins et déliés, les enfants, pleins et déliés ! »",
+  card:{"marque": "Plumes Caudron", "modele": "boîte de 144", "annee": "vers 1930", "lieu": "Boulogne-sur-Mer (Pas-de-Calais)", "matieres": "Fer-blanc, plumes en acier, porte-plume en bois", "taille": "10 cm de long", "etat": "Plumes rouillées", "detail": "Une plume a la pointe tordue : sans doute un élève trop appliqué."}},
+ {id:"compastableau",name:"Compas de tableau",draw:drawImgObj("compastableau"),price:35,found:"La charnière est raide et le porte-craie est vide…",
+  steps:[{"type": "dust"}, {"type": "glue", "rect": [214, 138, 162, 161]}, {"type": "color", "zone": "all"}],
+  fact:"Le grand compas de tableau avait une pointe d'un côté et une pince à craie de l'autre : le maître pouvait tracer de grands cercles parfaits devant toute la classe.",
+  buyer:"M. Lenoir, l’instituteur : « Enfin un cercle bien rond au tableau ! »",
+  card:{"marque": "Mobilier scolaire Martin-Rivière", "modele": "« Tableau »", "annee": "vers 1920", "lieu": "Paris", "matieres": "Hêtre, pointe en acier", "taille": "50 cm", "etat": "Charnière raide", "detail": "La pointe est protégée par un petit bouchon de liège."}},
+ {id:"bilboquet",name:"Bilboquet",draw:drawImgObj("bilboquet"),price:25,found:"La ficelle est cassée et la boule a roulé au fond du carton…",
+  steps:[{"type": "dust"}, {"type": "glue", "rect": [140, 313, 217, 150]}, {"type": "color", "zone": "all"}],
+  fact:"Le jeu consiste à lancer la boule, reliée au manche par une ficelle, et à la rattraper sur la pointe ou dans la coupelle.",
+  buyer:"Les jumeaux Lefebvre : « Le premier qui l'attrape sur la pointe a gagné ! »",
+  card:{"marque": "Jouets Dumont", "modele": "« Adresse »", "annee": "vers 1930", "lieu": "Moirans-en-Montagne (Jura)", "matieres": "Hêtre tourné verni, ficelle", "taille": "20 cm", "etat": "Ficelle cassée, vernis usé", "detail": "Le trou de la boule est un peu élargi : il a beaucoup servi."}},
+ {id:"poupeechiffon",name:"Poupée de chiffon",draw:drawImgObj("poupeechiffon"),price:35,found:"Un bras est décousu et la laine des cheveux est mitée…",
+  steps:[{"type": "dust"}, {"type": "screw", "screws": [[319, 293], [208, 552], [314, 72]]}, {"type": "color", "zone": "all"}],
+  fact:"Les poupées de chiffon étaient souvent cousues à la maison avec des chutes de tissu : on leur brodait un visage et on leur faisait des cheveux en laine.",
+  buyer:"La petite Lucie : « Elle s'appellera Pâquerette ! »",
+  card:{"marque": "faite main", "modele": "sans nom", "annee": "vers 1940", "lieu": "Saint-Chinon-sur-Lys (Nord)", "matieres": "Coton imprimé, laine, fil à broder", "taille": "35 cm", "etat": "Bras décousu, laine mitée", "detail": "Sous la robe, un petit mouchoir brodé « J » est cousu comme un jupon."}},
+ {id:"diabolo",name:"Diabolo",draw:drawImgObj("diabolo"),price:30,found:"Les baguettes ont perdu leur ficelle…",
+  steps:[{"type": "dust"}, {"type": "screw", "screws": [[242, 335], [506, 469], [151, 569]]}, {"type": "color", "zone": "all"}],
+  fact:"On fait tourner le diabolo sur une ficelle tendue entre deux baguettes, puis on le lance en l'air pour le rattraper.",
+  buyer:"Les jumeaux Lefebvre : « Regarde, je le lance jusqu'au toit ! »",
+  card:{"marque": "Jouets Dumont", "modele": "« Toupie volante »", "annee": "vers 1910", "lieu": "Moirans-en-Montagne (Jura)", "matieres": "Bois, métal, ficelle", "taille": "12 cm", "etat": "Ficelle manquante", "detail": "Les deux coupelles sont cerclées de laiton pour mieux résister aux chutes."}},
+ {id:"cerceau",name:"Cerceau et son bâton",draw:drawImgObj("cerceau"),price:25,found:"Le cerceau est voilé et le bâton a disparu… non, le voilà !",
+  steps:[{"type": "dust"}, {"type": "glue", "rect": [101, 58, 210, 161]}, {"type": "color", "zone": "all"}],
+  fact:"Les enfants faisaient rouler le cerceau en le poussant avec un petit bâton, en courant derrière lui dans les rues et les jardins publics.",
+  buyer:"La petite Lucie : « Je vais faire le tour de la place sans le faire tomber ! »",
+  card:{"marque": "Boissellerie Leleu", "modele": "« Rouli »", "annee": "vers 1920", "lieu": "Saint-Chinon-sur-Lys (Nord)", "matieres": "Bois cintré, bâton en hêtre", "taille": "60 cm de diamètre", "etat": "Voilé, peinture écaillée", "detail": "Le bois est cintré à la vapeur et tenu par trois petits clous."}},
+ {id:"train",name:"Locomotive mécanique",draw:drawImgObj("train"),price:90,found:"Le ressort est bloqué et une roue manque…",
+  steps:[{"type": "rust", "zone": "all"}, {"type": "screw", "screws": [[314, 423], [555, 534], [90, 308]]}, {"type": "polish"}],
+  fact:"Les trains mécaniques avançaient grâce à un ressort qu'on remontait avec une clé : en se détendant, il faisait tourner les roues.",
+  buyer:"Le chef de gare : « Celle-là, je la mets dans la vitrine de la gare ! »",
+  card:{"marque": "Jouets mécaniques Beaulieu", "modele": "« Express » série 0", "annee": "vers 1930", "lieu": "Paris", "matieres": "Tôle lithographiée, mécanisme à ressort", "taille": "25 cm de long", "etat": "Ressort bloqué, roue manquante", "detail": "La clé de remontage est toujours attachée au tender par une ficelle."}},
+ {id:"soldats",name:"Soldats de plomb",draw:drawImgObj("soldats"),price:55,found:"La peinture est écaillée et un soldat a perdu son fusil…",
+  steps:[{"type": "rust", "zone": "all"}, {"type": "screw", "screws": [[360, 452], [119, 269], [82, 568]]}, {"type": "polish"}],
+  fact:"Les soldats de plomb se collectionnaient et se peignaient à la main. Les enfants rejouaient des batailles sur le tapis du salon.",
+  buyer:"M. Lenoir, l’instituteur : « Pour ma leçon d'histoire, c'est parfait ! »",
+  card:{"marque": "Figurines Lefort", "modele": "« Grenadiers »", "annee": "vers 1910", "lieu": "Paris", "matieres": "Alliage de plomb peint", "taille": "6 cm de haut", "etat": "Peinture écaillée", "detail": "Sous un socle, quelqu'un a gratté un petit « 1 » : le chef de la troupe."}},
+ {id:"kaleidoscope",name:"Kaléidoscope",draw:drawImgObj("kaleidoscope"),price:35,found:"Un des bouchons est perdu et les perles s'échappent…",
+  steps:[{"type": "dust"}, {"type": "screw", "screws": [[315, 447], [562, 386], [79, 509]]}, {"type": "color", "zone": "all"}],
+  fact:"Dans le tube du kaléidoscope, des miroirs placés en triangle reflètent des morceaux de verre colorés : en tournant le tube, on voit apparaître des rosaces toujours différentes.",
+  buyer:"La petite Lucie : « Oh ! On dirait des vitraux d'église ! »",
+  card:{"marque": "Optique Vasseur & Cie", "modele": "« Rosace »", "annee": "vers 1900", "lieu": "Paris", "matieres": "Carton, papier marbré, laiton, miroirs, verre", "taille": "25 cm de long", "etat": "Bouchon manquant", "detail": "Il reste douze petits morceaux de verre coloré dans la chambre du fond."}},
+ {id:"quilles",name:"Jeu de quilles",draw:drawImgObj("quilles"),price:45,found:"Il manque une quille et les boules sont fendues…",
+  steps:[{"type": "dust"}, {"type": "glue", "rect": [84, 284, 217, 156]}, {"type": "color", "zone": "all"}],
+  fact:"Le jeu de quilles est très ancien en France : dans les villages, on y jouait le dimanche dans la cour du café.",
+  buyer:"Le patron du Café de la Place : « On va relancer le concours de quilles du dimanche ! »",
+  card:{"marque": "Tournerie Dufresne", "modele": "« Neuf quilles »", "annee": "vers 1920", "lieu": "Saint-Claude (Jura)", "matieres": "Hêtre tourné peint", "taille": "Quilles 25 cm", "etat": "Une quille manquante, boules fendues", "detail": "La quille du milieu, le « roi », est un peu plus grande que les autres."}},
+ {id:"dinette",name:"Dînette en porcelaine",draw:drawImgObj("dinette"),price:60,found:"Une tasse a perdu son anse et tout est poussiéreux…",
+  steps:[{"type": "dust"}, {"type": "glue", "rect": [212, 333, 217, 96]}, {"type": "polish"}],
+  fact:"Les dînettes reproduisaient en miniature la vaisselle des grands : les enfants y servaient le thé à leurs poupées.",
+  buyer:"Mlle Berthe, la fleuriste : « Je la cherche pour ma nièce depuis des mois ! »",
+  card:{"marque": "Porcelaine de Limoges-Valadon", "modele": "« Petite Rose »", "annee": "vers 1920", "lieu": "Limoges (Haute-Vienne)", "matieres": "Porcelaine décorée", "taille": "Théière 8 cm", "etat": "Une anse cassée", "detail": "Sous la théière, une minuscule marque verte en forme de feuille."}},
+ {id:"chevalbaton",name:"Cheval-bâton",draw:drawImgObj("chevalbaton"),price:40,found:"La crinière est mangée par les mites et une oreille est cassée…",
+  steps:[{"type": "dust"}, {"type": "glue", "rect": [92, 242, 217, 125]}, {"type": "color", "zone": "all"}],
+  fact:"Le cheval-bâton est l'un des plus vieux jouets : l'enfant le chevauche et galope comme un vrai cavalier.",
+  buyer:"Les jumeaux Lefebvre : « Hue, cocotte ! »",
+  card:{"marque": "Jouets Dumont", "modele": "« Galop »", "annee": "vers 1920", "lieu": "Moirans-en-Montagne (Jura)", "matieres": "Hêtre peint, laine, bâton en frêne", "taille": "90 cm", "etat": "Crinière mitée, oreille cassée", "detail": "Une petite roue en bois est fixée au bout du bâton."}},
+ {id:"guignol",name:"Marionnette à gaine",draw:drawImgObj("guignol"),price:55,found:"La tête est fêlée et le costume est décoloré…",
+  steps:[{"type": "dust"}, {"type": "screw", "screws": [[321, 352], [347, 65], [288, 572]]}, {"type": "color", "zone": "all"}],
+  fact:"Guignol est né à Lyon vers 1808 : c'est le marionnettiste Laurent Mourguet qui l'a inventé, après Gnafron et avant Madelon. La marionnette à gaine s'enfile sur la main comme un gant.",
+  buyer:"M. Lenoir, l’instituteur : « Pour la fête de l'école, on fera un spectacle ! »",
+  card:{"marque": "Théâtre Bouchet", "modele": "« Lyonnais »", "annee": "vers 1930", "lieu": "Lyon (Rhône)", "matieres": "Tilleul sculpté peint, tissu", "taille": "40 cm", "etat": "Tête fêlée, tissu passé", "detail": "Trois doigts suffisent : un pour la tête et un dans chaque bras."}},
+ {id:"cordesauter",name:"Corde à sauter",draw:drawImgObj("cordesauter"),price:20,found:"La corde est effilochée et une poignée est fendue…",
+  steps:[{"type": "dust"}, {"type": "screw", "screws": [[290, 366], [518, 568], [503, 326]]}, {"type": "color", "zone": "all"}],
+  fact:"On sautait à la corde seul ou à plusieurs, en chantant des comptines qui donnaient le rythme des sauts.",
+  buyer:"La petite Lucie : « Un, deux, trois, nous irons au bois… »",
+  card:{"marque": "Jouets Dumont", "modele": "« Sauterelle »", "annee": "vers 1950", "lieu": "Moirans-en-Montagne (Jura)", "matieres": "Corde de chanvre, poignées en hêtre peint", "taille": "2,2 m", "etat": "Corde effilochée", "detail": "Les poignées tournent sur un petit axe pour ne pas emmêler la corde."}},
+ {id:"pendule",name:"Pendule de cheminée",draw:drawImgObj("pendule"),price:110,found:"Elle ne fait plus tic-tac et le marbre est terne…",
+  steps:[{"type": "dust"}, {"type": "screw", "screws": [[317, 382], [551, 571], [87, 570]]}, {"type": "color", "zone": "all"}],
+  fact:"Les pendules de cheminée se remontaient avec une clé, souvent une fois par semaine. Beaucoup avaient un mouvement de Paris, c'est-à-dire un mécanisme rond fabriqué en série.",
+  buyer:"Mme Caron, de la banque : « Elle sonnera les heures dans mon bureau. »",
+  card:{"marque": "Horlogerie Marchal-Doubs", "modele": "« Salon »", "annee": "vers 1890", "lieu": "Montbéliard (Doubs)", "matieres": "Marbre noir, bronze doré, émail", "taille": "40 cm de haut", "etat": "Arrêtée, marbre terne", "detail": "Derrière la porte arrière, un papier collé indique les dates des réparations."}},
+ {id:"reveil",name:"Réveil mécanique",draw:drawImgObj("reveil"),price:40,found:"Le réveil ne sonne plus et le verre est rayé…",
+  steps:[{"type": "rust", "zone": "all"}, {"type": "screw", "screws": [[321, 326], [335, 67], [425, 535]]}, {"type": "polish"}],
+  fact:"Le réveil à deux cloches sonnait grâce à un petit marteau qui frappait les deux cloches très vite l'une après l'autre.",
+  buyer:"Josette, la boulangère : « Je me lève à 4 heures pour le pain, il me faut un réveil qui crie fort ! »",
+  card:{"marque": "Réveils Dorval", "modele": "« Chantecler »", "annee": "vers 1950", "lieu": "Besançon (Doubs)", "matieres": "Métal chromé, verre", "taille": "16 cm de haut", "etat": "Verre rayé, sonnerie muette", "detail": "Les aiguilles sont recouvertes d'une peinture qui brillait un peu dans le noir."}},
+ {id:"longuevue",name:"Longue-vue de marine",draw:drawImgObj("longuevue"),price:85,found:"Les tubes ne coulissent plus et le cuir est craquelé…",
+  steps:[{"type": "rust", "zone": "all"}, {"type": "screw", "screws": [[281, 442], [564, 295], [84, 531]]}, {"type": "polish"}],
+  fact:"La longue-vue se replie en faisant rentrer ses tubes les uns dans les autres. Les marins l'utilisaient pour voir de loin les côtes et les autres navires.",
+  buyer:"Le chef de gare : « Pour voir arriver le train de loin ! »",
+  card:{"marque": "Optique Vasseur & Cie", "modele": "« Grand Large »", "annee": "vers 1880", "lieu": "Paris", "matieres": "Laiton, cuir, lentilles en verre", "taille": "80 cm déployée", "etat": "Tubes bloqués, cuir craquelé", "detail": "Un petit volet en laiton protège l'oculaire de la poussière."}},
+ {id:"boussole",name:"Boussole de poche",draw:drawImgObj("boussole"),price:40,found:"L'aiguille est coincée et le verre embué…",
+  steps:[{"type": "rust", "zone": "all"}, {"type": "screw", "screws": [[337, 351], [84, 557], [493, 123]]}, {"type": "polish"}],
+  fact:"L'aiguille de la boussole est un petit aimant : elle s'oriente toute seule vers le nord magnétique de la Terre.",
+  buyer:"Les jumeaux Lefebvre : « On part à l'aventure ! Le nord, c'est par là ! »",
+  card:{"marque": "Optique Vasseur & Cie", "modele": "« Pèlerin »", "annee": "vers 1920", "lieu": "Paris", "matieres": "Laiton, verre, aiguille aimantée", "taille": "5 cm de diamètre", "etat": "Aiguille bloquée", "detail": "Un petit bouton sur le côté bloque l'aiguille pendant le transport."}},
+ {id:"loupe",name:"Loupe de bureau",draw:drawImgObj("loupe"),price:45,found:"La lentille est voilée et le manche en corne est fendu…",
+  steps:[{"type": "dust"}, {"type": "screw", "screws": [[227, 358], [556, 547], [398, 441]]}, {"type": "color", "zone": "all"}],
+  fact:"La loupe est une lentille plus épaisse au centre qu'aux bords : elle dévie les rayons de lumière et fait paraître les objets plus grands.",
+  buyer:"Le docteur Morel : « Pour lire les petites lettres des ordonnances ! »",
+  card:{"marque": "Optique Vasseur & Cie", "modele": "« Lecture »", "annee": "vers 1910", "lieu": "Paris", "matieres": "Verre, laiton, corne", "taille": "25 cm", "etat": "Lentille voilée", "detail": "Le cercle de laiton est gravé d'une petite frise de feuilles."}},
+ {id:"sulfure",name:"Presse-papiers sulfure",draw:drawImgObj("sulfure"),price:70,found:"Le verre est rayé et terne…",
+  steps:[{"type": "dust"}, {"type": "glue", "rect": [212, 97, 217, 154]}, {"type": "polish"}],
+  fact:"Le presse-papiers sulfure enferme dans une boule de verre de petites fleurs faites de baguettes de verre coloré découpées en tranches : c'est la technique du millefiori, « mille fleurs » en italien.",
+  buyer:"Mme Caron, de la banque : « Il tiendra mes papiers… et il est si joli ! »",
+  card:{"marque": "Cristallerie de Saint-Lys", "modele": "« Mille fleurs »", "annee": "vers 1880", "lieu": "Saint-Chinon-sur-Lys (Nord)", "matieres": "Cristal, verre coloré", "taille": "8 cm de diamètre", "etat": "Rayé, terne", "detail": "Au centre, une fleur blanche est un peu plus grande que les autres."}},
+ {id:"coffret",name:"Coffret à bijoux marqueté",draw:drawImgObj("coffret"),price:75,found:"La serrure est bloquée et le velours est décoloré…",
+  steps:[{"type": "dust"}, {"type": "glue", "rect": [180, 175, 217, 136]}, {"type": "color", "zone": "all"}],
+  fact:"La marqueterie consiste à assembler de fines feuilles de bois de différentes couleurs pour dessiner un motif, comme un puzzle collé à plat sur le meuble.",
+  buyer:"Mlle Berthe, la fleuriste : « Pour ranger les bagues de ma mère. »",
+  card:{"marque": "Ébénisterie Lemaire & fils", "modele": "« Écrin »", "annee": "vers 1890", "lieu": "Bailleul (Nord)", "matieres": "Noyer, bois de rose, laiton, velours", "taille": "22 cm de large", "etat": "Serrure bloquée", "detail": "Le couvercle cache un petit miroir collé à l'intérieur."}},
+ {id:"canne",name:"Canne à pommeau d’argent",draw:drawImgObj("canne"),price:65,found:"Le pommeau est tout noir et le bout est usé…",
+  steps:[{"type": "dust"}, {"type": "screw", "screws": [[537, 223], [503, 249], [560, 224]]}, {"type": "color", "zone": "all"}],
+  fact:"Au XIXe siècle, la canne était un accessoire d'élégance autant qu'un appui pour marcher : le pommeau était souvent ciselé, parfois aux initiales de son propriétaire.",
+  buyer:"Le docteur Morel : « Mon grand-père en avait une pareille. »",
+  card:{"marque": "Maison Lefort-Dauphin", "modele": "« Promenade »", "annee": "vers 1890", "lieu": "Paris", "matieres": "Ébène, argent ciselé, embout en laiton", "taille": "90 cm", "etat": "Argent noirci, embout usé", "detail": "Sur le pommeau, des initiales entrelacées : « E.V. »."}},
+ {id:"eventail",name:"Éventail en soie peinte",draw:drawImgObj("eventail"),price:60,found:"Une branche est cassée et la soie est déchirée…",
+  steps:[{"type": "dust"}, {"type": "screw", "screws": [[322, 435], [86, 484], [556, 489]]}, {"type": "color", "zone": "all"}],
+  fact:"L'éventail se replie grâce à ses brins tenus ensemble par un petit rivet. Il servait à se rafraîchir, mais c'était aussi un accessoire de mode.",
+  buyer:"Mme Caron, de la banque : « Pour le bal de la Sainte-Catherine ! »",
+  card:{"marque": "Éventails Morin-Delacroix", "modele": "« Printemps »", "annee": "vers 1900", "lieu": "Paris", "matieres": "Soie peinte, nacre", "taille": "Ouvert 45 cm", "etat": "Brin cassé, soie déchirée", "detail": "Un petit oiseau bleu est peint caché parmi les fleurs."}},
+ {id:"ombrelle",name:"Ombrelle en dentelle",draw:drawImgObj("ombrelle"),price:55,found:"Une baleine est tordue et la dentelle est jaunie…",
+  steps:[{"type": "dust"}, {"type": "screw", "screws": [[387, 252], [151, 103], [554, 470]]}, {"type": "color", "zone": "all"}],
+  fact:"L'ombrelle protégeait du soleil : à la Belle Époque, avoir la peau très claire était considéré comme élégant.",
+  buyer:"Mlle Berthe, la fleuriste : « Pour la promenade du dimanche au bord de la Lys ! »",
+  card:{"marque": "Parapluies Bertin", "modele": "« Belle Époque »", "annee": "vers 1900", "lieu": "Aurillac (Cantal)", "matieres": "Dentelle de coton, baleines en métal, manche en bois sculpté", "taille": "75 cm", "etat": "Dentelle jaunie, baleine tordue", "detail": "Le manche se termine par une tête de chien sculptée."}},
+ {id:"flacon",name:"Flacon de parfum",draw:drawImgObj("flacon"),price:50,found:"Le bouchon est coincé et le verre est terne…",
+  steps:[{"type": "dust"}, {"type": "glue", "rect": [263, 290, 115, 161]}, {"type": "polish"}],
+  fact:"Le bouchon du flacon de parfum se prolonge souvent par une tige de verre : on l'utilisait pour déposer une goutte de parfum sur la peau.",
+  buyer:"Mme Caron, de la banque : « Il trônera sur ma coiffeuse. »",
+  card:{"marque": "Cristallerie de Saint-Lys", "modele": "« Goutte d’émeraude »", "annee": "vers 1925", "lieu": "Saint-Chinon-sur-Lys (Nord)", "matieres": "Cristal taillé", "taille": "14 cm de haut", "etat": "Bouchon bloqué", "detail": "Au fond du flacon, il reste une odeur très légère de violette."}},
+ {id:"miroir",name:"Miroir à main en argent",draw:drawImgObj("miroir"),price:70,found:"Le métal est noir et le miroir est piqué…",
+  steps:[{"type": "dust"}, {"type": "screw", "screws": [[256, 330], [561, 563], [411, 443]]}, {"type": "color", "zone": "all"}],
+  fact:"Les vieux miroirs se « piquent » avec le temps : l'humidité attaque la fine couche de métal posée derrière le verre, qui fait le reflet.",
+  buyer:"Mlle Berthe, la fleuriste : « Comme celui de la coiffeuse de ma grand-mère ! »",
+  card:{"marque": "Orfèvrerie Vandamme", "modele": "« Narcisse »", "annee": "vers 1900", "lieu": "Paris", "matieres": "Argent repoussé, verre", "taille": "28 cm", "etat": "Argent noirci, miroir piqué", "detail": "Au dos, les fleurs repoussées forment un cœur quand on regarde de loin."}},
+ {id:"piedcordonnier",name:"Pied de cordonnier",draw:drawImgObj("piedcordonnier"),price:45,found:"Couvert de rouille et de vieilles pointes…",
+  steps:[{"type": "rust", "zone": "all"}, {"type": "screw", "screws": [[275, 368], [544, 260], [358, 574]]}, {"type": "polish"}],
+  fact:"Le cordonnier enfilait la chaussure sur ce pied de fonte pour la clouer ou la ressemeler : ses trois formes de tailles différentes servaient aux chaussures d'enfants, de dames et d'hommes.",
+  buyer:"M. Gaston, le cordonnier : « Le même que dans mon atelier ! »",
+  card:{"marque": "Fonderie du Pont-Rouge", "modele": "« Trois pieds »", "annee": "vers 1920", "lieu": "Saint-Chinon-sur-Lys (Nord)", "matieres": "Fonte, manche en bois", "taille": "40 cm de haut", "etat": "Rouillé", "detail": "Une petite pointe tordue est restée plantée dans le bois du manche."}},
+ {id:"metrepliant",name:"Mètre pliant de menuisier",draw:drawImgObj("metrepliant"),price:25,found:"Les articulations sont raides et le bois taché de peinture…",
+  steps:[{"type": "dust"}, {"type": "glue", "rect": [164, 249, 217, 102]}, {"type": "color", "zone": "all"}],
+  fact:"Le mètre pliant se replie en petits segments articulés : on le glissait dans la poche du bleu de travail.",
+  buyer:"Firmin, le quincaillier : « Il en vendait par dizaines, dans le temps. »",
+  card:{"marque": "Mesures Lecomte", "modele": "« Compagnon »", "annee": "vers 1930", "lieu": "Saint-Chinon-sur-Lys (Nord)", "matieres": "Buis, articulations en laiton", "taille": "1 mètre déplié", "etat": "Articulations raides, taches de peinture", "detail": "Un des segments a été recollé avec une petite plaque de laiton."}},
+ {id:"niveau",name:"Niveau à bulle de maçon",draw:drawImgObj("niveau"),price:40,found:"La fiole est trouble et le bois rayé…",
+  steps:[{"type": "dust"}, {"type": "glue", "rect": [212, 445, 217, 80]}, {"type": "color", "zone": "all"}],
+  fact:"Dans la fiole du niveau, une bulle d'air flotte dans un liquide : quand elle est bien au centre, entre deux traits, la surface est parfaitement horizontale.",
+  buyer:"Firmin, le quincaillier : « Pour poser une étagère droite du premier coup ! »",
+  card:{"marque": "Mesures Lecomte", "modele": "« Équerre d’or »", "annee": "vers 1910", "lieu": "Saint-Chinon-sur-Lys (Nord)", "matieres": "Acajou, laiton, verre", "taille": "45 cm de long", "etat": "Fiole trouble", "detail": "Une seconde fiole, sur le côté, sert à vérifier les murs bien verticaux."}},
+ {id:"burette",name:"Burette à huile",draw:drawImgObj("burette"),price:30,found:"Le bec est bouché et la pompe ne fonctionne plus…",
+  steps:[{"type": "rust", "zone": "all"}, {"type": "screw", "screws": [[410, 471], [561, 408], [254, 426]]}, {"type": "polish"}],
+  fact:"En appuyant sur la pompe avec le pouce, la burette envoie une goutte d'huile au bout de son long bec, juste là où il faut graisser une machine.",
+  buyer:"Mme Odette, la couturière : « Pour huiler ma machine à coudre sans en mettre partout ! »",
+  card:{"marque": "Chaudronnerie Verbeke", "modele": "« Goutte à goutte »", "annee": "vers 1930", "lieu": "Lens (Pas-de-Calais)", "matieres": "Laiton", "taille": "25 cm", "etat": "Bec bouché, pompe bloquée", "detail": "Le fond est bombé pour qu'elle ne se renverse pas sur l'établi."}},
+ {id:"lampesouder",name:"Lampe à souder",draw:drawImgObj("lampesouder"),price:60,found:"La pompe est sèche et la buse est bouchée de suie…",
+  steps:[{"type": "rust", "zone": "all"}, {"type": "screw", "screws": [[310, 379], [557, 95], [284, 107]]}, {"type": "polish"}],
+  fact:"On pompait pour mettre le réservoir sous pression, puis on chauffait la buse : le combustible s'y transformait en gaz et sortait en une flamme bleue très chaude, qui servait à souder ou à décaper.",
+  buyer:"Firmin, le quincaillier : « Attention, ça ronfle comme un dragon ! »",
+  card:{"marque": "Chaudronnerie Verbeke", "modele": "« Dragon »", "annee": "vers 1930", "lieu": "Lens (Pas-de-Calais)", "matieres": "Laiton, fonte", "taille": "30 cm de haut", "etat": "Buse bouchée, laiton noirci", "detail": "Une petite coupelle sous la buse servait à préchauffer avec un peu d'alcool."}},
+ {id:"fersouder",name:"Fer à souder de plombier",draw:drawImgObj("fersouder"),price:35,found:"Le cuivre est tout vert et le manche se dévisse…",
+  steps:[{"type": "rust", "zone": "all"}, {"type": "screw", "screws": [[199, 257], [558, 564], [406, 438]]}, {"type": "polish"}],
+  fact:"La pointe du fer à souder est en cuivre, un métal qui garde et transmet très bien la chaleur : on la chauffait dans le feu, puis on faisait fondre la soudure pour joindre deux morceaux de métal.",
+  buyer:"Firmin, le quincaillier : « Pour réparer les gouttières, il n'y avait pas mieux. »",
+  card:{"marque": "Forges de la Deûle", "modele": "« Plombier »", "annee": "vers 1910", "lieu": "Haubourdin (Nord)", "matieres": "Cuivre rouge, fer, manche en bois", "taille": "40 cm", "etat": "Cuivre oxydé", "detail": "Le manche porte les traces de brûlures de centaines de soudures."}},
+ {id:"trebuchet",name:"Trébuchet de pharmacien",draw:drawImgObj("trebuchet"),price:90,found:"Un plateau manque à l'appel… le voilà, sous les poids !",
+  steps:[{"type": "dust"}, {"type": "screw", "screws": [[320, 370], [527, 504], [451, 175]]}, {"type": "color", "zone": "all"}],
+  fact:"Le trébuchet est une petite balance très précise qui servait à peser les poudres et les médicaments, au centigramme près. On la rangeait dans sa boîte pour la protéger de la poussière.",
+  buyer:"Le docteur Morel : « Le pharmacien d'autrefois en avait un comme ça sur son comptoir. »",
+  card:{"marque": "Instruments de pesage Delplace", "modele": "« Précision »", "annee": "vers 1900", "lieu": "Lille (Nord)", "matieres": "Laiton, acier, boîte en noyer", "taille": "Boîte 25 cm", "etat": "Laiton terni, un poids manquant", "detail": "Les plus petits poids sont des lamelles de métal qu'on saisit avec une pince."}},
+ {id:"mortier",name:"Mortier et pilon de pharmacien",draw:drawImgObj("mortier"),price:70,found:"Le bronze est tout vert et le pilon est collé au fond…",
+  steps:[{"type": "rust", "zone": "all"}, {"type": "screw", "screws": [[308, 368], [477, 74], [143, 233]]}, {"type": "polish"}],
+  fact:"Dans le mortier, on écrasait et on mélangeait les plantes et les poudres avec le pilon pour préparer les remèdes.",
+  buyer:"Le docteur Morel : « Un vrai mortier de bronze ! Les apothicaires en étaient fiers. »",
+  card:{"marque": "Fonderie de cloches Lemoine", "modele": "« Apothicaire »", "annee": "vers 1850", "lieu": "Douai (Nord)", "matieres": "Bronze", "taille": "15 cm de haut", "etat": "Vert-de-gris", "detail": "Le bronze sonne comme une petite cloche quand on le frappe."}},
+ {id:"ciseaux",name:"Ciseaux de tailleur",draw:drawImgObj("ciseaux"),price:40,found:"Les lames sont rouillées et ne coupent plus rien…",
+  steps:[{"type": "rust", "zone": "all"}, {"type": "screw", "screws": [[201, 409], [518, 486], [110, 567]]}, {"type": "polish"}],
+  fact:"Les ciseaux de tailleur ont un anneau plus grand que l'autre, pour y passer plusieurs doigts, et une lame qui reste à plat sur la table pendant la coupe du tissu.",
+  buyer:"Mme Odette, la couturière : « Personne n'a le droit de couper du papier avec ! »",
+  card:{"marque": "Coutellerie Thiéry", "modele": "« Grand Tailleur »", "annee": "vers 1920", "lieu": "Thiers (Puy-de-Dôme)", "matieres": "Acier forgé", "taille": "30 cm", "etat": "Rouille, vis desserrée", "detail": "La vis centrale est en laiton pour ne pas rouiller."}},
+ {id:"serpe",name:"Serpe de jardinier",draw:drawImgObj("serpe"),price:30,found:"La lame est ébréchée et le manche tient avec du fil de fer…",
+  steps:[{"type": "rust", "zone": "all"}, {"type": "screw", "screws": [[375, 411], [137, 335], [556, 564]]}, {"type": "polish"}],
+  fact:"La serpe, avec sa lame recourbée, servait à couper les branches, tailler les haies et fendre le petit bois.",
+  buyer:"M. Lucien, le boucher retraité : « Pour tailler ma haie de charmille ! »",
+  card:{"marque": "Taillanderie Saint-Éloi", "modele": "« Bocage »", "annee": "vers 1900", "lieu": "Saint-Chinon-sur-Lys (Nord)", "matieres": "Acier forgé, manche en frêne", "taille": "40 cm", "etat": "Lame ébréchée, manche réparé", "detail": "Le dos de la lame a une petite partie plate pour taper comme avec un marteau."}},
+ {id:"sabots",name:"Paire de sabots",draw:drawImgObj("sabots"),price:35,found:"Le bois est fendu au talon et la bride est sèche…",
+  steps:[{"type": "dust"}, {"type": "glue", "rect": [196, 298, 217, 96]}, {"type": "color", "zone": "all"}],
+  fact:"Les sabots étaient creusés dans une seule pièce de bois, souvent du hêtre, du noyer ou du peuplier : ils protégeaient les pieds de l'humidité dans les champs et à l'étable.",
+  buyer:"M. Gaston, le cordonnier : « Quand j'étais gamin, on allait à l'école en sabots ! »",
+  card:{"marque": "Sabotier Leleu", "modele": "« Bride »", "annee": "vers 1920", "lieu": "Saint-Chinon-sur-Lys (Nord)", "matieres": "Hêtre, bride en cuir", "taille": "26 cm", "etat": "Fente au talon", "detail": "Des clous sous la semelle les empêchaient de glisser et de s'user."}},
+ {id:"potcolle",name:"Pot à colle de menuisier",draw:drawImgObj("potcolle"),price:35,found:"La colle a séché en bloc tout au fond…",
+  steps:[{"type": "rust", "zone": "all"}, {"type": "screw", "screws": [[268, 420], [557, 315], [81, 385]]}, {"type": "polish"}],
+  fact:"La colle de menuisier, faite à partir d'os ou de peau d'animaux, se chauffait au bain-marie : l'eau chaude du grand pot la faisait fondre dans le petit, sans la brûler.",
+  buyer:"Firmin, le quincaillier : « Ça sentait fort dans les ateliers, cette colle ! »",
+  card:{"marque": "Fonderie Wattrelos & Cie", "modele": "« Bain-marie »", "annee": "vers 1910", "lieu": "Roubaix (Nord)", "matieres": "Fonte, pinceau en soies", "taille": "15 cm de haut", "etat": "Colle séchée", "detail": "Le pinceau a le manche tout luisant de colle."}},
+ {id:"seautraite",name:"Seau à traire",draw:drawImgObj("seautraite"),price:35,found:"Le fond est cabossé et l'étamage est parti…",
+  steps:[{"type": "rust", "zone": "all"}, {"type": "screw", "screws": [[299, 307], [123, 101], [319, 574]]}, {"type": "polish"}],
+  fact:"On trayait les vaches à la main, assis sur un petit tabouret, en tenant le seau entre les genoux : le bec verseur servait à transvaser le lait sans en perdre.",
+  buyer:"Mme Rose, la doyenne : « Deux traites par jour, matin et soir, même le dimanche ! »",
+  card:{"marque": "Ferblanterie Delannoy", "modele": "« La Fermière »", "annee": "vers 1920", "lieu": "Saint-Omer (Pas-de-Calais)", "matieres": "Tôle étamée", "taille": "30 cm de haut", "etat": "Cabossé, étamage usé", "detail": "Une petite plaque soudée sur le côté porte un numéro d'étable effacé."}},
+ {id:"bidonlait",name:"Bidon à lait de ferme",draw:drawImgObj("bidonlait"),price:40,found:"Le couvercle est coincé et le flanc enfoncé…",
+  steps:[{"type": "rust", "zone": "all"}, {"type": "screw", "screws": [[310, 329], [367, 72], [319, 572]]}, {"type": "polish"}],
+  fact:"Les fermiers déposaient les bidons de lait au bord de la route : le camion de la laiterie passait les ramasser chaque matin.",
+  buyer:"Le chef de gare : « Ils partaient aussi par le train, à l'aube ! »",
+  card:{"marque": "Laiterie Coopérative de la Lys (bidon d’origine)", "modele": "20 litres", "annee": "vers 1950", "lieu": "Saint-Chinon-sur-Lys (Nord)", "matieres": "Aluminium", "taille": "60 cm de haut", "etat": "Bosselé, couvercle coincé", "detail": "Le couvercle se ferme avec un petit levier à crochet."}},
+ {id:"faisselle",name:"Faisselle en grès",draw:drawImgObj("faisselle"),price:30,found:"Les trous sont bouchés par du vieux calcaire…",
+  steps:[{"type": "dust"}, {"type": "glue", "rect": [188, 153, 217, 135]}, {"type": "polish"}],
+  fact:"Dans la faisselle percée de petits trous, le lait caillé s'égoutte : le petit-lait s'écoule et il reste le fromage blanc.",
+  buyer:"Josette, la boulangère : « Le fromage blanc avec un peu de sucre, mon dessert préféré ! »",
+  card:{"marque": "Grès de la Puisaye", "modele": "« Caillé »", "annee": "vers 1910", "lieu": "Saint-Amand-en-Puisaye (Nièvre)", "matieres": "Grès vernissé", "taille": "15 cm de diamètre", "etat": "Trous bouchés", "detail": "Les trous ont été percés à la main, un par un, avant la cuisson."}},
+ {id:"mangeoire",name:"Mangeoire à poules",draw:drawImgObj("mangeoire"),price:30,found:"Rouillée et pleine de vieux grains…",
+  steps:[{"type": "rust", "zone": "all"}, {"type": "screw", "screws": [[310, 441], [555, 374], [88, 516]]}, {"type": "polish"}],
+  fact:"Les ouvertures rondes de la mangeoire laissent passer la tête des poules, mais les empêchent de grimper dedans et de gaspiller le grain en grattant.",
+  buyer:"Mme Rose, la doyenne : « Mes poules vont manger comme des reines ! »",
+  card:{"marque": "Ferblanterie Delannoy", "modele": "« Basse-cour »", "annee": "vers 1950", "lieu": "Saint-Omer (Pas-de-Calais)", "matieres": "Tôle galvanisée", "taille": "60 cm de long", "etat": "Rouille, grains moisis", "detail": "Le couvercle se soulève pour verser le grain sans tout renverser."}},
+ {id:"arrosoir",name:"Arrosoir en zinc",draw:drawImgObj("arrosoir"),price:40,found:"La pomme est bouchée et le fond fuit…",
+  steps:[{"type": "rust", "zone": "all"}, {"type": "screw", "screws": [[260, 411], [564, 269], [80, 338]]}, {"type": "polish"}],
+  fact:"La pomme de l'arrosoir, percée de petits trous, transforme le jet d'eau en pluie fine qui ne couche pas les jeunes plantes.",
+  buyer:"Mlle Berthe, la fleuriste : « Il ira devant ma boutique, avec des géraniums dedans ! »",
+  card:{"marque": "Zinguerie Verhaeghe", "modele": "« Ondée »", "annee": "vers 1930", "lieu": "Halluin (Nord)", "matieres": "Zinc, pomme en laiton", "taille": "45 cm de haut", "etat": "Fuite au fond, pomme bouchée", "detail": "La pomme en laiton se dévisse pour arroser au goulot."}},
+ {id:"clochejardin",name:"Cloche de jardin en verre",draw:drawImgObj("clochejardin"),price:50,found:"Le verre est couvert de terre et de mousse…",
+  steps:[{"type": "dust"}, {"type": "glue", "rect": [207, 178, 215, 161]}, {"type": "polish"}],
+  fact:"Les maraîchers posaient ces cloches de verre sur les jeunes plants : elles laissent passer la lumière et gardent la chaleur, comme une mini-serre.",
+  buyer:"M. Lucien, le boucher retraité : « Mes salades de mars vont adorer ! »",
+  card:{"marque": "Verrerie de Fourmies", "modele": "« Primeur »", "annee": "vers 1900", "lieu": "Fourmies (Nord)", "matieres": "Verre soufflé", "taille": "40 cm de diamètre", "etat": "Terre incrustée, mousse", "detail": "Une petite bulle est restée prise dans le bouton du sommet."}},
+ {id:"secateur",name:"Sécateur ancien",draw:drawImgObj("secateur"),price:30,found:"Le ressort est cassé et la lame ne coupe plus…",
+  steps:[{"type": "rust", "zone": "all"}, {"type": "screw", "screws": [[324, 427], [100, 571], [93, 320]]}, {"type": "polish"}],
+  fact:"Le sécateur est un outil qui coupe d'un seul coup les tiges et les petites branches. Il a remplacé peu à peu la serpe pour tailler la vigne et les rosiers.",
+  buyer:"Mlle Berthe, la fleuriste : « Pour mes roses, il faut une coupe bien nette. »",
+  card:{"marque": "Coutellerie Thiéry", "modele": "« Rosier »", "annee": "vers 1920", "lieu": "Thiers (Puy-de-Dôme)", "matieres": "Acier, poignées en bois", "taille": "20 cm", "etat": "Ressort cassé", "detail": "Un petit crochet ferme le sécateur pour le mettre dans la poche."}},
+ {id:"ruche",name:"Ruche en paille",draw:drawImgObj("ruche"),price:60,found:"La paille est trouée et toute grise…",
+  steps:[{"type": "dust"}, {"type": "screw", "screws": [[321, 415], [78, 568], [562, 569]]}, {"type": "color", "zone": "all"}],
+  fact:"Les anciennes ruches en paille tressée étaient d'une seule pièce : pour récolter le miel, il fallait souvent découper les rayons de cire fixés à l'intérieur.",
+  buyer:"Le curé : « Les abeilles du presbytère vont avoir une belle maison ! »",
+  card:{"marque": "Vannerie Lambrecht", "modele": "« Cloche »", "annee": "vers 1900", "lieu": "Saint-Chinon-sur-Lys (Nord)", "matieres": "Paille de seigle tressée, ronce", "taille": "45 cm de haut", "etat": "Paille trouée", "detail": "Les rouleaux de paille sont tenus par des lanières d'écorce de ronce."}},
+ {id:"valise",name:"Valise en carton bouilli",draw:drawImgObj("valise"),price:45,found:"Un fermoir est cassé et un coin est enfoncé…",
+  steps:[{"type": "dust"}, {"type": "screw", "screws": [[320, 409], [84, 549], [559, 280]]}, {"type": "color", "zone": "all"}],
+  fact:"Les étiquettes collées sur les valises venaient des hôtels où l'on avait séjourné : on les gardait comme souvenirs de voyage.",
+  buyer:"Le chef de gare : « Combien de voyageurs ai-je vus partir avec une valise comme celle-là ! »",
+  card:{"marque": "Bagagerie Moreau", "modele": "« Week-end »", "annee": "vers 1950", "lieu": "Saint-Chinon-sur-Lys (Nord)", "matieres": "Carton bouilli, cuir, fermoirs en laiton", "taille": "60 cm de large", "etat": "Coin enfoncé, fermoir cassé", "detail": "À l'intérieur, un vieux ticket de train pour Boulogne-sur-Mer."}},
+ {id:"lanternesignal",name:"Lanterne de chemin de fer",draw:drawImgObj("lanternesignal"),price:75,found:"Le verre rouge est fêlé et la tôle rouillée…",
+  steps:[{"type": "rust", "zone": "all"}, {"type": "screw", "screws": [[320, 364], [329, 72], [190, 574]]}, {"type": "polish"}],
+  fact:"La nuit, les cheminots faisaient des signaux avec leur lanterne : derrière ses verres de couleur, la lumière rouge voulait dire « arrêt » et la verte « voie libre ».",
+  buyer:"Le chef de gare : « La même que la mienne, je la reconnaîtrais entre mille ! »",
+  card:{"marque": "Lanternerie du Rail", "modele": "« Trois feux »", "annee": "vers 1930", "lieu": "Lille (Nord)", "matieres": "Tôle peinte, verres colorés", "taille": "35 cm de haut", "etat": "Verre fêlé, rouille", "detail": "Une petite plaque à l'arrière porte un numéro de dépôt de locomotives."}},
+ {id:"poincon",name:"Pince de contrôleur",draw:drawImgObj("poincon"),price:45,found:"Le ressort est bloqué et la pince ne poinçonne plus…",
+  steps:[{"type": "rust", "zone": "all"}, {"type": "screw", "screws": [[239, 476], [526, 321], [461, 544]]}, {"type": "polish"}],
+  fact:"Le contrôleur poinçonnait les billets avec sa pince : le petit trou montrait que le billet avait été contrôlé et qu'il ne pouvait plus resservir.",
+  buyer:"Le chef de gare : « Billets, s'il vous plaît ! »",
+  card:{"marque": "Mécanique comptable Delhaye", "modele": "« Contrôle »", "annee": "vers 1950", "lieu": "Lille (Nord)", "matieres": "Acier nickelé", "taille": "15 cm", "etat": "Ressort grippé", "detail": "Le trou que fait la pince a la forme d'une petite étoile."}},
+ {id:"sifflet",name:"Sifflet de chef de gare",draw:drawImgObj("sifflet"),price:30,found:"Il ne siffle plus, il crachote…",
+  steps:[{"type": "rust", "zone": "all"}, {"type": "screw", "screws": [[329, 398], [80, 442], [561, 437]]}, {"type": "polish"}],
+  fact:"Avant le départ, le chef de gare sifflait pour prévenir les voyageurs et le conducteur que le train allait partir.",
+  buyer:"Le chef de gare : « Attention au départ ! »",
+  card:{"marque": "Sifflets Hennebique", "modele": "« Départ »", "annee": "vers 1940", "lieu": "Saint-Chinon-sur-Lys (Nord)", "matieres": "Laiton, chaînette", "taille": "7 cm", "etat": "Laiton terni, bouché", "detail": "Une petite bille de liège à l'intérieur donne au son son trille."}},
+ {id:"malle",name:"Malle de voyage bombée",draw:drawImgObj("malle"),price:95,found:"Une serrure est rouillée et la toile est déchirée…",
+  steps:[{"type": "dust"}, {"type": "glue", "rect": [300, 230, 217, 117]}, {"type": "color", "zone": "all"}],
+  fact:"Avant les valises légères, on partait en voyage avec une grande malle : elle voyageait dans le fourgon à bagages du train ou sur le toit des voitures, et ses lattes de bois la protégeaient des chocs.",
+  buyer:"Mme Caron, de la banque : « Elle fera une table basse magnifique dans mon salon. »",
+  card:{"marque": "Bagagerie Moreau", "modele": "« Diligence »", "annee": "vers 1880", "lieu": "Saint-Chinon-sur-Lys (Nord)", "matieres": "Bois, toile enduite, fer, lattes de hêtre", "taille": "80 cm de large", "etat": "Toile déchirée, serrure rouillée", "detail": "À l'intérieur du couvercle, un papier peint fleuri un peu décollé."}},
+ {id:"pharevelo",name:"Phare de vélo à carbure",draw:drawImgObj("pharevelo"),price:50,found:"La lentille est rayée et le réservoir encrassé…",
+  steps:[{"type": "rust", "zone": "all"}, {"type": "screw", "screws": [[299, 370], [560, 331], [422, 562]]}, {"type": "polish"}],
+  fact:"Le phare de vélo à acétylène fabriquait son propre gaz avec du carbure et de l'eau. À l'écomusée Creusot-Montceau, l'un d'eux a appartenu à un mineur qui l'utilisait pour aller au puits ou en revenir la nuit, entre 1910 et 1930.",
+  buyer:"Le facteur : « Avec ça, je faisais ma tournée même en hiver, quand la nuit tombait tôt. »",
+  card:{"marque": "Cycles Lambert-Duclos", "modele": "« Phare du Nord »", "annee": "vers 1910", "lieu": "Saint-Étienne (Loire)", "matieres": "Laiton nickelé, verre", "taille": "15 cm de haut", "etat": "Lentille rayée", "detail": "Deux petits verres rouges sur les côtés servaient de feux de position."}},
+ {id:"sonnette",name:"Sonnette de vélo",draw:drawImgObj("sonnette"),price:20,found:"Elle fait « clac » au lieu de « dring »…",
+  steps:[{"type": "rust", "zone": "all"}, {"type": "screw", "screws": [[367, 331], [78, 403], [348, 572]]}, {"type": "polish"}],
+  fact:"En appuyant sur le levier, on fait tourner un petit mécanisme sous la cloche qui la frappe plusieurs fois de suite : c'est le « dring-dring » de la sonnette.",
+  buyer:"Les jumeaux Lefebvre : « Dring ! Dring ! Pousse-toi ! »",
+  card:{"marque": "Cycles Lambert-Duclos", "modele": "« Dring »", "annee": "vers 1950", "lieu": "Saint-Étienne (Loire)", "matieres": "Métal chromé", "taille": "6 cm de diamètre", "etat": "Mécanisme grippé", "detail": "Le collier de fixation se serre avec une petite vis papillon."}},
+ {id:"pompevelo",name:"Pompe à vélo en laiton",draw:drawImgObj("pompevelo"),price:30,found:"Le cuir du piston est sec, elle ne pompe que du vent…",
+  steps:[{"type": "rust", "zone": "all"}, {"type": "screw", "screws": [[284, 366], [559, 260], [85, 529]]}, {"type": "polish"}],
+  fact:"Dans la pompe à vélo, un piston garni de cuir pousse l'air dans le pneu ; une petite valve empêche l'air de ressortir.",
+  buyer:"Le facteur : « Indispensable dans la sacoche ! »",
+  card:{"marque": "Cycles Lambert-Duclos", "modele": "« Gonfle-tout »", "annee": "vers 1930", "lieu": "Saint-Étienne (Loire)", "matieres": "Laiton, poignée en bois", "taille": "40 cm", "etat": "Cuir sec", "detail": "Le tuyau souple se range enroulé autour du corps de pompe."}},
+ {id:"klaxon",name:"Trompe d’automobile à poire",draw:drawImgObj("klaxon"),price:60,found:"La poire en caoutchouc est fendue…",
+  steps:[{"type": "dust"}, {"type": "screw", "screws": [[344, 436], [80, 533], [545, 282]]}, {"type": "color", "zone": "all"}],
+  fact:"En pressant la poire de caoutchouc, on chassait de l'air dans une anche qui vibrait : le pavillon recourbé amplifiait ce son, le fameux « pouet-pouet » des premières automobiles.",
+  buyer:"Le garagiste : « Pouet-pouet ! On l'entendait de loin ! »",
+  card:{"marque": "Accessoires Auto Dubreuil", "modele": "« Pouet »", "annee": "vers 1910", "lieu": "Paris", "matieres": "Laiton, caoutchouc", "taille": "40 cm", "etat": "Poire fendue, laiton terni", "detail": "Une petite grille protège l'entrée du pavillon des insectes."}},
+ {id:"jumelles",name:"Jumelles de théâtre",draw:drawImgObj("jumelles"),price:55,found:"La molette ne tourne plus et la nacre est ternie…",
+  steps:[{"type": "dust"}, {"type": "screw", "screws": [[319, 413], [530, 246], [109, 246]]}, {"type": "color", "zone": "all"}],
+  fact:"Les jumelles de théâtre grossissaient peu, mais elles permettaient de voir le visage des acteurs depuis le haut de la salle. On les choisissait aussi belles qu'un bijou.",
+  buyer:"Mme Caron, de la banque : « Pour la prochaine séance au Rex ! »",
+  card:{"marque": "Optique Vasseur & Cie", "modele": "« Opéra »", "annee": "vers 1900", "lieu": "Paris", "matieres": "Laiton doré, nacre, verre", "taille": "10 cm", "etat": "Molette bloquée", "detail": "Un petit étui en cuir doublé de soie bleue les accompagne."}},
+ {id:"chapeliere",name:"Boîte à chapeau",draw:drawImgObj("chapeliere"),price:40,found:"Le papier est taché et le cordon est cassé…",
+  steps:[{"type": "dust"}, {"type": "screw", "screws": [[307, 372], [554, 530], [81, 233]]}, {"type": "color", "zone": "all"}],
+  fact:"Les boîtes à chapeau rondes protégeaient les chapeaux de la poussière et de l'écrasement pendant les voyages.",
+  buyer:"Mlle Berthe, la fleuriste : « J'y rangerai mes rubans ! »",
+  card:{"marque": "Modes Arlette", "modele": "« Capeline »", "annee": "vers 1930", "lieu": "Paris", "matieres": "Carton, papier imprimé, cordon de coton", "taille": "35 cm de diamètre", "etat": "Papier taché, cordon cassé", "detail": "Au fond, une épingle à chapeau à perle oubliée."}},
+ {id:"casqueaviateur",name:"Casque d’aviateur",draw:drawImgObj("casqueaviateur"),price:70,found:"Le cuir est craquelé et un verre est fêlé…",
+  steps:[{"type": "dust"}, {"type": "screw", "screws": [[319, 304], [341, 572], [369, 65]]}, {"type": "color", "zone": "all"}],
+  fact:"Dans les premiers avions, le pilote était en plein air : le casque en cuir et les lunettes le protégeaient du vent et du froid.",
+  buyer:"Le chef de gare : « Il paraît qu'un avion s'est posé dans le pré du moulin en 1912 ! »",
+  card:{"marque": "Équipements Aéro-Ducros", "modele": "« Ciel ouvert »", "annee": "vers 1920", "lieu": "Paris", "matieres": "Cuir, fourrure, laiton, verre", "taille": "Taille unique", "etat": "Cuir craquelé, verre fêlé", "detail": "À l'intérieur, la doublure en fourrure est encore douce."}},
+ {id:"orgue",name:"Orgue de Barbarie",draw:drawImgObj("orgue"),price:120,found:"La manivelle tourne mais l'orgue ne fait que « pfff »…",
+  steps:[{"type": "dust"}, {"type": "glue", "rect": [124, 79, 217, 157]}, {"type": "color", "zone": "all"}],
+  fact:"Dans l'orgue de Barbarie, la manivelle actionne à la fois un soufflet et l'avancée d'un carton perforé : chaque trou laisse passer l'air vers un tuyau et joue une note.",
+  buyer:"Gaby, du bal musette : « La musique des rues, comme quand j'étais petite ! »",
+  card:{"marque": "Orgues Rivière", "modele": "« Ritournelle »", "annee": "vers 1900", "lieu": "Paris", "matieres": "Bois verni, tuyaux, carton perforé", "taille": "70 cm de haut", "etat": "Soufflet percé", "detail": "Dans le coffre, un vieux carton perforé est plié en accordéon."}},
+ {id:"tambour",name:"Tambour de fanfare",draw:drawImgObj("tambour"),price:70,found:"La peau est crevée et les cordes sont détendues…",
+  steps:[{"type": "dust"}, {"type": "screw", "screws": [[265, 300], [435, 134], [87, 146]]}, {"type": "color", "zone": "all"}],
+  fact:"Les cordes du tambour servent à tendre les peaux : plus elles sont tendues, plus le son est clair.",
+  buyer:"Gaby, du bal musette : « La fanfare de Saint-Chinon va pouvoir défiler au 14 Juillet ! »",
+  card:{"marque": "Instruments Dumarais", "modele": "« Fanfare »", "annee": "vers 1910", "lieu": "Paris", "matieres": "Laiton, bois peint, peau, cordes", "taille": "40 cm de diamètre", "etat": "Peau crevée", "detail": "Les baguettes sont en ébène avec des olives au bout."}},
+ {id:"harmonica",name:"Harmonica",draw:drawImgObj("harmonica"),price:30,found:"Plusieurs notes sont muettes…",
+  steps:[{"type": "rust", "zone": "all"}, {"type": "screw", "screws": [[314, 411], [562, 348], [80, 377]]}, {"type": "polish"}],
+  fact:"Dans l'harmonica, de petites lames de métal, les anches, vibrent quand on souffle ou qu'on aspire : on joue donc des notes différentes dans chaque sens.",
+  buyer:"Le chef de gare : « J'en jouais sur le quai en attendant les trains de nuit. »",
+  card:{"marque": "Harmonicas de la Lys", "modele": "« Le Vagabond »", "annee": "vers 1930", "lieu": "Saint-Chinon-sur-Lys (Nord)", "matieres": "Métal chromé, bois, laiton", "taille": "10 cm", "etat": "Anches encrassées", "detail": "L'étui en carton est doublé de velours rouge."}},
+ {id:"lampion",name:"Lanterne vénitienne",draw:drawImgObj("lampion"),price:25,found:"Le papier est déchiré et tout fripé…",
+  steps:[{"type": "dust"}, {"type": "screw", "screws": [[321, 349], [321, 76], [329, 574]]}, {"type": "color", "zone": "all"}],
+  fact:"Les lanternes vénitiennes en papier plissé, éclairées d'une bougie, décoraient les bals et les fêtes : on les portait aussi au bout d'un bâton pendant les retraites aux flambeaux du 14 Juillet.",
+  buyer:"Gaby, du bal musette : « On en accrochera tout autour de la piste ! »",
+  card:{"marque": "Cartonnerie Lefebvre", "modele": "« Fête »", "annee": "vers 1930", "lieu": "Saint-Chinon-sur-Lys (Nord)", "matieres": "Papier plissé, fil de fer, bougie", "taille": "25 cm de diamètre", "etat": "Papier déchiré", "detail": "Le fond en fer-blanc garde la bougie bien droite."}}
 ];
-const COLL={"moulin": "cuisine", "boite": "cuisine", "marque": "cuisine", "poupee": "jouets", "cheval": "jouets", "tsf": "maison", "bassinoire": "chaleur", "lampe": "chaleur", "pyrogene": "bistrot", "attrape": "bistrot", "telephone": "maison", "accordeon": "bistrot", "couture": "lessive", "bruloir": "cuisine", "chaufferette": "chaleur", "siphon": "bistrot", "ours": "jouets", "encrier": "ecole", "gaufrier": "cuisine", "lampemine": "chaleur", "lessiveuse": "lessive", "toupie": "jouets", "phonographe": "maison", "balance": "cuisine", "moine": "chaleur", "bouteille": "bistrot", "voiture": "jouets", "plumier": "ecole", "fer": "lessive", "bougeoir": "chaleur", "broc": "lessive", "boitemusique": "maison", "baratte": "cuisine", "mouchettes": "chaleur", "briquet": "bistrot", "lanterne": "jouets", "ardoise": "ecole", "cafetiere": "cuisine", "rasoir": "lessive", "appareil": "maison", "lanternetempete": "chaleur", "stereoscope": "maison", "sonnaille": "cuisine", "oeuf": "lessive", "globe": "ecole", "machine": "maison", "boitesel": "cuisine", "barometre": "maison", "vaporisateur": "lessive", "montre": "maison", "friser": "lessive", "rabot": "metiers", "peselettre": "maison", "oiseau": "fetes", "kouglof": "cuisine", "moulinpoivre": "cuisine", "potlait": "cuisine", "epices": "cuisine", "hachoir": "cuisine", "saloir": "cuisine", "gardemanger": "cuisine", "moutardier": "bistrot", "ratdecave": "chaleur", "soufflet": "chaleur", "bouillotte": "chaleur", "carbure": "chaleur", "planchelaver": "lessive", "battoir": "lessive", "pichettoilette": "lessive", "blaireau": "lessive", "rouet": "lessive", "devidoir": "lessive", "mannequin": "lessive", "boutons": "lessive", "absinthe": "bistrot", "tirebouchon": "bistrot", "pichet": "bistrot", "portejournal": "bistrot", "caisse": "bistrot", "pompebiere": "bistrot", "carafe": "bistrot", "seauglace": "bistrot"};
+const COLL={"moulin": "cuisine", "boite": "cuisine", "marque": "cuisine", "poupee": "jouets", "cheval": "jouets", "tsf": "maison", "bassinoire": "chaleur", "lampe": "chaleur", "pyrogene": "bistrot", "attrape": "bistrot", "telephone": "maison", "accordeon": "bistrot", "couture": "lessive", "bruloir": "cuisine", "chaufferette": "chaleur", "siphon": "bistrot", "ours": "jouets", "encrier": "ecole", "gaufrier": "cuisine", "lampemine": "chaleur", "lessiveuse": "lessive", "toupie": "jouets", "phonographe": "maison", "balance": "cuisine", "moine": "chaleur", "bouteille": "bistrot", "voiture": "jouets", "plumier": "ecole", "fer": "lessive", "bougeoir": "chaleur", "broc": "lessive", "boitemusique": "maison", "baratte": "cuisine", "mouchettes": "chaleur", "briquet": "bistrot", "lanterne": "jouets", "ardoise": "ecole", "cafetiere": "cuisine", "rasoir": "lessive", "appareil": "maison", "lanternetempete": "chaleur", "stereoscope": "maison", "sonnaille": "cuisine", "oeuf": "lessive", "globe": "ecole", "machine": "maison", "boitesel": "cuisine", "barometre": "maison", "vaporisateur": "lessive", "montre": "maison", "friser": "lessive", "rabot": "metiers", "peselettre": "maison", "oiseau": "fetes", "kouglof": "cuisine", "moulinpoivre": "cuisine", "potlait": "cuisine", "epices": "cuisine", "hachoir": "cuisine", "saloir": "cuisine", "gardemanger": "cuisine", "moutardier": "bistrot", "ratdecave": "chaleur", "soufflet": "chaleur", "bouillotte": "chaleur", "carbure": "chaleur", "planchelaver": "lessive", "battoir": "lessive", "pichettoilette": "lessive", "blaireau": "lessive", "rouet": "lessive", "devidoir": "lessive", "mannequin": "lessive", "boutons": "lessive", "absinthe": "bistrot", "tirebouchon": "bistrot", "pichet": "bistrot", "portejournal": "bistrot", "caisse": "bistrot", "pompebiere": "bistrot", "carafe": "bistrot", "seauglace": "bistrot", "boulier": "ecole", "cartable": "ecole", "taillecrayon": "ecole", "equerre": "ecole", "microscope": "ecole", "cloche": "ecole", "plumes": "ecole", "compastableau": "ecole", "bilboquet": "jouets", "poupeechiffon": "jouets", "diabolo": "jouets", "cerceau": "jouets", "train": "jouets", "soldats": "jouets", "kaleidoscope": "jouets", "quilles": "jouets", "dinette": "jouets", "chevalbaton": "jouets", "guignol": "jouets", "cordesauter": "jouets", "pendule": "maison", "reveil": "maison", "longuevue": "maison", "boussole": "maison", "loupe": "maison", "sulfure": "maison", "coffret": "maison", "canne": "maison", "eventail": "maison", "ombrelle": "maison", "flacon": "maison", "miroir": "maison", "piedcordonnier": "metiers", "metrepliant": "metiers", "niveau": "metiers", "burette": "metiers", "lampesouder": "metiers", "fersouder": "metiers", "trebuchet": "metiers", "mortier": "metiers", "ciseaux": "metiers", "serpe": "metiers", "sabots": "metiers", "potcolle": "metiers", "seautraite": "cuisine", "bidonlait": "cuisine", "faisselle": "cuisine", "mangeoire": "cuisine", "arrosoir": "cuisine", "clochejardin": "cuisine", "secateur": "cuisine", "ruche": "cuisine", "valise": "voyage", "lanternesignal": "voyage", "poincon": "voyage", "sifflet": "voyage", "malle": "voyage", "pharevelo": "voyage", "sonnette": "voyage", "pompevelo": "voyage", "klaxon": "voyage", "jumelles": "voyage", "chapeliere": "voyage", "casqueaviateur": "voyage", "orgue": "fetes", "tambour": "fetes", "harmonica": "fetes", "lampion": "fetes"};
 const STEPINFO={
  dust:{label:'Dépoussiérer',ins:'Frottez du doigt pour enlever la poussière.',r:46,s:.8,f:1700,q:.8},
  rust:{label:'Dérouiller',ins:'Frottez fort sur le métal pour enlever la rouille.',r:34,s:.32,f:900,q:1.6},
@@ -1418,7 +1759,7 @@ $('chinerBtn').onclick=()=>{audio();pick=null;$('found').classList.add('hide');
   const NC=crates();$('nbCartons').textContent=NC>3?'Quatre':'Trois';$('chinerScene').classList.toggle('c4',NC>3);$('chinerScene').innerHTML=[...Array(NC).keys()].map(i=>`<button class="crate" data-i="${i}" style="left:${NC>3?15+i*12.3:18+i*15.5}%;${NC>3?'width:12.5%':''}" aria-label="Carton ${i+1}"><span class="tape"></span><img alt=""><span class="fl"></span><span class="fr"></span><span class="lbl">${NC>3?'n°':'Lot n°'} ${i+1}</span></button>`).join('');
   document.querySelectorAll('.crate').forEach(b=>b.onclick=()=>openBox(b));show('chiner')};
 function puffs(el){const sc=$('chinerScene'),r=el.getBoundingClientRect(),q=sc.getBoundingClientRect();for(let i=0;i<10;i++){const p=document.createElement('span');p.className='puff';p.style.left=(r.left-q.left+r.width*rnd(.2,.8))+'px';p.style.top=(r.top-q.top+rnd(0,10))+'px';p.style.setProperty('--dx',rnd(-40,40)+'px');p.style.setProperty('--dy',rnd(-50,-10)+'px');sc.appendChild(p);setTimeout(()=>p.remove(),1000)}}
-const ORDER=["moulin", "poupee", "tsf", "bassinoire", "lampe", "pyrogene", "cheval", "attrape", "boite", "marque", "bruloir", "chaufferette", "siphon", "ours", "telephone", "encrier", "gaufrier", "lampemine", "lessiveuse", "accordeon", "toupie", "phonographe", "balance", "moine", "couture", "bouteille", "voiture", "plumier", "fer", "bougeoir", "broc", "boitemusique", "baratte", "mouchettes", "briquet", "lanterne", "ardoise", "cafetiere", "rasoir", "appareil", "lanternetempete", "stereoscope", "sonnaille", "oeuf", "globe", "machine", "boitesel", "barometre", "vaporisateur", "montre", "peselettre", "friser", "rabot", "soufflet", "saloir", "pichet", "ratdecave", "moutardier", "carafe", "pichettoilette", "boutons", "seauglace", "caisse", "battoir", "pompebiere", "blaireau", "tirebouchon", "kouglof", "gardemanger", "rouet", "portejournal", "mannequin", "carbure", "epices", "devidoir", "potlait", "moulinpoivre", "absinthe", "planchelaver", "hachoir", "bouillotte"];
+const ORDER=["moulin", "poupee", "tsf", "bassinoire", "lampe", "pyrogene", "cheval", "attrape", "boite", "marque", "bruloir", "chaufferette", "siphon", "ours", "telephone", "encrier", "gaufrier", "lampemine", "lessiveuse", "accordeon", "toupie", "phonographe", "balance", "moine", "couture", "bouteille", "voiture", "plumier", "fer", "bougeoir", "broc", "boitemusique", "baratte", "mouchettes", "briquet", "lanterne", "ardoise", "cafetiere", "rasoir", "appareil", "lanternetempete", "stereoscope", "sonnaille", "oeuf", "globe", "machine", "boitesel", "barometre", "vaporisateur", "montre", "peselettre", "friser", "rabot", "soufflet", "saloir", "pichet", "ratdecave", "moutardier", "carafe", "pichettoilette", "boutons", "seauglace", "caisse", "battoir", "pompebiere", "blaireau", "tirebouchon", "kouglof", "gardemanger", "rouet", "portejournal", "mannequin", "carbure", "epices", "devidoir", "potlait", "moulinpoivre", "absinthe", "planchelaver", "hachoir", "bouillotte", "diabolo", "flacon", "cartable", "clochejardin", "train", "ombrelle", "loupe", "longuevue", "harmonica", "malle", "potcolle", "dinette", "jumelles", "boulier", "mortier", "metrepliant", "pompevelo", "cerceau", "klaxon", "pendule", "ruche", "faisselle", "arrosoir", "reveil", "eventail", "casqueaviateur", "miroir", "mangeoire", "chevalbaton", "tambour", "sifflet", "guignol", "bilboquet", "poincon", "sabots", "trebuchet", "sulfure", "seautraite", "bidonlait", "sonnette", "lampion", "ciseaux", "kaleidoscope", "compastableau", "lampesouder", "pharevelo", "chapeliere", "burette", "lanternesignal", "quilles", "microscope", "coffret", "canne", "cloche", "taillecrayon", "soldats", "piedcordonnier", "equerre", "fersouder", "boussole", "orgue", "niveau", "valise", "poupeechiffon", "plumes", "secateur", "cordesauter", "serpe"];
 function openBox(b){if(pick)return;
   const unseen=ORDER.filter(id=>!S.album[id]).map(id=>OBJECTS.find(o=>o.id===id)),seen=Object.keys(S.album).length;
   const ords=(S.orders||[]).filter(o=>S.album[o.id]),ord=ords.length&&Math.random()<.22?ords[Math.floor(Math.random()*ords.length)]:null;
@@ -1601,7 +1942,7 @@ function fCave(p,trip){const story=S.av.ch===1;const sc=sceneFor(p,'La cave voû
 const HID=['🔑','🧦','🕯️','🧵','👓','🧸','⏰','🥄','📷','🎩','🪀','🧷','🪡','📯'];
 function fDebarras(p,trip){const story=S.av.ch===3;const sc=sceneFor(p,'La maison de Marcelle',story?'Marcelle vous a confié ses clés. Retrouvez les objets de la liste… et ce qu’Huguette lui avait laissé.':'Retrouvez les objets de la liste cachés dans la pièce.');
   const pool=HID.slice().sort(()=>Math.random()-.5).slice(0,story?3:4);if(story)pool.push('✉️');
-  const spots=[[8,30],[18,62],[30,44],[44,72],[56,36],[66,58],[78,28],[88,66],[26,84],[72,86],[50,52],[92,44]].sort(()=>Math.random()-.5);
+  const spots=[[8,34],[18,62],[30,44],[42,70],[56,36],[66,58],[80,30],[88,64],[24,74],[74,74],[50,52],[92,44]].sort(()=>Math.random()-.5);
   const list=document.createElement('div');list.className='avlist';list.innerHTML=pool.map(e=>`<span data-e="${e}">${e}</span>`).join('');sc.appendChild(list);
   let got=0;const r=drawPick((trip.boost||0)+.05);
   pool.forEach((e,i)=>{const b=document.createElement('button');b.className='avtiny';b.textContent=e;b.style.left=spots[i][0]+'%';b.style.top=spots[i][1]+'%';b.style.transform=`translate(-50%,-50%) rotate(${Math.round(Math.random()*50-25)}deg)`;
@@ -1718,6 +2059,53 @@ $('chinerBtn').onclick=()=>{audio();chinerHome()};
 
 const _afterSale=afterSale;afterSale=function(base,obj,pep){S.av.last=obj&&obj.name;return _afterSale(base,obj,pep)};
 const _toEtal=toEtal;toEtal=function(){_toEtal();if(S.notaire&&S.av.ch===0&&(S.nres||0)>=3)setTimeout(()=>{if($('story').classList.contains('hide'))avAdvance(1,{name:S.av.last||'l’objet'})},700)};
+
+/* ================= SAISON 2 : Le carnet des souvenirs (après les dettes) ================= */
+const SV=[
+ {id:'ours',who:'Lucien, le facteur à la retraite',e:'📮',ask:'Mon ours Pompon… Ma mère l’avait vendu à Huguette l’hiver 1956, pour acheter du charbon. J’avais six ans. Je ne l’ai jamais oublié.',thx:'Lucien serre Pompon contre lui, les yeux brillants : « Il sent encore le grenier de la maison. » Il repart en sifflotant, l’ours sous le bras.',rew:80},
+ {id:'phonographe',who:'Gaby, la patronne du bal',e:'💃',ask:'Le phono de mon père ! Avant l’orchestre, c’est lui qui faisait danser tout le bal du samedi.',thx:'Ce soir, au bal « Chez Gaby », on a remis un vieux disque sur le phono. Toute la salle s’est arrêtée pour écouter.',rew:100},
+ {id:'montre',who:'Firmin, le quincaillier',e:'🔧',ask:'La montre de mon grand-père, cheminot à la gare. Elle a donné l’heure à des milliers de trains.',thx:'Firmin remonte la montre, l’écoute, et la glisse dans la poche de son gilet : « Elle ne me quittera plus. Et ton ardoise chez moi est effacée pour toujours ! »',rew:110},
+ {id:'poupee',who:'Mme Josette Caron',e:'👵',ask:'Ma poupée de communion, avec sa robe que maman avait cousue. Je l’ai vendue à Huguette le jour où mon mari a perdu son travail.',thx:'Josette recoiffe la poupée avec mille précautions : « Je vais la donner à ma petite-fille. Comme ça, l’histoire continue. »',rew:120},
+ {id:'machine',who:'Maître Delattre, le notaire',e:'🖋️',ask:'La machine à écrire de mon premier clerc. Toutes les lettres du village sont passées par elle, même celle qui vous a fait venir ici.',thx:'Le notaire tape une ligne, juste pour entendre le bruit : « Voilà. Le dossier Vasseur est enfin classé… avec les honneurs. »',rew:130},
+ {id:'boitemusique',who:'Marcelle Leroux',e:'💐',ask:'La boîte à musique de mon mariage. Huguette me l’avait gardée « en attendant des jours meilleurs ». Les voilà, je crois.',thx:'Marcelle tourne la clé. Une petite valse s’élève dans sa chambre de la maison de retraite, et toutes les voisines de couloir viennent écouter.',rew:140},
+ {id:'appareil',who:'Le docteur Morel',e:'🩺',ask:'L’appareil photo de ma mère. Elle a photographié tous les mariages de Saint-Chinon pendant trente ans.',thx:'Le docteur feuillette un vieil album et vous montre une photo : Huguette, jeune, devant sa boutique, en 1962. « C’est ma mère qui l’a prise. »',rew:150},
+ {id:'globe',who:'Mlle Arnaud, l’institutrice',e:'📚',ask:'Le globe de l’école communale ! Les enfants le faisaient tourner pour choisir où ils partiraient en voyage « plus tard ».',thx:'Le globe retrouve sa place sur le bureau de la classe. Le premier élève qui le fait tourner tombe sur… Saint-Chinon. Tout le monde rit.',rew:160},
+ {id:'lanterne',who:'René, le projectionniste du Rex',e:'🎞️',ask:'La lanterne magique de mon oncle. Avant le cinéma, c’était elle, la séance du dimanche.',thx:'Au Rex, avant le film, René projette les vieilles plaques peintes de la lanterne. Les enfants applaudissent comme si c’était un film en couleurs.',rew:170},
+ {id:'toupie',who:'Les jumeaux Dufour',e:'👬',ask:'Notre toupie ! On se battait tout le temps pour savoir à qui elle était. On a 75 ans, et on se dispute encore.',thx:'Les jumeaux lancent la toupie sur la place. Elle tourne, tourne… et ils décident enfin qu’elle sera à eux deux.',rew:180},
+ {id:'voiture',who:'M. Vautrin',e:'🎩',ask:'… Ne le dites à personne. Ma première voiture mécanique. Ma mère l’a vendue à Huguette quand mon père est parti. J’ai voulu racheter toute la place pour la retrouver, je crois.',thx:'Vautrin remonte la petite voiture et la regarde rouler sur le comptoir. Pour la première fois, vous le voyez sourire : « Merci. Vraiment. »',rew:200},
+ {id:'accordeon',who:'La fanfare de Saint-Chinon',e:'🎺',ask:'L’accordéon du père Leroux, qui ouvrait chaque défilé de la fête des Lys. Sans lui, la fanfare n’a jamais sonné pareil.',thx:'Dimanche, l’accordéon ouvre le défilé. Derrière lui, tout le village marche, et quelqu’un a accroché un portrait d’Huguette à la vitrine de votre boutique.',rew:250}
+];
+S.sv=S.sv||{k:0,intro:false};
+function svOn(){return (S.paid||0)>=DEBTS.length}
+function svCur(){return svOn()&&S.sv.k<SV.length?SV[S.sv.k]:null}
+function svIntro(){S.sv.intro=true;save();
+  letterBox(`<div class="head"><span>Sous la 3e latte du plancher</span><span>Une boîte à biscuits</span></div><h3>Le carnet des souvenirs</h3>
+  <div class="body"><p>Comme promis, sous la troisième latte de l’arrière-boutique : une vieille boîte à biscuits. Dedans, le carnet d’Huguette.</p>
+  <p class="hand">« Chaque ligne de ce carnet, c’est un objet que j’ai racheté pour aider quelqu’un, en promettant de le garder. Je n’ai pas pu tous les rendre. Fais-le pour moi : restaure-les, et rapporte-les à leur famille. »</p>
+  <p>Douze noms, douze objets. Le premier : <b>${SV[0].who}</b>.</p></div>
+  <div class="reward"><span>📖</span><span>Nouveau : le <b>carnet des souvenirs</b>. Les objets recherchés apparaîtront plus souvent en chinant.</span></div>
+  <div class="btns"><button class="gold" id="svGo">Commencer</button></div>`);$('svGo').onclick=()=>{closeLetter();svAsk()}}
+function svAsk(){const s=svCur();if(!s)return;const o=OBJECTS.find(x=>x.id===s.id);
+  letterBox(`<div class="head"><span>📖 Carnet des souvenirs</span><span>${S.sv.k+1} / ${SV.length}</span></div><h3>${s.e} ${s.who}</h3>
+  <div class="body"><p class="hand">« ${s.ask} »</p><div class="svobj"><img src="${imgO(o,false)}" alt=""><span>À retrouver : <b>${o.name}</b><br><small>Chinez, restaurez-le, puis rendez-le. Récompense : ${s.rew} 🪙</small></span></div></div>
+  <div class="btns"><button class="gold" id="svOk">Je m’en occupe !</button></div>`);$('svOk').onclick=closeLetter}
+function svDone(){const s=svCur();S.coins+=s.rew;S.sv.k++;S.nres=(S.nres||0)+1;save();updateTop();confetti();chime();
+  const last=S.sv.k>=SV.length;if(last)S.coins+=1000,save(),updateTop();
+  letterBox(`<div class="head"><span>📖 Carnet des souvenirs</span><span>${S.sv.k} / ${SV.length}</span></div><h3>${s.e} Merci !</h3>
+  <div class="body"><p>${s.thx}</p></div><div class="reward"><span>🪙</span><span>+${s.rew} 🪙${last?' · Carnet complet : <b>+1000 🪙</b> et le titre « Mémoire du village »':''}</span></div>
+  ${last?'<div class="body"><p class="hand">Sur la dernière page du carnet, d’une autre écriture, quelqu’un a ajouté : « Rendu. Tout. Merci. »</p></div>':''}
+  <div class="btns"><button class="gold" id="svNext">${last?'Quelle histoire…':'Souvenir suivant'}</button></div>`);
+  $('svNext').onclick=()=>{closeLetter();R=null;if(!last)svAsk();toEtal()}}
+/* tirage : l'objet recherché sort plus souvent */
+const _drawPick=drawPick;drawPick=function(boost){const s=svCur();if(s&&Math.random()<.3){const o=OBJECTS.find(x=>x.id===s.id);if(o)return {obj:o,pep:Math.random()<pepChance(.18+(boost||0))}}return _drawPick(boost)};
+const _openBox=openBox;openBox=function(b){const s=svCur();if(s&&!pick&&Math.random()<.3){const o=OBJECTS.find(x=>x.id===s.id);if(o){pick={obj:o,pep:false};b.classList.add('shake');document.querySelectorAll('.crate').forEach(x=>{if(x!==b)x.disabled=true});b.querySelector('img').src=imgO(o,false);setTimeout(()=>{b.classList.remove('shake');b.classList.add('open');puffs(b)},450);setTimeout(()=>showFound(o,false,'📖 C’est l’objet du carnet des souvenirs !'),1400);return}}return _openBox(b)};
+/* révélation : bouton « Rendre » */
+const _finish2=finish;finish=function(){_finish2();const s=svCur();if(R&&s&&R.obj.id===s.id){const db=$('deliverBtn');db.classList.remove('hide');db.dataset.sv='1';db.innerHTML=`💌 Rendre à ${s.who}<br><b>+${s.rew} 🪙</b>`}else $('deliverBtn').dataset.sv=''};
+const _dlv=$('deliverBtn').onclick;$('deliverBtn').onclick=()=>{if($('deliverBtn').dataset.sv==='1'&&svCur()){$('deliverBtn').dataset.sv='';svDone();return}_dlv&&_dlv()};
+/* bandeau dans « Où chiner » + déclenchement */
+const _chinerHome=chinerHome;chinerHome=function(){_chinerHome();const s=svCur();if(s){const o=OBJECTS.find(x=>x.id===s.id),have=S.album[s.id];
+  $('chSub').insertAdjacentHTML('beforeend',`<button class="avbook sv" id="svBook"><span>📖</span><span><b>Carnet des souvenirs · ${S.sv.k+1}/${SV.length}</b><br><small>Retrouver « ${o.name} » pour ${s.who}${have?' (déjà dans votre album : il peut ressortir en chinant)':''}</small></span></button>`);$('svBook').onclick=()=>{audio();click();svAsk()}}};
+const _toEtal2=toEtal;toEtal=function(){_toEtal2();if(S.notaire&&svOn()&&!S.sv.intro&&(S.paid||0)>=DEBTS.length)setTimeout(()=>{if($('story').classList.contains('hide'))svIntro()},1600)};
 
 }
 </script>
