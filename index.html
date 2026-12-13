@@ -83,6 +83,8 @@ button.wood{background:var(--wood)}button.gold{background:var(--gold);color:#2e2
 .avrepair{white-space:nowrap}
 .avhand{position:absolute;z-index:4;font-size:26px;transform:translate(-50%,-20%);pointer-events:none;opacity:0;filter:drop-shadow(0 0 6px rgba(255,230,150,.8))}
 .svobj{display:flex;gap:10px;align-items:center;background:#f3f7f4;border-radius:12px;padding:8px;margin-top:6px}.svobj img{width:72px;height:72px;object-fit:contain}.svobj small{color:var(--soft)}.avbook.sv{background:#eef6f2;border-color:var(--sage);margin-top:6px}
+.avhid.lit{z-index:5;animation:avlit 1.2s ease-in-out infinite}.avhid.lit img{filter:drop-shadow(0 0 10px rgba(255,220,120,.9))}@keyframes avlit{50%{filter:drop-shadow(0 0 14px rgba(255,215,110,1))}}
+.ledgerx{display:flex;flex-wrap:wrap;gap:4px 14px;justify-content:space-between;border-top:1px dashed var(--line);margin-top:10px;padding-top:8px;font-size:13.5px}.ledgerx small{width:100%;color:var(--soft);font-size:12px}
 </style>
 </head>
 <body>
@@ -435,7 +437,7 @@ body.big{zoom:1.12}
 .streak{display:flex;gap:6px;justify-content:center;margin:8px 0}.streak span{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#ebe6dc;font-size:13px;font-weight:800}.streak span.on{background:var(--gold)}
 </style>
 
-<script src="assets1.js?v=19"></script><script src="assets2.js?v=19"></script><script src="assets3.js?v=19"></script><script src="assets4.js?v=19"></script>
+<script src="assets1.js?v=20"></script><script src="assets2.js?v=20"></script><script src="assets3.js?v=20"></script><script src="assets4.js?v=20"></script>
 <script>
 {
 const ASSETS=window.__A;
@@ -1828,9 +1830,9 @@ const PLACES=[
  {id:'grenier',n:'Le grenier d’Huguette',ic:'🕯️',d:'Soulevez les draps, ouvrez les valises.',mode:'Fouille',bg:'av_grenier',ok:()=>true},
  {id:'vide',n:'Vide-grenier de la place',ic:'🎪',d:'Choisissez un objet et marchandez.',mode:'Marchandage',bg:'av_vide',ok:()=>(S.nres||0)>=2||S.av.ch>=1,lock:'Après 2 objets restaurés'},
  {id:'cave',n:'La cave voûtée',ic:'🔦',d:'Dans le noir, à la lampe torche.',mode:'Lampe torche',bg:'av_cave',ok:()=>S.av.ch>=1,lock:'Suivez le carnet d’Huguette'},
- {id:'debarras',n:'La maison de Marcelle',ic:'🏠',d:'Un débarras : retrouvez la liste d’objets.',mode:'Cherche et trouve',bg:'av_maison',trip:1,ok:()=>S.av.ch>=3,lock:'Il faut la camionnette'},
- {id:'riviere',n:'Les berges du Lys',ic:'📡',d:'Détecteur : chaud… froid… creusez !',mode:'Détecteur',bg:'av_riviere',trip:1,ok:()=>S.av.ch>=6,lock:'Suivez le carnet d’Huguette'},
- {id:'ventes',n:'La salle des ventes',ic:'🔨',d:'Enchérissez contre M. Vautrin.',mode:'Enchères',bg:'av_ventes',trip:1,ok:()=>S.av.ch>=7,lock:'Suivez le carnet d’Huguette'}
+ {id:'debarras',n:'La maison de Marcelle',ic:'🏠',d:'Un débarras : retrouvez la liste d’objets.',mode:'Cherche et trouve',bg:'av_maison',trip:1,ok:()=>S.av.ch>=3||qDone('place'),lock:'Il faut la camionnette (carnet ch. 2) ou la place rachetée'},
+ {id:'riviere',n:'Les berges du Lys',ic:'📡',d:'Détecteur : chaud… froid… creusez !',mode:'Détecteur',bg:'av_riviere',trip:1,ok:()=>S.av.ch>=6||qDone('gare'),lock:'Carnet d’Huguette (ch. 6) ou quartier de la gare racheté'},
+ {id:'ventes',n:'La salle des ventes',ic:'🔨',d:'Enchérissez contre M. Vautrin.',mode:'Enchères',bg:'av_ventes',trip:1,ok:()=>S.av.ch>=7||qDone('ville'),lock:'Carnet d’Huguette (ch. 7) ou toute la ville rachetée'}
 ];
 const FUEL=15;
 function avImg(k){return ASSETS[k]||ASSETS.decor}
@@ -1922,7 +1924,7 @@ function haggle(sc,obj,price,who,trip){const ov=document.createElement('div');ov
     if(!obj){avAdvance(6);return}
     const pep=Math.random()<pepChance(.22+(trip.boost||0));showFound(obj,pep,`Acheté ${cur} 🪙 à ${who[1]}.`)};upd()}
 /* ---------- 🔦 Cave : lampe torche ---------- */
-function fCave(p,trip){const story=S.av.ch===1;const sc=sceneFor(p,'La cave voûtée',story?'Il fait noir… Glissez le doigt : la lumière éclaire juste au-dessus. Trouvez ce qu’Huguette a caché « là où dort la lumière ».':'Glissez le doigt : la lumière éclaire juste au-dessus. Posez la lumière sur l’objet caché et touchez.');
+function fCave(p,trip){const story=S.av.ch===1;const sc=sceneFor(p,'La cave voûtée',story?'Il fait noir… Promenez la lumière (elle éclaire au-dessus du doigt). Quand un objet brille, touchez-le directement !':'Promenez la lumière (elle éclaire au-dessus du doigt). Quand l’objet caché brille, touchez-le directement !');
   const r=drawPick(trip.boost||0);const items=[];
   if(story)items.push({k:'key',x:86,y:48,html:'<span class="avkey">🗝️</span>'});
   const spots=[[30,72],[52,74],[70,70],[40,60],[18,74],[62,62],[45,66],[84,72]],s=spots[Math.floor(Math.random()*spots.length)];
@@ -1931,10 +1933,10 @@ function fCave(p,trip){const story=S.av.ch===1;const sc=sceneFor(p,'La cave voû
   const bat=document.createElement('div');bat.className='avbat';bat.innerHTML='🔋 <i></i>';sc.appendChild(bat);
   let L=100,rad=17,found=0;const t0=performance.now();
   items.forEach(it=>{const e=document.createElement('button');e.className='avhid';e.style.left=it.x+'%';e.style.top=it.y+'%';e.innerHTML=it.html;sc.insertBefore(e,dark);it.el=e});
-  let px=50,py=40;const move=e=>{const q=sc.getBoundingClientRect();const off=e.pointerType==='mouse'?0:Math.min(80,q.height*.2);px=(e.clientX-q.left)/q.width*100;py=Math.max(0,(e.clientY-off-q.top)/q.height*100);hand.style.left=(e.clientX-q.left)+'px';hand.style.top=(e.clientY-q.top)+'px';hand.style.opacity=off?1:0;paint()};const hand=document.createElement('span');hand.className='avhand';hand.textContent='🔦';sc.appendChild(hand);
+  let px=50,py=40;const move=e=>{const q=sc.getBoundingClientRect();const off=e.pointerType==='mouse'?0:Math.min(80,q.height*.2);px=(e.clientX-q.left)/q.width*100;py=Math.max(0,(e.clientY-off-q.top)/q.height*100);hand.style.left=(e.clientX-q.left)+'px';hand.style.top=(e.clientY-q.top)+'px';hand.style.opacity=off?1:0;paint();const q2=sc.getBoundingClientRect();items.forEach(it=>{if(!it.lit&&Math.hypot((px-it.x)*q2.width/100,(py-it.y)*q2.height/100)<q2.width*rad/100*.9){it.lit=1;it.el.classList.add('lit');tone(1200,.12,'sine',.07)}})};const hand=document.createElement('span');hand.className='avhand';hand.textContent='🔦';sc.appendChild(hand);
   const paint=()=>{dark.style.background=`radial-gradient(circle at ${px}% ${py}%,transparent 0,transparent ${rad*.55}%,rgba(8,6,12,.5) ${rad*.8}%,rgba(8,6,12,.9) ${rad}%)`};paint();
-  sc.addEventListener('pointermove',move);sc.addEventListener('pointerdown',e=>{move(e);const q=sc.getBoundingClientRect();
-    items.forEach(it=>{if(it.got)return;const dx=(px-it.x)*q.width/100,dy=(py-it.y)*q.height/100;if(Math.hypot(dx,dy)<q.width*.07){it.got=true;found++;it.el.classList.add('got');chime();buzz(30);
+  sc.addEventListener('pointermove',move);sc.addEventListener('pointerdown',e=>{const q=sc.getBoundingClientRect(),fx=(e.clientX-q.left)/q.width*100,fy=(e.clientY-q.top)/q.height*100;move(e);
+    items.forEach(it=>{if(it.got)return;const dx=(px-it.x)*q.width/100,dy=(py-it.y)*q.height/100,fd=Math.hypot((fx-it.x)*q.width/100,(fy-it.y)*q.height/100);if(Math.hypot(dx,dy)<q.width*.07||(it.lit&&fd<q.width*.1)){it.got=true;found++;it.el.classList.add('got');chime();buzz(30);
       if(it.k==='key'){floatTxt(sc,it.el,'Une vieille clé, avec une étiquette : « GARAGE » !');S.av.key=1;save()}
       if(found===items.length){dark.style.transition='opacity 1s';dark.style.opacity=0;setTimeout(()=>{showFound(r.obj,r.pep,story?'Et à côté de la clé…':'Sous la lumière de la lampe…');if(story)setTimeout(()=>avAdvance(2,null,true),2200)},700)}}})});
   (function tick(){if(!sc.isConnected||found===items.length)return;L=Math.max(0,100-(performance.now()-t0)/350);bat.querySelector('i').style.width=L+'%';rad=L>0?17:11;paint();if(L<=0&&!sc.dataset.low){sc.dataset.low=1;toast('La pile faiblit… la lumière rétrécit !')}requestAnimationFrame(tick)})()}
@@ -2059,6 +2061,9 @@ $('chinerBtn').onclick=()=>{audio();chinerHome()};
 
 const _afterSale=afterSale;afterSale=function(base,obj,pep){S.av.last=obj&&obj.name;return _afterSale(base,obj,pep)};
 const _toEtal=toEtal;toEtal=function(){_toEtal();if(S.notaire&&S.av.ch===0&&(S.nres||0)>=3)setTimeout(()=>{if($('story').classList.contains('hide'))avAdvance(1,{name:S.av.last||'l’objet'})},700)};
+
+const _rl=renderLedger;renderLedger=function(){_rl();const L=$('ledger');if(!L)return;let x=L.querySelector('.ledgerx');if(!x){x=document.createElement('div');x.className='ledgerx';L.appendChild(x)}
+  const n=(S.owned||[]).length,r=recettes(),vb=vitrineBonus();x.innerHTML=`<span>🏘️ Propriétés <b>${n} / 12</b></span><span>🪙 Bonus par objet restauré <b>+${r+vb}</b></span><small>${r} des commerces · ${vb} de la vitrine${(S.tools||[]).length?` · ${(S.tools||[]).length} outil${(S.tools||[]).length>1?'s':''}`:''}</small>`};
 
 /* ================= SAISON 2 : Le carnet des souvenirs (après les dettes) ================= */
 const SV=[
