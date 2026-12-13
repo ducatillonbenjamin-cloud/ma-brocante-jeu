@@ -81,6 +81,7 @@ button.wood{background:var(--wood)}button.gold{background:var(--gold);color:#2e2
 .avrepair{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);z-index:6}
 .avch{padding-left:20px;margin:0}.avch li{margin:0 0 8px;font-size:14.5px}.avch li.ok{color:var(--soft)}.avch li.ok b::after{content:' ✓';color:var(--sage)}.avch li.cur b{color:var(--wood2)}.avch li.lock{color:#bbb}
 .avrepair{white-space:nowrap}
+.avhand{position:absolute;z-index:4;font-size:26px;transform:translate(-50%,-20%);pointer-events:none;opacity:0;filter:drop-shadow(0 0 6px rgba(255,230,150,.8))}
 </style>
 </head>
 <body>
@@ -243,7 +244,7 @@ body.on-intro main{max-width:none;padding:0}
 .map img{display:block;width:100%}.map .m0{filter:grayscale(.55) brightness(1.03) contrast(.9)}.map .m1{position:absolute;inset:0;height:100%;filter:saturate(1.15) brightness(1.06);animation:lit 1.2s ease-out}
 @keyframes lit{from{opacity:0}}
 .pin{position:absolute;transform:translate(-50%,-50%);min-height:0;width:34px;height:34px;padding:0;border-radius:50%;font-size:16px;background:rgba(31,92,80,.85);color:#fffaf0;border:2px solid #fffaf0;box-shadow:0 2px 6px rgba(0,0,0,.4)}
-.pin.own{background:#3f7a4f}.pin.ok{background:var(--gold);animation:glowT 1.4s infinite}.pin.lock{opacity:.7;font-size:13px}.pin.vt{background:#9b2f1e;animation:glowT 1s infinite}
+.map .pin{z-index:3}.pin .pprice{position:absolute;top:100%;left:50%;transform:translateX(-50%);margin-top:2px;background:rgba(255,255,255,.95);color:var(--wood2);font:800 10px Nunito,sans-serif;padding:1px 5px;border-radius:8px;white-space:nowrap;box-shadow:0 1px 3px rgba(0,0,0,.2)}.pin .pprice::after{content:' 🪙'}.pin.own{background:#3f7a4f}.pin.ok{background:var(--gold);animation:glowT 1.4s infinite}.pin.lock{opacity:.7;font-size:13px}.pin.vt{background:#9b2f1e;animation:glowT 1s infinite}
 .maplg{font-size:12px;color:var(--soft);text-align:center;margin:-8px 0 12px}
 .bimg{width:56px;height:56px;border-radius:10px;object-fit:cover;flex:none;box-shadow:0 2px 4px rgba(0,0,0,.2)}
 .shop:not(.own) .bimg{filter:grayscale(.6) brightness(.9)}.shop.vt{border:2px solid #9b2f1e}.vtr{color:#9b2f1e!important;font-weight:700}
@@ -433,7 +434,7 @@ body.big{zoom:1.12}
 .streak{display:flex;gap:6px;justify-content:center;margin:8px 0}.streak span{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#ebe6dc;font-size:13px;font-weight:800}.streak span.on{background:var(--gold)}
 </style>
 
-<script src="assets1.js?v=16"></script><script src="assets2.js?v=16"></script><script src="assets3.js?v=16"></script><script src="assets4.js?v=16"></script>
+<script src="assets1.js?v=17"></script><script src="assets2.js?v=17"></script><script src="assets3.js?v=17"></script><script src="assets4.js?v=17"></script>
 <script>
 {
 const ASSETS=window.__A;
@@ -1272,14 +1273,14 @@ function toVille(){audio();const n=(S.owned||[]).length;
   $('villeMap').innerHTML=mapHTML()+tools+QUARTIERS.map((q,i)=>{const open=qOpen(i),done=qDone(q.id);
    return `<div class="quart${open?'':' locked'}${done?' done':''}"><div class="qh"><span class="qe">${open?q.emo:'🔒'}</span><div><h3>${q.name}</h3><small>${open?(done?'✅ Quartier racheté !':`${q.shops.filter(s=>own(s.id)).length} / ${q.shops.length} lieux`):q.lock}</small></div></div>
    ${open?`<p class="qi">${done?q.done:q.intro}</p>`:''}
-   ${open&&q.shops.length?`<div class="shops">${q.shops.map(s=>{const o=own(s.id),ok=S.coins>=s.price;
+   ${q.shops.length?`<div class="shops">${q.shops.map(s=>{const o=own(s.id),ok=open&&S.coins>=s.price;
      const vt=S.vt&&S.vt.id===s.id;
      return `<div class="shop${o?' own':''}${vt?' vt':''}" id="shop_${s.id}"><img class="bimg" src="${ASSETS['b_'+s.id]}" alt=""><div class="sb"><b>${s.name}</b><small>${o?'✅ À vous · ':''}+${s.rec} 🪙 par objet restauré</small>${vt?`<small class="vtr">🎩 Vautrin le veut ! Rachetez-le dans les ${S.vt.left} prochains objets : 25 % remboursés.</small>`:''}<small class="perk">${s.perk}</small></div>
-     ${o?'':`<button class="${ok?'gold':'ghost'} buy" data-s="${s.id}" ${ok?'':'disabled'}>${ok?'Racheter':'🔒'}<br><b>${s.price} 🪙</b></button>`}</div>`}).join('')}</div>`:''}
+     ${o?'':`<button class="${ok?'gold':'ghost'} buy" data-s="${s.id}" ${ok?'':'disabled'}>${ok?'Racheter':open?'Il manque '+(s.price-S.coins):'🔒 Quartier fermé'}<br><b>${s.price} 🪙</b></button>`}</div>`}).join('')}</div>`:''}
    ${!open&&i===QUARTIERS.length-1?`<p class="qi">${q.intro}</p>`:''}</div>`}).join('');
   $('villeMap').querySelectorAll('.buy[data-s]').forEach(b=>b.onclick=()=>buy(b.dataset.s));
   $('villeMap').querySelectorAll('.buy[data-t]').forEach(b=>b.onclick=()=>buyTool(b.dataset.t));
-  $('villeMap').querySelectorAll('.pin').forEach(p=>p.onclick=()=>{const el=$('shop_'+p.dataset.p);if(el){el.scrollIntoView({behavior:'smooth',block:'center'});el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash')}else toast('🔒 '+QUARTIERS.find(q=>q.id===SHOPS[p.dataset.p].q).lock)});
+  $('villeMap').querySelectorAll('.pin').forEach(p=>p.onclick=()=>{const el=$('shop_'+p.dataset.p);if(el){el.scrollIntoView({behavior:'smooth',block:'center'});el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash')}{const s=SHOPS[p.dataset.p],q=QUARTIERS.find(x=>x.id===s.q),qi=QUARTIERS.indexOf(q);toast(`<b>${s.name}</b><br>${own(s.id)?'✅ Déjà à vous':`Prix : <b>${s.price} 🪙</b>`+(qOpen(qi)?(S.coins>=s.price?' · vous pouvez le racheter !':` · il manque ${s.price-S.coins} 🪙`):`<br>🔒 ${q.lock}`)}<br><small>+${s.rec} 🪙 par objet restauré</small>`,3400)}});
   show('ville')}
 function buy(id){const s=SHOPS[id];if(!s||own(id)||S.coins<s.price)return;S.owned=S.owned||[];S.coins-=s.price;S.owned.push(id);
   let beat=0;if(S.vt&&S.vt.id===id){beat=Math.round(s.price*.25);S.coins+=beat;S.vt=null;S.vtCool=4;S.vtWins=(S.vtWins||0)+1}save();updateTop();chime();buzz(60);confetti();
@@ -1342,7 +1343,7 @@ const POS={atelier:[26.6,72],cafe:[28,86],boulang:[83,75],quinc:[74,87],hotel:[2
 function mapHTML(){const owned=(S.owned||[]).filter(id=>POS[id]);
   const mask=owned.map(id=>`radial-gradient(ellipse 15% 11% at ${POS[id][0]}% ${POS[id][1]}%,#000 55%,transparent 100%)`).join(',');
   const pins=Object.keys(POS).map(id=>{const s=SHOPS[id],qi=QUARTIERS.findIndex(q=>q.id===s.q),o=own(id),op=qOpen(qi),ok=op&&!o&&S.coins>=s.price,vt=S.vt&&S.vt.id===id;
-    return `<button class="pin${o?' own':ok?' ok':op?'':' lock'}${vt?' vt':''}" data-p="${id}" style="left:${POS[id][0]}%;top:${POS[id][1]}%" aria-label="${s.name}">${o?'✅':vt?'🎩':ok?'🪙':op?'·':'🔒'}</button>`}).join('');
+    return `<button class="pin${o?' own':ok?' ok':op?'':' lock'}${vt?' vt':''}" data-p="${id}" style="left:${POS[id][0]}%;top:${POS[id][1]}%" aria-label="${s.name}">${o?'✅':vt?'🎩':ok?'🪙':op?'·':'🔒'}${o?'':`<span class="pprice">${s.price}</span>`}</button>`}).join('');
   return `<div class="map"><img src="${ASSETS.carte}" alt="Carte de Saint-Chinon" class="m0">${owned.length?`<img src="${ASSETS.carte}" alt="" class="m1" style="-webkit-mask-image:${mask};mask-image:${mask}">`:''}${pins}</div>
   <p class="maplg">✅ racheté · 🪙 rachat possible · 🎩 visé par Vautrin · 🔒 quartier fermé</p>`}
 /* Sauvegarde */
@@ -1580,16 +1581,16 @@ function haggle(sc,obj,price,who,trip){const ov=document.createElement('div');ov
     if(!obj){avAdvance(6);return}
     const pep=Math.random()<pepChance(.22+(trip.boost||0));showFound(obj,pep,`Acheté ${cur} 🪙 à ${who[1]}.`)};upd()}
 /* ---------- 🔦 Cave : lampe torche ---------- */
-function fCave(p,trip){const story=S.av.ch===1;const sc=sceneFor(p,'La cave voûtée',story?'Il fait noir… Promenez la lampe : trouvez ce qu’Huguette a caché « là où dort la lumière ».':'Promenez la lampe torche et touchez l’objet caché.');
+function fCave(p,trip){const story=S.av.ch===1;const sc=sceneFor(p,'La cave voûtée',story?'Il fait noir… Glissez le doigt : la lumière éclaire juste au-dessus. Trouvez ce qu’Huguette a caché « là où dort la lumière ».':'Glissez le doigt : la lumière éclaire juste au-dessus. Posez la lumière sur l’objet caché et touchez.');
   const r=drawPick(trip.boost||0);const items=[];
   if(story)items.push({k:'key',x:86,y:48,html:'<span class="avkey">🗝️</span>'});
-  const spots=[[30,78],[52,86],[70,80],[40,62],[15,88],[62,66],[45,92]],s=spots[Math.floor(Math.random()*spots.length)];
+  const spots=[[30,72],[52,74],[70,70],[40,60],[18,74],[62,62],[45,66],[84,72]],s=spots[Math.floor(Math.random()*spots.length)];
   items.push({k:'obj',x:s[0],y:s[1],html:`<img src="${imgO(r.obj,r.pep)}" alt="">`});
   const dark=document.createElement('div');dark.className='avdark';sc.appendChild(dark);
   const bat=document.createElement('div');bat.className='avbat';bat.innerHTML='🔋 <i></i>';sc.appendChild(bat);
   let L=100,rad=17,found=0;const t0=performance.now();
   items.forEach(it=>{const e=document.createElement('button');e.className='avhid';e.style.left=it.x+'%';e.style.top=it.y+'%';e.innerHTML=it.html;sc.insertBefore(e,dark);it.el=e});
-  let px=50,py=40;const move=e=>{const q=sc.getBoundingClientRect();px=(e.clientX-q.left)/q.width*100;py=(e.clientY-q.top)/q.height*100;paint()};
+  let px=50,py=40;const move=e=>{const q=sc.getBoundingClientRect();const off=e.pointerType==='mouse'?0:Math.min(80,q.height*.2);px=(e.clientX-q.left)/q.width*100;py=Math.max(0,(e.clientY-off-q.top)/q.height*100);hand.style.left=(e.clientX-q.left)+'px';hand.style.top=(e.clientY-q.top)+'px';hand.style.opacity=off?1:0;paint()};const hand=document.createElement('span');hand.className='avhand';hand.textContent='🔦';sc.appendChild(hand);
   const paint=()=>{dark.style.background=`radial-gradient(circle at ${px}% ${py}%,transparent 0,transparent ${rad*.55}%,rgba(8,6,12,.5) ${rad*.8}%,rgba(8,6,12,.9) ${rad}%)`};paint();
   sc.addEventListener('pointermove',move);sc.addEventListener('pointerdown',e=>{move(e);const q=sc.getBoundingClientRect();
     items.forEach(it=>{if(it.got)return;const dx=(px-it.x)*q.width/100,dy=(py-it.y)*q.height/100;if(Math.hypot(dx,dy)<q.width*.07){it.got=true;found++;it.el.classList.add('got');chime();buzz(30);
