@@ -504,7 +504,7 @@ body.big{zoom:1.12}
 .streak{display:flex;gap:6px;justify-content:center;margin:8px 0}.streak span{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#ebe6dc;font-size:13px;font-weight:800}.streak span.on{background:var(--gold)}
 </style>
 
-<script src="assets1.js?v=22"></script><script src="assets2.js?v=22"></script><script src="assets3.js?v=22"></script><script src="assets4.js?v=22"></script><script src="assets5.js?v=22"></script><script src="assets6.js?v=22"></script>
+<script src="assets1.js?v=23"></script><script src="assets2.js?v=23"></script><script src="assets3.js?v=23"></script><script src="assets4.js?v=23"></script><script src="assets5.js?v=23"></script><script src="assets6.js?v=23"></script>
 <script>
 {
 const ASSETS=window.__A;
@@ -2273,7 +2273,7 @@ const OBJECTS=[
   card:{"marque": "Hurley Makers", "modele": "« Sliotar »", "annee": "vers 1950", "lieu": "Kilkenny (Irlande)", "matieres": "Frêne, balle en cuir", "taille": "90 cm", "etat": "Crosse fendue", "detail": "Une bande de fer renforce le bout de la crosse."}},
  {id:"cecoupe",name:"Coupe en argent de concours",draw:drawImgObj("cecoupe"),price:45,found:"Elle est noire de ternissure…",
   steps:[{"type": "rust", "zone": "all"}, {"type": "screw", "screws": [[320, 305], [85, 159], [554, 159]]}, {"type": "polish"}],
-  fact:"Dans les concours de musique et de danse, les Highland games, les gagnants recevaient des coupes gravées.",
+  fact:"Les Highland games sont des fêtes écossaises de sport, de musique et de danse ; les gagnants y recevaient des coupes gravées.",
   buyer:"Mrs McAllister : « J’en ai gagné trois à la cornemuse ! »",
   card:{"marque": "Silversmiths of Edinburgh", "modele": "« Highland Games »", "annee": "vers 1950", "lieu": "Édimbourg", "matieres": "Métal argenté", "taille": "20 cm", "etat": "Ternie", "detail": "Le nom du vainqueur de 1953 est gravé dessus."}},
  {id:"gecassenoisette",name:"Casse-noisette en bois",draw:drawImgObj("gecassenoisette"),price:40,found:"Son bras levier est décollé…",
@@ -2315,7 +2315,7 @@ const OBJECTS=[
   steps:[{"type": "dust"}, {"type": "glue", "rect": [196, 250, 217, 106]}, {"type": "polish"}],
   fact:"La première porcelaine dure fabriquée en Europe a été mise au point en Saxe, au début du XVIIIe siècle.",
   buyer:"Frau Lotte : « Pour mon café du dimanche ! »",
-  card:{"marque": "Porzellan Dresdner Art", "modele": "« Rose »", "annee": "vers 1900", "lieu": "Dresde", "matieres": "Porcelaine, dorure", "taille": "10 cm", "etat": "Soucoupe fêlée", "detail": "Une rose peinte à la main orne la tasse."}},
+  card:{"marque": "Porzellan Elbtal", "modele": "« Rose »", "annee": "vers 1900", "lieu": "Dresde", "matieres": "Porcelaine, dorure", "taille": "10 cm", "etat": "Soucoupe fêlée", "detail": "Une rose peinte à la main orne la tasse."}},
  {id:"gepretzel",name:"Moule à pain d’épices",draw:drawImgObj("gepretzel"),price:35,found:"Il est piqué par les vers…",
   steps:[{"type": "dust"}, {"type": "glue", "rect": [97, 58, 207, 161]}, {"type": "color", "zone": "all"}],
   fact:"On pressait la pâte du pain d’épices dans des moules en bois sculptés pour obtenir de jolis personnages.",
@@ -2360,10 +2360,10 @@ const OBJECTS=[
   steps:[{"type": "rust", "zone": "all"}, {"type": "screw", "screws": [[328, 414], [456, 255], [196, 275]]}, {"type": "polish"}],
   fact:"Le couteau suisse a été créé à la fin du XIXe siècle pour les soldats de l’armée suisse : il fallait un outil qui fasse tout.",
   buyer:"Herr Bühler : « Il a même un tire-bouchon ! »",
-  card:{"marque": "Messerschmiede Ibach", "modele": "« Soldat »", "annee": "vers 1950", "lieu": "Schwytz", "matieres": "Acier, plaquettes rouges", "taille": "9 cm", "etat": "Lames collées", "detail": "Une petite croix blanche est incrustée."}},
+  card:{"marque": "Messerschmiede Alpenrose", "modele": "« Soldat »", "annee": "vers 1950", "lieu": "Schwytz", "matieres": "Acier, plaquettes rouges", "taille": "9 cm", "etat": "Lames collées", "detail": "Une petite croix blanche est incrustée."}},
  {id:"geluge",name:"Luge suisse",draw:drawImgObj("geluge"),price:45,found:"Une latte est cassée…",
   steps:[{"type": "dust"}, {"type": "glue", "rect": [308, 245, 217, 110]}, {"type": "color", "zone": "all"}],
-  fact:"La luge en bois à patins de fer est née dans les stations de montagne suisses au XIXe siècle.",
+  fact:"La luge est devenue un vrai sport dans les stations suisses, comme Davos, à la fin du XIXe siècle.",
   buyer:"Les enfants de Berne : « On peut l’essayer ? »",
   card:{"marque": "Schlittenbau Davos", "modele": "« Davos »", "annee": "vers 1940", "lieu": "Davos", "matieres": "Frêne, patins en fer", "taille": "80 cm", "etat": "Latte cassée", "detail": "Une corde permet de la tirer en remontant."}},
  {id:"gepoele",name:"Poêle en faïence miniature",draw:drawImgObj("gepoele"),price:60,found:"Un carreau est fêlé…",
@@ -2380,7 +2380,7 @@ const OBJECTS=[
   steps:[{"type": "rust", "zone": "all"}, {"type": "screw", "screws": [[319, 428], [327, 205], [376, 563]]}, {"type": "polish"}],
   fact:"Les mines de sel d’Autriche sont exploitées depuis des milliers d’années ; les mineurs s’éclairaient avec de petites lampes à huile.",
   buyer:"Herr von Pfeffer : « Le sel, c’était l’or blanc ! »",
-  card:{"marque": "Salzbergwerk Hallstatt", "modele": "« Weißes Gold »", "annee": "vers 1900", "lieu": "Hallstatt", "matieres": "Fer, crochet", "taille": "15 cm", "etat": "Mèche sèche", "detail": "Un long crochet permet de l’accrocher à la paroi."}},
+  card:{"marque": "Mineurs du Salzkammergut", "modele": "« Weißes Gold »", "annee": "vers 1900", "lieu": "Hallstatt", "matieres": "Fer, crochet", "taille": "15 cm", "etat": "Mèche sèche", "detail": "Un long crochet permet de l’accrocher à la paroi."}},
  {id:"gestrudel",name:"Rouleau à pâtisserie gravé",draw:drawImgObj("gestrudel"),price:25,found:"Il est fendu au bout…",
   steps:[{"type": "dust"}, {"type": "glue", "rect": [164, 445, 217, 80]}, {"type": "color", "zone": "all"}],
   fact:"Les rouleaux gravés impriment des motifs sur la pâte des biscuits de Noël, appelés Springerle.",
@@ -2420,7 +2420,7 @@ const OBJECTS=[
   steps:[{"type": "dust"}, {"type": "glue", "rect": [164, 120, 217, 152]}, {"type": "color", "zone": "all"}],
   fact:"Au Danemark, des menuisiers fabriquaient des jouets de construction en bois avant l’arrivée des briques en plastique.",
   buyer:"Les enfants de Copenhague : « On construit un château ! »",
-  card:{"marque": "Legetøj Billund", "modele": "« Byg selv »", "annee": "vers 1940", "lieu": "Billund (Danemark)", "matieres": "Bois de hêtre peint", "taille": "20 cm", "etat": "Briques fendues", "detail": "Chaque brique porte une lettre de l’alphabet."}},
+  card:{"marque": "Legetøj Fyn", "modele": "« Byg selv »", "annee": "vers 1940", "lieu": "Billund (Danemark)", "matieres": "Bois de hêtre peint", "taille": "20 cm", "etat": "Briques fendues", "detail": "Chaque brique porte une lettre de l’alphabet."}},
  {id:"bapoele",name:"Lampe à pétrole danoise",draw:drawImgObj("bapoele"),price:40,found:"Le globe est fêlé…",
   steps:[{"type": "dust"}, {"type": "glue", "rect": [235, 154, 111, 161]}, {"type": "polish"}],
   fact:"Les longues nuits d’hiver des pays nordiques rendaient la lampe à pétrole indispensable dans chaque maison.",
@@ -2580,7 +2580,7 @@ const OBJECTS=[
   steps:[{"type": "dust"}, {"type": "screw", "screws": [[327, 384], [551, 364], [112, 413]]}, {"type": "color", "zone": "all"}],
   fact:"Les châles de laine imprimés de grosses fleurs sont fabriqués près de Moscou depuis le XIXe siècle.",
   buyer:"Babouchka Vera : « Mon châle du dimanche ! »",
-  card:{"marque": "Manufacture de Pavlovski Possad", "modele": "« Roses »", "annee": "vers 1960", "lieu": "Pavlovski Possad", "matieres": "Laine imprimée", "taille": "120 cm", "etat": "Franges emmêlées", "detail": "Les roses rouges sont imprimées sur fond noir."}},
+  card:{"marque": "Châlerie de la Kliazma", "modele": "« Roses »", "annee": "vers 1960", "lieu": "Pavlovski Possad", "matieres": "Laine imprimée", "taille": "120 cm", "etat": "Franges emmêlées", "detail": "Les roses rouges sont imprimées sur fond noir."}},
  {id:"ruhorloge",name:"Horloge de gare",draw:drawImgObj("ruhorloge"),price:70,found:"Les aiguilles sont tordues…",
   steps:[{"type": "rust", "zone": "all"}, {"type": "screw", "screws": [[286, 376], [562, 159], [561, 403]]}, {"type": "polish"}],
   fact:"Sur l’immense réseau ferré russe, les horloges des gares étaient toutes réglées sur l’heure de Moscou.",
@@ -2615,7 +2615,7 @@ const OBJECTS=[
   steps:[{"type": "rust", "zone": "all"}, {"type": "screw", "screws": [[326, 417], [547, 551], [122, 264]]}, {"type": "polish"}],
   fact:"Au XXe siècle, des usines soviétiques fabriquaient des appareils photo robustes, copiés sur les modèles allemands.",
   buyer:"Le baron Ziegler : « Pour photographier ma collection ! »",
-  card:{"marque": "Usine optique de Krasnogorsk", "modele": "« Zarya »", "annee": "vers 1960", "lieu": "Krasnogorsk", "matieres": "Métal, cuir, verre", "taille": "12 cm", "etat": "Obturateur bloqué", "detail": "L’étui en cuir brun est encore là."}},
+  card:{"marque": "Atelier optique de la Volga", "modele": "« Zarya »", "annee": "vers 1960", "lieu": "Krasnogorsk", "matieres": "Métal, cuir, verre", "taille": "12 cm", "etat": "Obturateur bloqué", "detail": "L’étui en cuir brun est encore là."}},
  {id:"rusamovarjouet",name:"Toupie de bois russe",draw:drawImgObj("rusamovarjouet"),price:15,found:"Elle tourne de travers…",
   steps:[{"type": "dust"}, {"type": "glue", "rect": [116, 183, 217, 141]}, {"type": "color", "zone": "all"}],
   fact:"Les toupies en bois peint, qu’on lance avec une ficelle, étaient un jouet très répandu dans les campagnes russes.",
@@ -2630,7 +2630,7 @@ const OBJECTS=[
   steps:[{"type": "rust", "zone": "all"}, {"type": "screw", "screws": [[354, 319], [505, 545], [485, 85]]}, {"type": "polish"}],
   fact:"En Russie, on boit le thé dans un verre glissé dans un support en métal à anse, le podstakannik, surtout dans les trains.",
   buyer:"Le chef de gare : « Le thé du train de nuit ! »",
-  card:{"marque": "Orfèvrerie de Koltchouguino", "modele": "« Train de nuit »", "annee": "vers 1960", "lieu": "Koltchouguino", "matieres": "Maillechort, verre", "taille": "10 cm", "etat": "Noirci", "detail": "Une locomotive est ciselée sur le support."}},
+  card:{"marque": "Orfèvrerie de Vladimir", "modele": "« Train de nuit »", "annee": "vers 1960", "lieu": "Koltchouguino", "matieres": "Maillechort, verre", "taille": "10 cm", "etat": "Noirci", "detail": "Une locomotive est ciselée sur le support."}},
  {id:"ruglobe",name:"Gzhel : théière bleue",draw:drawImgObj("ruglobe"),price:35,found:"Le couvercle est ébréché…",
   steps:[{"type": "dust"}, {"type": "glue", "rect": [212, 328, 217, 114]}, {"type": "polish"}],
   fact:"La céramique de Gjel, blanche à décor bleu, est fabriquée dans des villages près de Moscou.",
@@ -2680,7 +2680,7 @@ const OBJECTS=[
   steps:[{"type": "dust"}, {"type": "glue", "rect": [196, 428, 217, 84]}, {"type": "polish"}],
   fact:"Les grandes pipes à fourneau en porcelaine peinte étaient à la mode en Europe centrale au XIXe siècle.",
   buyer:"Le vieil oncle : « Elle date de mon arrière-grand-père ! »",
-  card:{"marque": "Porcelaine de Herend", "modele": "« Pipa »", "annee": "vers 1880", "lieu": "Herend", "matieres": "Porcelaine peinte, bois", "taille": "40 cm", "etat": "Tuyau fendu", "detail": "Un cerf est peint sur le fourneau."}},
+  card:{"marque": "Porcelaine de la Puszta", "modele": "« Pipa »", "annee": "vers 1880", "lieu": "Herend", "matieres": "Porcelaine peinte, bois", "taille": "40 cm", "etat": "Tuyau fendu", "detail": "Un cerf est peint sur le fourneau."}},
  {id:"estramway",name:"Tramway jouet en tôle",draw:drawImgObj("estramway"),price:45,found:"Une roue est bloquée…",
   steps:[{"type": "rust", "zone": "all"}, {"type": "screw", "screws": [[318, 392], [554, 277], [82, 503]]}, {"type": "polish"}],
   fact:"Budapest a été l’une des premières villes d’Europe à avoir un métro et de nombreux tramways jaunes.",
@@ -2690,7 +2690,7 @@ const OBJECTS=[
   steps:[{"type": "dust"}, {"type": "glue", "rect": [204, 255, 217, 105]}, {"type": "polish"}],
   fact:"La manufacture de Herend, en Hongrie, peint à la main sa porcelaine depuis le XIXe siècle.",
   buyer:"Néni Ilona : « Pour le café du dimanche ! »",
-  card:{"marque": "Porcelaine de Herend", "modele": "« Papillons »", "annee": "vers 1950", "lieu": "Herend", "matieres": "Porcelaine peinte", "taille": "8 cm", "etat": "Soucoupe ébréchée", "detail": "Des papillons multicolores sont peints sur la tasse."}},
+  card:{"marque": "Porcelaine de la Puszta", "modele": "« Papillons »", "annee": "vers 1950", "lieu": "Herend", "matieres": "Porcelaine peinte", "taille": "8 cm", "etat": "Soucoupe ébréchée", "detail": "Des papillons multicolores sont peints sur la tasse."}},
  {id:"essabots",name:"Bottes de danseur",draw:drawImgObj("essabots"),price:30,found:"Le cuir est craquelé…",
   steps:[{"type": "dust"}, {"type": "screw", "screws": [[372, 344], [82, 513], [558, 121]]}, {"type": "color", "zone": "all"}],
   fact:"Dans les danses hongroises, comme la csárdás, les danseurs frappent leurs bottes avec les mains.",
@@ -2800,7 +2800,7 @@ const OBJECTS=[
   steps:[{"type": "dust"}, {"type": "glue", "rect": [92, 344, 217, 131]}, {"type": "color", "zone": "all"}],
   fact:"Le sitar a un long manche et une caisse faite d’une calebasse ; il a des cordes qu’on joue et d’autres qui vibrent toutes seules.",
   buyer:"Raja Mehta : « Je le vends à un musicien célèbre ! »",
-  card:{"marque": "Rikhi Ram & fils", "modele": "« Raga »", "annee": "vers 1950", "lieu": "Delhi", "matieres": "Bois de teck, calebasse", "taille": "120 cm", "etat": "Cordes cassées", "detail": "La caisse est incrustée de petites fleurs blanches."}},
+  card:{"marque": "Luthiers de Bénarès", "modele": "« Raga »", "annee": "vers 1950", "lieu": "Delhi", "matieres": "Bois de teck, calebasse", "taille": "120 cm", "etat": "Cordes cassées", "detail": "La caisse est incrustée de petites fleurs blanches."}},
  {id:"intampon",name:"Tampon à imprimer les tissus",draw:drawImgObj("intampon"),price:25,found:"Il est taché d’encre…",
   steps:[{"type": "dust"}, {"type": "glue", "rect": [104, 210, 215, 161]}, {"type": "color", "zone": "all"}],
   fact:"Au Rajasthan, on imprime les tissus à la main avec des tampons en bois sculpté, couleur après couleur.",
@@ -2915,7 +2915,7 @@ const OBJECTS=[
   steps:[{"type": "dust"}, {"type": "screw", "screws": [[318, 416], [554, 256], [82, 259]]}, {"type": "color", "zone": "all"}],
   fact:"Le papyrus est une plante des bords du Nil ; les Égyptiens en tiraient des feuilles pour écrire il y a plus de 4 500 ans.",
   buyer:"Mr Haversham : « Un papyrus maudit, sans doute ! » (Non, un souvenir de 1960.)",
-  card:{"marque": "Papyrus Institute", "modele": "« Barque solaire »", "annee": "vers 1960", "lieu": "Le Caire", "matieres": "Papyrus, peinture", "taille": "40 cm", "etat": "Bord déchiré", "detail": "On y voit une barque sur le Nil."}},
+  card:{"marque": "Atelier du papyrus de Gizeh", "modele": "« Barque solaire »", "annee": "vers 1960", "lieu": "Le Caire", "matieres": "Papyrus, peinture", "taille": "40 cm", "etat": "Bord déchiré", "detail": "On y voit une barque sur le Nil."}},
  {id:"egnarguile",name:"Narguilé",draw:drawImgObj("egnarguile"),price:45,found:"Le tuyau est fendu…",
   steps:[{"type": "dust"}, {"type": "screw", "screws": [[294, 477], [292, 65], [295, 314]]}, {"type": "color", "zone": "all"}],
   fact:"Dans les cafés du Caire, on fume le narguilé, une pipe à eau qui fait des glouglous.",
@@ -3160,7 +3160,7 @@ const OBJECTS=[
   steps:[{"type": "dust"}, {"type": "glue", "rect": [300, 365, 217, 105]}, {"type": "polish"}],
   fact:"En Turquie, on boit le thé dans de petits verres en forme de tulipe, posés sur une soucoupe.",
   buyer:"Ayşe Hanım : « Un thé ? Un autre thé ? »",
-  card:{"marque": "Verrerie de Paşabahçe", "modele": "« Lale »", "annee": "vers 1960", "lieu": "Istanbul", "matieres": "Verre, soucoupes en métal", "taille": "10 cm", "etat": "Verre ébréché", "detail": "Les soucoupes rouges ont un liseré doré."}},
+  card:{"marque": "Verrerie du Bosphore", "modele": "« Lale »", "annee": "vers 1960", "lieu": "Istanbul", "matieres": "Verre, soucoupes en métal", "taille": "10 cm", "etat": "Verre ébréché", "detail": "Les soucoupes rouges ont un liseré doré."}},
  {id:"ortapis",name:"Tapis persan miniature",draw:drawImgObj("ortapis"),price:70,found:"Il est mité dans un coin…",
   steps:[{"type": "dust"}, {"type": "screw", "screws": [[319, 430], [82, 294], [554, 291]]}, {"type": "color", "zone": "all"}],
   fact:"Les tapis persans sont noués à la main, nœud après nœud ; un grand tapis peut demander des années de travail.",
@@ -3244,7 +3244,7 @@ const OBJECTS=[
  {id:"ortambour",name:"Tambourin daf",draw:drawImgObj("ortambour"),price:35,found:"La peau est détendue…",
   steps:[{"type": "dust"}, {"type": "screw", "screws": [[319, 382], [143, 571], [509, 556]]}, {"type": "color", "zone": "all"}],
   fact:"Le daf est un grand tambour sur cadre, garni d’anneaux métalliques à l’intérieur qui tintent quand on le frappe.",
-  buyer:"Khanoum Parvaneh : « Pour les fêtes du Nouvel An persan ! »",
+  buyer:"Khanoum Parvaneh : « Pour les fêtes et les mariages ! »",
   card:{"marque": "Luthier de Kurdistan", "modele": "« Daf »", "annee": "vers 1960", "lieu": "Sanandaj", "matieres": "Bois, peau, anneaux", "taille": "50 cm", "etat": "Peau détendue", "detail": "De petits anneaux pendent à l’intérieur du cadre."}},
  {id:"oreau",name:"Bouteille d’eau de rose",draw:drawImgObj("oreau"),price:25,found:"Le bouchon est collé…",
   steps:[{"type": "dust"}, {"type": "glue", "rect": [269, 290, 109, 161]}, {"type": "polish"}],
@@ -3305,7 +3305,7 @@ const OBJECTS=[
   steps:[{"type": "dust"}, {"type": "glue", "rect": [204, 106, 217, 154]}, {"type": "polish"}],
   fact:"La céramique de Talavera de Puebla, blanche à décor bleu, jaune et vert, est fabriquée selon des techniques venues d’Espagne.",
   buyer:"Doña Lupe : « La plus belle assiette de ma cuisine ! »",
-  card:{"marque": "Talavera de Puebla", "modele": "« Azul »", "annee": "vers 1950", "lieu": "Puebla", "matieres": "Faïence peinte", "taille": "25 cm", "etat": "Ébréchée", "detail": "Un oiseau bleu est peint au centre."}},
+  card:{"marque": "Atelier Azulejo Poblano", "modele": "« Azul »", "annee": "vers 1950", "lieu": "Puebla", "matieres": "Faïence peinte", "taille": "25 cm", "etat": "Ébréchée", "detail": "Un oiseau bleu est peint au centre."}},
  {id:"mealebrije",name:"Alebrije",draw:drawImgObj("mealebrije"),price:30,found:"Une aile est cassée…",
   steps:[{"type": "dust"}, {"type": "glue", "rect": [276, 258, 217, 132]}, {"type": "color", "zone": "all"}],
   fact:"Les alebrijes sont des animaux imaginaires très colorés, sculptés en bois ou en papier mâché.",
@@ -3498,7 +3498,7 @@ const OBJECTS=[
   card:{"marque": "Alfarería Cusco", "modele": "« Chicha »", "annee": "vers 1960", "lieu": "Cusco", "matieres": "Terre cuite", "taille": "25 cm", "etat": "Anse fêlée", "detail": "Un épi de maïs est peint sur le côté."}},
  {id:"an2condor",name:"Condor en bois sculpté",draw:drawImgObj("an2condor"),price:35,found:"Une aile est fendue…",
   steps:[{"type": "dust"}, {"type": "glue", "rect": [220, 364, 217, 93]}, {"type": "color", "zone": "all"}],
-  fact:"Le condor des Andes est l’un des plus grands oiseaux volants du monde ; ses ailes ouvertes dépassent trois mètres.",
+  fact:"Le condor des Andes est l’un des plus grands oiseaux volants du monde ; ses ailes ouvertes peuvent mesurer plus de trois mètres.",
   buyer:"Don Aurelio : « Il plane au-dessus du lac ! »",
   card:{"marque": "Tallador de Cusco", "modele": "« Cóndor »", "annee": "vers 1960", "lieu": "Cusco", "matieres": "Bois sculpté", "taille": "30 cm", "etat": "Aile fendue", "detail": "Il a un petit collier blanc autour du cou."}},
  {id:"an2or",name:"Pendentif soleil en laiton",draw:drawImgObj("an2or"),price:30,found:"Il est terni…",
@@ -3590,7 +3590,7 @@ const OBJECTS=[
   steps:[{"type": "rust", "zone": "all"}, {"type": "screw", "screws": [[314, 369], [533, 101], [79, 324]]}, {"type": "polish"}],
   fact:"On reconnaît l’emplacement d’une épave grâce aux ancres et aux canons qui restent au fond.",
   buyer:"Captain Billie : « Elle a dormi 300 ans au fond ! »",
-  card:{"marque": "Treasure Salvors (souvenir)", "modele": "« Galleon »", "annee": "vers 1980", "lieu": "Key West", "matieres": "Fer, concrétions", "taille": "30 cm", "etat": "Coquillages", "detail": "Un anneau rouillé est encore en haut."}},
+  card:{"marque": "Plongeurs du Récif (souvenir)", "modele": "« Galleon »", "annee": "vers 1980", "lieu": "Key West", "matieres": "Fer, concrétions", "taille": "30 cm", "etat": "Coquillages", "detail": "Un anneau rouillé est encore en haut."}},
  {id:"cabeignet",name:"Moule à beignets",draw:drawImgObj("cabeignet"),price:20,found:"Il est rouillé…",
   steps:[{"type": "rust", "zone": "all"}, {"type": "screw", "screws": [[320, 369], [556, 286], [83, 308]]}, {"type": "polish"}],
   fact:"Les beignets carrés saupoudrés de sucre glace sont la spécialité de La Nouvelle-Orléans depuis l’arrivée des colons français.",
@@ -3648,7 +3648,7 @@ const OBJECTS=[
   card:{"marque": "Sailmaker of Key West", "modele": "« Sailor »", "annee": "vers 1930", "lieu": "Key West", "matieres": "Toile, cordes", "taille": "200 cm", "etat": "Déchiré", "detail": "Les cordes se rejoignent en éventail aux deux bouts."}},
  {id:"capipe",name:"Pipe en épi de maïs",draw:drawImgObj("capipe"),price:15,found:"Le tuyau est fendu…",
   steps:[{"type": "dust"}, {"type": "screw", "screws": [[184, 460], [463, 361], [333, 438]]}, {"type": "color", "zone": "all"}],
-  fact:"Les pipes taillées dans des épis de maïs séchés étaient bon marché et très répandues dans le sud des États-Unis.",
+  fact:"Les pipes taillées dans des épis de maïs séchés étaient bon marché et très répandues dans les campagnes américaines.",
   buyer:"Le vieux pêcheur du bayou : « Ma pipe du dimanche ! »",
   card:{"marque": "Corncob Pipes", "modele": "« Bayou »", "annee": "vers 1950", "lieu": "Louisiane", "matieres": "Épi de maïs, bois", "taille": "15 cm", "etat": "Tuyau fendu", "detail": "Le fourneau est fait d’un épi de maïs coupé."}},
  {id:"anboitebiscuits",name:"Boîte à biscuits en fer",draw:drawImgObj("anboitebiscuits"),price:20,found:"Le couvercle est rayé…",
@@ -3695,7 +3695,7 @@ const OBJECTS=[
   steps:[{"type": "dust"}, {"type": "screw", "screws": [[315, 391], [556, 486], [85, 488]]}, {"type": "color", "zone": "all"}],
   fact:"Avant la télévision, les familles se réunissaient autour de la radio pour écouter les nouvelles, la musique et les feuilletons.",
   buyer:"Grandma Lou : « Les feuilletons du soir ! »",
-  card:{"marque": "Radio Corporation", "modele": "« Family »", "annee": "vers 1940", "lieu": "New York", "matieres": "Bakélite, tissu", "taille": "30 cm", "etat": "Grésille", "detail": "Le cadran éclairé est jaune."}},
+  card:{"marque": "Radio Familiale Co.", "modele": "« Family »", "annee": "vers 1940", "lieu": "New York", "matieres": "Bakélite, tissu", "taille": "30 cm", "etat": "Grésille", "detail": "Le cadran éclairé est jaune."}},
  {id:"napatchwork",name:"Courtepointe en patchwork",draw:drawImgObj("napatchwork"),price:50,found:"Elle est trouée…",
   steps:[{"type": "dust"}, {"type": "screw", "screws": [[323, 402], [77, 432], [561, 398]]}, {"type": "color", "zone": "all"}],
   fact:"Les courtepointes en patchwork étaient cousues en groupe, souvent à partir de chutes de vieux vêtements.",
@@ -3705,7 +3705,7 @@ const OBJECTS=[
   steps:[{"type": "rust", "zone": "all"}, {"type": "screw", "screws": [[312, 439], [562, 388], [77, 499]]}, {"type": "polish"}],
   fact:"L’harmonica, petit et bon marché, était l’instrument préféré des musiciens de blues qui voyageaient de ville en ville.",
   buyer:"Miss Josephine, de passage : « Le blues, c’est le frère du jazz ! »",
-  card:{"marque": "Blues Harp Co.", "modele": "« Delta »", "annee": "vers 1950", "lieu": "Mississippi", "matieres": "Métal, bois", "taille": "10 cm", "etat": "Note fausse", "detail": "Les trous sont numérotés de 1 à 10."}},
+  card:{"marque": "Harmonicas du Delta", "modele": "« Delta »", "annee": "vers 1950", "lieu": "Mississippi", "matieres": "Métal, bois", "taille": "10 cm", "etat": "Note fausse", "detail": "Les trous sont numérotés de 1 à 10."}},
  {id:"nacanoe",name:"Pagaie de canoë",draw:drawImgObj("nacanoe"),price:35,found:"La pale est fendue…",
   steps:[{"type": "dust"}, {"type": "glue", "rect": [116, 388, 217, 108]}, {"type": "color", "zone": "all"}],
   fact:"Les peuples autochtones d’Amérique du Nord construisaient des canots légers en écorce de bouleau.",
@@ -4145,7 +4145,7 @@ const OBJECTS=[
   steps:[{"type": "dust"}, {"type": "glue", "rect": [183, 66, 202, 161]}, {"type": "polish"}],
   fact:"Les céramistes de Deruta, en Ombrie, peignent leurs majoliques de jaune, de bleu et d’orange depuis la Renaissance.",
   buyer:"Nonna Teresa : « Pour l’eau de la table ! »",
-  card:{"marque": "Maioliche di Deruta", "modele": "« Raffaellesco »", "annee": "vers 1950", "lieu": "Deruta", "matieres": "Majolique peinte", "taille": "25 cm", "etat": "Bec ébréché", "detail": "Un petit dragon est peint sur la panse."}},
+  card:{"marque": "Bottega del Grifo", "modele": "« Raffaellesco »", "annee": "vers 1950", "lieu": "Deruta", "matieres": "Majolique peinte", "taille": "25 cm", "etat": "Bec ébréché", "detail": "Un petit dragon est peint sur la panse."}},
  {id:"itcouronne",name:"Couronne de fer miniature",draw:drawImgObj("itcouronne"),price:35,found:"Elle est ternie…",
   steps:[{"type": "rust", "zone": "all"}, {"type": "screw", "screws": [[320, 464], [161, 280], [476, 280]]}, {"type": "polish"}],
   fact:"Selon la tradition, l’intérieur de la Couronne de fer de Monza contiendrait un clou de la Croix.",
@@ -6180,7 +6180,50 @@ window.__afterPreload=()=>Promise.all(needColls().map(loadColl));
 const _rndL=render;render=function(o,z){if(o&&!objReady(o.id)){const c=mk(),g=c.getContext('2d');g.fillStyle='#c9b896';g.font='bold '+Math.round(OBJ*.5)+'px serif';g.textAlign='center';g.textBaseline='middle';g.fillText('?',OBJ/2,OBJ/2);if(S.album[o.id]||curTown()&&curTown().coll===COLL[o.id])loadColl(COLL[o.id]);return c}return _rndL(o,z)};
 const _pbL=pickBase;pickBase=function(){const t=curTown();const L=OBJECTS.filter(o=>o.id!=='oiseau'&&objReady(o.id)&&(t?(COLL[o.id]===t.coll||(S.album[o.id]&&!isLazy(o.id))):zoneOK(o)));if(!L.length)return _pbL();
   const L2=L.filter(o=>(S.album[o.id]?.v||[]).length<VARIANTS.length);const P=L2.length&&Math.random()<.75?L2:L;return P[Math.floor(Math.random()*P.length)]};
-window.__V={loadColl,needColls,get S(){return S},VILLES,tSt,vAdvance,curTown,home:()=>chinerHome(),travel:()=>travelDlg(),cab:()=>cabinetDlg(),G:VGAMES,etal:()=>toEtal()};
+
+/* ---------- Code de sauvegarde compact + rappels ---------- */
+async function packS(){const j=JSON.stringify(S);try{const cs=new CompressionStream('deflate-raw');const w=cs.writable.getWriter();w.write(new TextEncoder().encode(j));w.close();const buf=new Uint8Array(await new Response(cs.readable).arrayBuffer());let b='';for(let i=0;i<buf.length;i+=8192)b+=String.fromCharCode.apply(null,buf.subarray(i,i+8192));return 'MB2-'+btoa(b).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}catch(e){return btoa(unescape(encodeURIComponent(j)))}}
+async function unpackS(c){c=(c||'').replace(/\s+/g,'');if(c.startsWith('MB2-')){let s=c.slice(4).replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';const bin=Uint8Array.from(atob(s),ch=>ch.charCodeAt(0));const ds=new DecompressionStream('deflate-raw');const w=ds.writable.getWriter();w.write(bin);w.close();return JSON.parse(await new Response(ds.readable).text())}return JSON.parse(decodeURIComponent(escape(atob(c))))}
+function svMark(){S.svLast=Date.now();S.svN=S.nres||0;save()}
+saveDlg=function(restoreOnly){restoreOnly=restoreOnly===true;const nV=Object.values(S.vl&&S.vl.t||{}).filter(t=>t.ch>=6).length;
+  letterBox(`<div class="head"><span>Sauvegarde de la partie</span><span>${Object.keys(S.album).length}/${OBJECTS.length} objets · ${nV} villes finies</span></div><h3>💾 ${restoreOnly?'Retrouver ma partie':'Mettre ma partie à l’abri'}</h3>
+  <div class="body">${restoreOnly?'':`<p>Votre partie est enregistrée sur ce téléphone. Si vous videz le navigateur ou changez de téléphone, elle serait perdue. Envoyez-vous ce code (e-mail, note, message) pour la retrouver n’importe quand.</p>
+  <textarea id="svCode" readonly style="width:100%;height:70px;font-size:11px">Création du code…</textarea>`}
+  <p><b>${restoreOnly?'Collez le code que vous aviez gardé :':'Retrouver une partie :'}</b></p><textarea id="svIn" style="width:100%;height:60px;font-size:11px" placeholder="Collez votre code ici (il commence par MB2-)"></textarea><p id="svMsg" style="color:#9b2f1e"></p></div>
+  <div class="btns">${restoreOnly?'':'<button class="gold" id="svShare">📤 M’envoyer le code</button><button class="ghost" id="svCopy">Copier</button>'}<button class="ghost" id="svLoad">Restaurer</button><button class="ghost" id="svClose">Fermer</button></div>`);
+  if(!restoreOnly){packS().then(c=>{const t=$('svCode');if(t)t.value=c});
+    $('svCopy').onclick=()=>{const t=$('svCode');t.select();try{navigator.clipboard.writeText(t.value)}catch(e){document.execCommand('copy')}$('svCopy').textContent='Copié ✔';svMark()};
+    $('svShare').onclick=async()=>{const c=$('svCode').value;const txt='Mon code de sauvegarde Ma Brocante (à coller dans Réglages > Sauvegarde > Restaurer) :\n\n'+c;
+      try{if(navigator.share){await navigator.share({title:'Ma Brocante – sauvegarde',text:txt});svMark();$('svShare').textContent='Envoyé ✔';return}}catch(e){if(e&&e.name==='AbortError')return}
+      try{navigator.clipboard.writeText(c)}catch(e){}svMark();location.href='mailto:?subject='+encodeURIComponent('Ma Brocante – code de sauvegarde')+'&body='+encodeURIComponent(txt)}}
+  $('svLoad').onclick=async()=>{try{const o=await unpackS($('svIn').value);if(!o||typeof o.album!=='object')throw 0;
+      if(!confirmRestore())return;localStorage.setItem(KEY,JSON.stringify(o));$('svMsg').style.color='#2e6b3a';$('svMsg').textContent='Partie retrouvée ! Le jeu redémarre…';setTimeout(()=>location.reload(),900)}
+    catch(e){$('svMsg').style.color='#9b2f1e';$('svMsg').textContent='Ce code ne fonctionne pas. Vérifiez qu’il est complet (il commence par MB2-).'}};
+  $('svClose').onclick=closeLetter};
+function confirmRestore(){const n=Object.keys(S.album).length;if(n<3)return true;return window.confirm?window.confirm('Remplacer la partie de ce téléphone ('+n+' objets) par celle du code ?'):true}
+function svNag(){if(!S.notaire)return;const n=S.nres||0;if(n<15)return;const last=S.svLast||0,dn=n-(S.svN||0);if(Date.now()-last<3*864e5&&dn<40)return;if(Date.now()-(S.svAsk||0)<864e5)return;S.svAsk=Date.now();save();
+  setTimeout(()=>{if(!$('story').classList.contains('hide'))return;letterBox(`<div class="head"><span>Petit conseil</span><span>Huguette</span></div><h3>💾 Mettez votre brocante à l’abri</h3><div class="body"><p>« Mon petit, tout ce travail serait bien triste à perdre ! Envoyez-vous votre code de sauvegarde : si vous changez de téléphone, vous retrouverez tout. »</p></div>
+   <div class="btns"><button class="gold" id="nagY">Sauvegarder maintenant</button><button class="ghost" id="nagN">Plus tard</button></div>`);$('nagY').onclick=()=>saveDlg();$('nagN').onclick=closeLetter},900)}
+(()=>{const sb=document.getElementById('startBtn');if(sb&&!document.getElementById('restoreBtn')){const b=document.createElement('button');b.id='restoreBtn';b.className='ghost';b.textContent='J’ai déjà une partie (code)';b.style.marginTop='10px';b.onclick=()=>{audio&&audio();saveDlg(true)};sb.insertAdjacentElement('afterend',b)}})();
+
+/* ---------- Statistiques anonymes (GoatCounter, sans cookie) ---------- */
+const GC='https://mabrocante.goatcounter.com/count';
+function track(path,title){try{if(S.stats===false)return;if(!/^https?:$/.test(location.protocol)||/^(localhost|127\.)/.test(location.hostname))return;
+  const u=GC+'?p='+encodeURIComponent('/jeu/'+path)+'&t='+encodeURIComponent(title||path)+'&e=true&r='+encodeURIComponent(location.hostname)+'&rnd='+Math.random().toString(36).slice(2);
+  if(navigator.sendBeacon)navigator.sendBeacon(u);else new Image().src=u}catch(e){}}
+function trackOnce(k,path,title){S.tk=S.tk||{};if(S.tk[k])return;S.tk[k]=1;save();track(path,title)}
+(()=>{const d=new Date().toDateString();if(S.tkDay!==d){S.tkDay=d;S.tkDays=(S.tkDays||0)+1;save();track('jour-de-jeu/'+String(S.tkDays).padStart(2,'0'),'Jour de jeu n°'+S.tkDays)}})();
+{const _sb=document.getElementById('startBtn');if(_sb)_sb.addEventListener('click',()=>trackOnce('start','demarrage','Première partie lancée'))}
+const _asT=afterSale;afterSale=function(){const r=_asT.apply(this,arguments);const n=S.nres||0;if([1,5,10,25,50,100,150,200,300,400,500,600,700,800].includes(n))trackOnce('o'+n,'objets-restaures/'+String(n).padStart(3,'0'),n+' objets restaurés');svNag();return r};
+const _avT=avAdvance;avAdvance=function(n){const r=_avT.apply(this,arguments);trackOnce('c'+n,'histoire-saint-chinon/chapitre-'+n,'Saint-Chinon chapitre '+n);return r};
+const _vaT=vAdvance;vAdvance=function(t,n){const r=_vaT.apply(this,arguments);const i=VILLES.indexOf(t)+1;
+  if(n===1)trackOnce('v'+t.id,'villes/'+String(i).padStart(2,'0')+'-'+t.id+'/arrivee','Ville '+i+' '+t.n+' : arrivée');
+  if(n===6)trackOnce('vf'+t.id,'villes/'+String(i).padStart(2,'0')+'-'+t.id+'/tresor','Ville '+i+' '+t.n+' : trésor trouvé');return r};
+const _fcT=finChapitre;finChapitre=function(){trackOnce('fin','histoire-saint-chinon/fin','Histoire de Saint-Chinon terminée');return _fcT.apply(this,arguments)};
+const _sdT=setDlg;setDlg=function(){_sdT.apply(this,arguments);const body=document.querySelector('#letter .body');if(!body||document.getElementById('swStats'))return;const on=S.stats!==false;
+  body.insertAdjacentHTML('beforeend',`<div class="setrow"><div><b>Statistiques anonymes</b><small>Compte les villes atteintes pour améliorer le jeu. Sans cookie, sans nom.</small></div><button class="sw${on?' on':''}" id="swStats">${on?'Oui':'Non'}</button></div>`);
+  $('swStats').onclick=()=>{S.stats=S.stats===false;save();const v=S.stats!==false;$('swStats').classList.toggle('on',v);$('swStats').textContent=v?'Oui':'Non'}};
+window.__V={loadColl,packS,unpackS,track,needColls,get S(){return S},VILLES,tSt,vAdvance,curTown,home:()=>chinerHome(),travel:()=>travelDlg(),cab:()=>cabinetDlg(),G:VGAMES,etal:()=>toEtal()};
 
 }
 </script>
