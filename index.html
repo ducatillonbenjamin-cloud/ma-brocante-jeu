@@ -505,7 +505,7 @@ body.big{zoom:1.12}
 .streak{display:flex;gap:6px;justify-content:center;margin:8px 0}.streak span{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#ebe6dc;font-size:13px;font-weight:800}.streak span.on{background:var(--gold)}
 </style>
 
-<script src="assets1.js?v=0.24"></script><script src="assets2.js?v=0.24"></script><script src="assets3.js?v=0.24"></script><script src="assets4.js?v=0.24"></script><script src="assets5.js?v=0.24"></script><script src="assets6.js?v=0.24"></script>
+<script src="assets1.js?v=0.26"></script><script src="assets2.js?v=0.26"></script><script src="assets3.js?v=0.26"></script><script src="assets4.js?v=0.26"></script><script src="assets5.js?v=0.26"></script><script src="assets6.js?v=0.26"></script>
 <script>
 {
 const ASSETS=window.__A;
@@ -6211,8 +6211,8 @@ function svNag(){if(!S.notaire)return;const n=S.nres||0;if(n<15)return;const las
 
 /* ---------- Statistiques anonymes (GoatCounter, sans cookie) ---------- */
 const GC='https://mabrocante.goatcounter.com/count';
-function track(path,title){try{if(S.stats===false)return;if(!/^https?:$/.test(location.protocol)||/^(localhost|127\.)/.test(location.hostname))return;
-  const u=GC+'?p='+encodeURIComponent('/jeu/'+path)+'&t='+encodeURIComponent(title||path)+'&e=true&r='+encodeURIComponent(location.hostname)+'&rnd='+Math.random().toString(36).slice(2);
+function track(path,title){try{if(S.stats===false)return;const app=!!window.Capacitor;if(!app&&(!/^https?:$/.test(location.protocol)||/^(localhost|127\.)/.test(location.hostname)))return;
+  const u=GC+'?p='+encodeURIComponent('/brocante/'+path)+'&t='+encodeURIComponent(title||path)+'&e=true&r='+encodeURIComponent(app?'appli-android':location.hostname)+'&rnd='+Math.random().toString(36).slice(2);
   if(navigator.sendBeacon)navigator.sendBeacon(u);else new Image().src=u}catch(e){}}
 function trackOnce(k,path,title){S.tk=S.tk||{};if(S.tk[k])return;S.tk[k]=1;save();track(path,title)}
 (()=>{const d=new Date().toDateString();if(S.tkDay!==d){S.tkDay=d;S.tkDays=(S.tkDays||0)+1;save();track('jour-de-jeu/'+String(S.tkDays).padStart(2,'0'),'Jour de jeu n°'+S.tkDays)}})();
@@ -6229,15 +6229,30 @@ const _sdT=setDlg;setDlg=function(){_sdT.apply(this,arguments);const body=docume
 
 /* v0.24 rendez-vous quotidien : série de jours + objet du jour */
 function dKey(d){d=d||new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
-function odjPick(){const t=curTown();const L=OBJECTS.filter(o=>o.id!=='oiseau'&&(t?COLL[o.id]===t.coll:!isLazy(o.id)));if(!L.length)return null;const un=L.filter(o=>!S.album[o.id]);const P=un.length?un:L;return P[Math.floor(Math.random()*P.length)]}
-function dailyCheck(){if(!S||!S.notaire)return;const k=dKey();if(S.dKey===k)return;const y=new Date();y.setDate(y.getDate()-1);S.streak=S.dKey===dKey(y)?(S.streak||0)+1:1;S.dKey=k;
-  const t=curTown(),i=Math.max(0,VILLES.indexOf(t));const gain=Math.round(30*Math.min(S.streak,7)*(1+i*.35));S.coins+=gain;
-  const o=odjPick();S.odj=o?{id:o.id,d:k,got:false}:null;save();try{updateTop()}catch(e){}
-  setTimeout(()=>toast(`🗓️ <b>Jour ${S.streak} de suite !</b> Tante Huguette vous offre ${nfmt(gain)} 🪙${S.streak<7?' (plus demain !)':''}`+(o?`<br>⭐ Objet du jour : <b>${o.name}</b> — prime doublée si vous le restaurez aujourd’hui.`:''),6500),1200);
-  trackOnce('st'+Math.min(S.streak,30),'serie-jours/'+String(Math.min(S.streak,30)).padStart(2,'0'),S.streak+' jours de suite')}
+function odjPick(){const t=curTown();const L=OBJECTS.filter(o=>o.id!=='oiseau'&&objReady(o.id)&&(t?COLL[o.id]===t.coll:(typeof zoneOK!=='function'||zoneOK(o))));if(!L.length)return null;const un=L.filter(o=>!S.album[o.id]);const P=un.length?un:L;return P[Math.floor(Math.random()*P.length)]}
+function dailyCheck(){if(!S||!S.notaire||(S.nres||0)<3)return;const k=dKey();if(S.dKey===k)return;S.dKey=k;
+  /* la série de jours et son cadeau sont déjà gérés par le « Cadeau du jour » de Moustache : ici seulement l'objet du jour */
+  const o=odjPick();S.odj=o?{id:o.id,d:k,got:false}:null;save();
+  if(o)setTimeout(()=>toast(`⭐ Objet du jour : <b>${o.name}</b> — prime doublée si vous le restaurez aujourd’hui.`,5000),1500)}
 const _tpD=townPick;townPick=function(b){const r=_tpD(b);try{if(S.odj&&!S.odj.got&&S.odj.d===dKey()&&Math.random()<.3){const o=OBJECTS.find(x=>x.id===S.odj.id);if(o&&objReady(o.id)&&(!curTown()||COLL[o.id]===curTown().coll))r.obj=o}}catch(e){}return r};
-const _asD=afterSale;afterSale=function(base,obj,pep){const r=_asD.apply(this,arguments);try{if(obj&&S.odj&&!S.odj.got&&S.odj.d===dKey()&&obj.id===S.odj.id&&base>0){S.odj.got=true;S.coins+=base;save();try{updateTop()}catch(e){}setTimeout(()=>toast(`⭐ Objet du jour restauré ! Prime doublée : +${nfmt(base)} 🪙`,4000),900)}}catch(e){}return r};
+const _asD=afterSale;afterSale=function(base,obj,pep){const r=_asD.apply(this,arguments);try{if(obj&&S.odj&&!S.odj.got&&S.odj.d===dKey()&&obj.id===S.odj.id&&base>0){S.odj.got=true;S.coins+=base;save();try{updateTop()}catch(e){}setTimeout(()=>toast(`⭐ Objet du jour restauré ! Prime doublée : +${nfmt(base)} 🪙`,4000),900)}}catch(e){}try{dailyCheck()}catch(e){}return r};
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)try{dailyCheck()}catch(e){}});
+
+/* v0.25 temps de jeu (anonyme) : cumul par joueur + durée de chaque partie */
+(function(){let started=false,last=Date.now(),sess=0;const ACT=120000;
+  const mark=()=>{last=Date.now()};['pointerdown','keydown','touchstart'].forEach(e=>document.addEventListener(e,mark,{passive:true,capture:true}));
+  const sb=document.getElementById('startBtn');if(sb)sb.addEventListener('click',()=>{started=true;mark()});
+  const MS=[5,15,30,60,120,240,480,900,1500,3000];
+  setInterval(()=>{try{if(!started||document.hidden||Date.now()-last>ACT)return;sess+=15;S.playSec=(S.playSec||0)+15;
+    const m=Math.floor(S.playSec/60);for(const x of MS)if(m>=x)trackOnce('pt'+x,'temps-total/'+String(x).padStart(4,'0')+'-min','Temps de jeu total : '+x+' min');
+    if(S.playSec%60===0)save()}catch(e){}},15000);
+  const flush=()=>{try{if(sess<30)return;const m=sess/60;const B=[[2,'00-02'],[5,'02-05'],[10,'05-10'],[20,'10-20'],[40,'20-40'],[60,'40-60']];let b='60-plus';for(const[x,n]of B)if(m<x){b=n;break}
+    track('duree-partie/'+b+'-min','Partie de '+b.replace('-plus',' min et +').replace('-',' à ')+(b.includes('plus')?'':' min'));sess=0;save()}catch(e){}};
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)flush()});window.addEventListener('pagehide',flush)})();
+
+/* v0.26 : un message ne s'affiche plus par-dessus une lettre ou une fenêtre d'histoire ; il attend qu'on la ferme */
+{const _toastQ=toast;const busy=()=>{const st=document.getElementById('story');if(st&&st.offsetParent&&getComputedStyle(st).display!=='none'&&st.classList.length!==undefined&&st.innerText.trim())return true;const l=document.getElementById('letter');return !!(l&&l.offsetParent&&l.innerText.trim())};
+ toast=function(html,ms){if(busy()){let n=0;const w=setInterval(()=>{if(!busy()||++n>60){clearInterval(w);_toastQ(html,ms)}},500);return}return _toastQ(html,ms)}}
 if(typeof updateTop==='function'){const _ut=updateTop;updateTop=function(){_ut.apply(this,arguments);const c=$('coins');if(c&&S)c.textContent=nfmt(S.coins)}}
 window.__V={as:(...a)=>afterSale(...a),dc:()=>dailyCheck(),loadColl,packS,unpackS,track,needColls,get S(){return S},VILLES,tSt,vAdvance,curTown,home:()=>chinerHome(),travel:()=>travelDlg(),cab:()=>cabinetDlg(),G:VGAMES,etal:()=>toEtal()};
 
