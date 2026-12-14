@@ -505,7 +505,7 @@ body.big{zoom:1.12}
 .streak{display:flex;gap:6px;justify-content:center;margin:8px 0}.streak span{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#ebe6dc;font-size:13px;font-weight:800}.streak span.on{background:var(--gold)}
 </style>
 
-<script src="assets1.js?v=0.29"></script><script src="assets2.js?v=0.29"></script><script src="assets3.js?v=0.29"></script><script src="assets4.js?v=0.29"></script><script src="assets5.js?v=0.29"></script><script src="assets6.js?v=0.29"></script>
+<script src="assets1.js?v=0.30"></script><script src="assets2.js?v=0.30"></script><script src="assets3.js?v=0.30"></script><script src="assets4.js?v=0.30"></script><script src="assets5.js?v=0.30"></script><script src="assets6.js?v=0.30"></script>
 <script>
 {
 const ASSETS=window.__A;
@@ -5253,8 +5253,9 @@ function fCave(p,trip){const story=S.av.ch===1;const sc=sceneFor(p,'La cave voû
   items.forEach(it=>{const e=document.createElement('button');e.className='avhid';e.style.left=it.x+'%';e.style.top=it.y+'%';e.innerHTML=it.html;sc.insertBefore(e,dark);it.el=e});
   let px=50,py=40;const move=e=>{const q=sc.getBoundingClientRect();const off=e.pointerType==='mouse'?0:Math.min(80,q.height*.2);px=(e.clientX-q.left)/q.width*100;py=Math.max(0,(e.clientY-off-q.top)/q.height*100);hand.style.left=(e.clientX-q.left)+'px';hand.style.top=(e.clientY-q.top)+'px';hand.style.opacity=off?1:0;paint();const q2=sc.getBoundingClientRect();items.forEach(it=>{if(!it.lit&&Math.hypot((px-it.x)*q2.width/100,(py-it.y)*q2.height/100)<q2.width*rad/100*.9){it.lit=1;it.el.classList.add('lit');tone(1200,.12,'sine',.07)}})};const hand=document.createElement('span');hand.className='avhand';hand.textContent='🔦';sc.appendChild(hand);
   const paint=()=>{dark.style.background=`radial-gradient(circle at ${px}% ${py}%,transparent 0,transparent ${rad*.55}%,rgba(8,6,12,.5) ${rad*.8}%,rgba(8,6,12,.9) ${rad}%)`};paint();
+  sc.style.touchAction='none';sc.querySelectorAll('.avhid').forEach(x=>x.style.touchAction='none');
   sc.addEventListener('pointermove',move);sc.addEventListener('pointerdown',e=>{const q=sc.getBoundingClientRect(),fx=(e.clientX-q.left)/q.width*100,fy=(e.clientY-q.top)/q.height*100;move(e);
-    items.forEach(it=>{if(it.got)return;const dx=(px-it.x)*q.width/100,dy=(py-it.y)*q.height/100,fd=Math.hypot((fx-it.x)*q.width/100,(fy-it.y)*q.height/100);if(Math.hypot(dx,dy)<q.width*.07||(it.lit&&fd<q.width*.1)){it.got=true;found++;it.el.classList.add('got');chime();buzz(30);
+    items.forEach(it=>{if(it.got)return;const dx=(px-it.x)*q.width/100,dy=(py-it.y)*q.height/100,fd=Math.hypot((fx-it.x)*q.width/100,(fy-it.y)*q.height/100);if(Math.hypot(dx,dy)<q.width*.08||fd<q.width*.11){it.got=true;found++;it.el.classList.add('got');chime();buzz(30);
       if(it.k==='key'){floatTxt(sc,it.el,'Une vieille clé, avec une étiquette : « GARAGE » !');S.av.key=1;save()}
       if(found===items.length){dark.style.transition='opacity 1s';dark.style.opacity=0;setTimeout(()=>{showFound(r.obj,r.pep,story?'Et à côté de la clé…':'Sous la lumière de la lampe…');if(story)setTimeout(()=>avAdvance(2,null,true),2200)},700)}}})});
   (function tick(){if(!sc.isConnected||found===items.length)return;L=Math.max(0,100-(performance.now()-t0)/350);bat.querySelector('i').style.width=L+'%';rad=L>0?17:11;paint();if(L<=0&&!sc.dataset.low){sc.dataset.low=1;toast('La pile faiblit… la lumière rétrécit !')}requestAnimationFrame(tick)})()}
