@@ -505,7 +505,7 @@ body.big{zoom:1.12}
 .streak{display:flex;gap:6px;justify-content:center;margin:8px 0}.streak span{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#ebe6dc;font-size:13px;font-weight:800}.streak span.on{background:var(--gold)}
 </style>
 
-<script src="assets1.js?v=0.26"></script><script src="assets2.js?v=0.26"></script><script src="assets3.js?v=0.26"></script><script src="assets4.js?v=0.26"></script><script src="assets5.js?v=0.26"></script><script src="assets6.js?v=0.26"></script>
+<script src="assets1.js?v=0.27"></script><script src="assets2.js?v=0.27"></script><script src="assets3.js?v=0.27"></script><script src="assets4.js?v=0.27"></script><script src="assets5.js?v=0.27"></script><script src="assets6.js?v=0.27"></script>
 <script>
 {
 const ASSETS=window.__A;
@@ -6253,8 +6253,22 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)try{dailyC
 /* v0.26 : un message ne s'affiche plus par-dessus une lettre ou une fenêtre d'histoire ; il attend qu'on la ferme */
 {const _toastQ=toast;const busy=()=>{const st=document.getElementById('story');if(st&&st.offsetParent&&getComputedStyle(st).display!=='none'&&st.classList.length!==undefined&&st.innerText.trim())return true;const l=document.getElementById('letter');return !!(l&&l.offsetParent&&l.innerText.trim())};
  toast=function(html,ms){if(busy()){let n=0;const w=setInterval(()=>{if(!busy()||++n>60){clearInterval(w);_toastQ(html,ms)}},500);return}return _toastQ(html,ms)}}
+
+/* v0.26b : pas de doublon avant 20 objets chinés (ni commande, ni objet déjà trouvé) */
+const NODUP=20;const fewSeen=()=>Object.keys(S.album||{}).length<NODUP;
+function freshPool(){const t=curTown();return ORDER.filter(id=>id!=='oiseau'&&!S.album[id]&&objReady(id)).map(id=>OBJECTS.find(o=>o.id===id)).filter(o=>o&&(t?COLL[o.id]===t.coll:zoneOK(o)))}
+{const _dpN=drawPick;drawPick=function(boost=0){const r=_dpN(boost);if(!fewSeen()||!S.album[r.obj.id])return r;const L=freshPool();if(!L.length)return r;return {obj:L[0],pep:r.pep}};
+ const _dcN=drawCandidates;drawCandidates=function(n){const out=_dcN(n);if(!fewSeen())return out;const L=freshPool();let k=0;const used=new Set(out.filter(o=>!S.album[o.id]).map(o=>o.id));
+  return out.map(o=>{if(!S.album[o.id])return o;while(k<L.length&&used.has(L[k].id))k++;if(k<L.length){used.add(L[k].id);return L[k++]}return o})};
+ if(typeof newOrder==='function'){const _noN=newOrder;newOrder=function(){if(fewSeen())return;return _noN.apply(this,arguments)}}
+ {const _obN=openBox;openBox=function(b){if(!fewSeen())return _obN(b);const o=S.orders;S.orders=[];try{return _obN(b)}finally{S.orders=o}}}}
+
+/* v0.26b : accueil allégé pour un débutant — propriétés, bonus et objectifs n'apparaissent qu'après la 1re dette payée */
+{const deb=()=>document.body.classList.toggle('debut',!((S.paid||0)>=1));
+ for(const f of ['renderLedger','renderQuests']){try{const o=eval(f);if(typeof o!=='function')continue;const w=function(){const r=o.apply(this,arguments);try{deb()}catch(e){}return r};if(f==='renderLedger')renderLedger=w;else renderQuests=w}catch(e){}}
+ const st=document.createElement('style');st.textContent='body.debut .ledgerx,body.debut #quests{display:none!important}';document.head.appendChild(st);try{deb()}catch(e){}}
 if(typeof updateTop==='function'){const _ut=updateTop;updateTop=function(){_ut.apply(this,arguments);const c=$('coins');if(c&&S)c.textContent=nfmt(S.coins)}}
-window.__V={as:(...a)=>afterSale(...a),dc:()=>dailyCheck(),loadColl,packS,unpackS,track,needColls,get S(){return S},VILLES,tSt,vAdvance,curTown,home:()=>chinerHome(),travel:()=>travelDlg(),cab:()=>cabinetDlg(),G:VGAMES,etal:()=>toEtal()};
+window.__V={as:(...a)=>afterSale(...a),dp:(...a)=>drawPick(...a),dcand:(...a)=>drawCandidates(...a),no:()=>newOrder(),rl:()=>renderLedger(),dc:()=>dailyCheck(),loadColl,packS,unpackS,track,needColls,get S(){return S},VILLES,tSt,vAdvance,curTown,home:()=>chinerHome(),travel:()=>travelDlg(),cab:()=>cabinetDlg(),G:VGAMES,etal:()=>toEtal()};
 
 }
 </script>
