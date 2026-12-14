@@ -505,7 +505,7 @@ body.big{zoom:1.12}
 .streak{display:flex;gap:6px;justify-content:center;margin:8px 0}.streak span{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#ebe6dc;font-size:13px;font-weight:800}.streak span.on{background:var(--gold)}
 </style>
 
-<script src="assets1.js?v=0.27"></script><script src="assets2.js?v=0.27"></script><script src="assets3.js?v=0.27"></script><script src="assets4.js?v=0.27"></script><script src="assets5.js?v=0.27"></script><script src="assets6.js?v=0.27"></script>
+<script src="assets1.js?v=0.29"></script><script src="assets2.js?v=0.29"></script><script src="assets3.js?v=0.29"></script><script src="assets4.js?v=0.29"></script><script src="assets5.js?v=0.29"></script><script src="assets6.js?v=0.29"></script>
 <script>
 {
 const ASSETS=window.__A;
@@ -4712,7 +4712,7 @@ function rub(L,a,b){const info=STEPINFO[L.type],RR=info.r*toolR(L.type),g=L.g,d=
   check(L,false)}
 function check(L,force){const now=performance.now();if(!force&&now-lastCheck<160)return;lastCheck=now;
   const d=L.g.getImageData(0,0,OBJ,OBJ).data;let c=0;for(const p of L.samp)if(d[p*4+3]<40)c++;
-  const pr=c/L.samp.length,goal=S.easy?.72:((S.nres||0)<3?.75:.85);setProg(Math.min(1,pr/goal));if(pr>=goal&&!L.done)stepDone()}
+  const pr=c/L.samp.length,goal=S.easy?.6:((S.nres||0)<3?.65:.72);setProg(Math.min(1,pr/goal));if(pr>=goal&&!L.done)stepDone()}
 
 /* ---------- Révélation ---------- */
 const cmp=$('cmp'),cx=cmp.getContext('2d');let split=640,R=null,rvAnim=0;
@@ -4997,7 +4997,7 @@ const TOOLS=[
  {id:'serre',emo:'🗜️',name:'Serre-joint aimanté',price:200,d:'Les morceaux s’aimantent de beaucoup plus loin.'},
  {id:'laine',emo:'🧽',name:'Laine d’acier fine',price:250,d:'Dérouiller et polir vont environ 35 % plus vite.'}];
 function hasTool(id){return (S.tools||[]).includes(id)}
-function toolR(t){return ((t==='dust'||t==='color')&&hasTool('brosse'))||((t==='rust'||t==='polish')&&hasTool('laine'))?1.35:1}
+function toolR(t){return ((t==='dust'||t==='color')&&hasTool('brosse'))||((t==='rust'||t==='polish')&&hasTool('laine'))?1.35*1.2:1.2}
 function buyTool(id){const t=TOOLS.find(x=>x.id===id);if(!t||hasTool(id)||S.coins<t.price)return;S.tools=S.tools||[];S.coins-=t.price;S.tools.push(id);save();updateTop();chime();confetti();toast(`${t.emo} ${t.name} : à vous !<br>${t.d}`,3000);toVille()}
 /* Carte */
 const POS={atelier:[26.6,72],cafe:[28,86],boulang:[83,75],quinc:[74,87],hotel:[20,56],rex:[39,55],bal:[79,45],marche:[80,58],moulin:[14,26],fetes:[75,24],chateau:[28,12],musee:[46,28]};
@@ -5437,7 +5437,7 @@ Object.assign(STEPINFO,{
  eponge:{label:'Éponger',ins:'Passez l’éponge sur les taches d’eau.',r:44,s:.55,f:900,q:.6},
  chiffon:{label:'Chiffonner',ins:'Faites des allers-retours rapides avec le chiffon (zigzag).'},
  toile:{label:'Décrocher',ins:'Tranchez chaque toile d’araignée d’un coup de doigt rapide.'},
- tampon:{label:'Tamponner',ins:'Tapotez vite avec le coton : la crasse s’en va à chaque coup.'},
+ tampon:{label:'Tamponner',ins:'Tapotez 5 fois avec le coton : la crasse s’en va à chaque coup.'},
  grattoir:{label:'Gratter',ins:'Grattez la vieille peinture en glissant bien à l’horizontale ↔.'},
  tache:{label:'Détacher',ins:'Touchez chaque tache pour la faire disparaître.'},
  cire:{label:'Cirer',ins:'Faites de petits cercles avec la cire pour la faire pénétrer.'},
@@ -5520,7 +5520,7 @@ const _dol=drawObjectLayers;drawObjectLayers=function(g,before){_dol(g,before);i
 let GP=null,GA=0,GDIR=0;
 work.addEventListener('pointerdown',e=>{if(!A)return;const L=A.steps[A.cur];if(!L||!STEPINFO[L.type]||L.done)return;const p=pos(e),t=L.type;GP=p;A.idle=performance.now();
   if(t==='souffle'){clr(L,p.x,p.y,85,.95);tone(300,.18,'sawtooth',.03,120);puffAt(p);check(L,true)}
-  if(t==='tampon'){clr(L,p.x,p.y,70,.55);tone(220,.06,'triangle',.08);check(L,true)}
+  if(t==='tampon'){L.taps=(L.taps||0)+1;clr(L,p.x,p.y,150,.9);{const g=L.g;g.globalCompositeOperation='destination-out';g.fillStyle=`rgba(0,0,0,${L.taps>=5?1:.22})`;g.fillRect(0,0,g.canvas.width,g.canvas.height);g.globalCompositeOperation='source-over'}tone(220+L.taps*40,.06,'triangle',.08);check(L,true)}
   if(t==='spray'){A.hold=p}
   if(t==='tache'){const s=L.spots.find(s=>!s.gone&&Math.hypot(s.x-p.x,s.y-p.y)<s.r+22);if(s){s.gone=1;tone(900,.08,'sine',.1);buzz(10);prog(L,cnt(L.spots,s=>s.gone),L.spots.length)}}
   if(t==='etiquette'){const l=L.labs.find(l=>!l.gone&&Math.hypot(l.x-p.x,l.y-p.y)<50);if(l){A.lab=l;tone(500,.05,'triangle',.06)}}
