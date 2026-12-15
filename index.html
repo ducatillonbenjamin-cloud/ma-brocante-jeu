@@ -96,7 +96,7 @@ button.wood{background:var(--wood)}button.gold{background:var(--gold);color:#2e2
 .vmap{display:flex;flex-direction:column;gap:8px;margin:10px 0}
 .vdest{display:flex;gap:12px;align-items:center;text-align:left;background:#fffaf0;border:2px solid #e8dcc5;border-radius:14px;padding:10px 12px;font:inherit;cursor:pointer}
 .vdest>span:first-child{font-size:30px}.vdest small{display:block;color:#7a6a55}
-.vdest.lock{opacity:.5}.vdest.here{border-color:#2f8f83;background:#e8f5f2}
+.vdest.lock{opacity:.5;filter:grayscale(1)}.vsec{margin:10px 2px 2px;font:800 13px Nunito,sans-serif;color:#6d5f4c;text-transform:uppercase;letter-spacing:.06em}.vdone{background:#f4efe4;border-radius:14px;padding:8px 10px;margin-top:8px}.vdone summary{cursor:pointer;font-weight:800;color:#3f7a4f;padding:4px 2px}.vdone summary small{font-weight:600;color:#7a6a55}.vdone .vdest{margin-top:8px;width:100%}.vdest.here{border-color:#2f8f83;background:#e8f5f2}
 .vlost{position:absolute;inset:0;background:rgba(20,30,40,.55);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:#fff;text-align:center;padding:20px;z-index:9}
 .vlost b{font-size:20px}.vlost button{padding:12px 22px}
 /* marée */
@@ -476,12 +476,14 @@ body.on-intro main{max-width:none;padding:0}
  <button data-tab="chiner"><span>🧺</span>Chiner</button>
  <button data-tab="ville"><span>🏘️</span>Ville<i class="dot"></i></button>
  <button data-tab="album"><span>📖</span>Album</button>
+ <button data-tab="moi"><span>👤</span>Moi</button>
 </nav>
 <div id="loader"><div><b>Ma Brocante</b><p>On dépoussière les trésors…</p><div class="lbar"><i id="lprog"></i></div></div></div>
 <style>
 #tabs{position:fixed;left:0;right:0;bottom:0;z-index:15;display:flex;justify-content:center;gap:2px;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);padding:6px 6px max(6px,env(safe-area-inset-bottom));box-shadow:0 -4px 18px rgba(46,42,39,.10);border-top:1px solid var(--line)}
 #tabs button{position:relative;flex:1;max-width:130px;min-height:52px;padding:4px 2px;background:transparent;box-shadow:none;color:#8b857c;font-size:12px;font-weight:800;display:flex;flex-direction:column;align-items:center;gap:0;border-radius:12px}
 #tabs button span{font-size:22px;line-height:1.1}
+.mstat{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}.mstat div{background:#f4efe4;border-radius:12px;padding:8px 10px;font-size:13px;color:#6d5f4c}.mstat b{display:block;font:800 20px Fraunces,serif;color:#2a3a38}.stars{display:flex;gap:6px;justify-content:center;margin:6px 0}.stars button{font-size:34px;background:none;border:0;cursor:pointer;filter:grayscale(1);opacity:.45;padding:0 2px}.stars button.on{filter:none;opacity:1}.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}.chips button{font:700 13px Nunito,sans-serif;border:2px solid #e8dcc5;background:#fffaf0;border-radius:999px;padding:6px 10px;cursor:pointer;color:#5a4a36}.chips button.on{background:#2f8f83;border-color:#2f8f83;color:#fff}#avTxt,#mPseudo{width:100%;box-sizing:border-box;font:600 15px Nunito,sans-serif;border:2px solid #e8dcc5;border-radius:12px;padding:10px;background:#fff}
 #tabs button.on{background:#e3f2ee;color:var(--wood)}
 #tabs .dot{position:absolute;top:6px;right:22%;width:10px;height:10px;border-radius:50%;background:#e8573c;box-shadow:0 0 0 2px #fff;display:none}
 #tabs .dot.show{display:block;animation:glowT 1.4s infinite}
@@ -5065,7 +5067,7 @@ function renderTabs(id){const T=$('tabs');if(!T)return;const vis=TABSCR.includes
   try{const dq=questsOpen().some(q=>q[2]()>=q[3])||((S.paid||0)<DEBTS.length&&S.coins>=DEBTS[S.paid||0].amt);
    const dv=(qOpen(0)&&QUARTIERS.some((q,i)=>qOpen(i)&&q.shops.some(s=>!own(s.id)&&S.coins>=s.price)))||TOOLS.some(t=>!hasTool(t.id)&&S.coins>=t.price)||!!S.vt;
    T.querySelector('[data-tab=etal] .dot').classList.toggle('show',dq&&id!=='etal');T.querySelector('[data-tab=ville] .dot').classList.toggle('show',dv&&id!=='ville')}catch(e){}}
-function goTab(t){audio();click();if(t==='etal')toEtal();else if(t==='chiner')$('chinerBtn').click();else if(t==='ville')toVille();else if(t==='album')$('albumBtn').click()}
+function goTab(t){audio();click();if(t==='etal')toEtal();else if(t==='chiner')$('chinerBtn').click();else if(t==='ville')toVille();else if(t==='album')$('albumBtn').click();else if(t==='moi')moiDlg()}
 function applySettings(){document.body.classList.toggle('big',!!S.big)}
 function setDlg(){const row=(k,t,d,def)=>{const on=S[k]===undefined?def:!!S[k];return `<div class="setrow"><div><b>${t}</b><small>${d}</small></div><button class="sw${on?' on':''}" data-k="${k}" data-def="${def}">${on?'Oui':'Non'}</button></div>`};
   letterBox(`<div class="head"><span>Réglages</span><span>Ma Brocante</span></div><h3>⚙️ Réglages</h3><div class="body">
@@ -6078,12 +6080,18 @@ function buyVShop(t,id){const s=VSH[id],st=tSt(t.id);if(st.own.includes(id))retu
   letterBox(`<div class="head"><span>${t.emo} ${t.n}</span><span>Commerce racheté</span></div><h3>${s.emo} ${s.name}</h3><div class="body"><p>${s.story}</p></div><div class="reward"><span>🪙</span><span>+${s.rec} 🪙 à chaque objet restauré</span></div><div class="btns"><button class="gold" id="vOk">Formidable !</button></div>`);
   $('vOk').onclick=()=>{closeLetter();if(st.ch===3)vAdvance(t,4);else if(st.ch===5&&st.own.length>=4)vAdvance(t,6);else chinerHome()}}
 /* ---------- voyages ---------- */
+function vGroups(fn){const L=VILLES.map((v,i)=>[v,i]),done=L.filter(([v,i])=>tSt(v.id).ch>=6),open=L.filter(([v,i])=>townOpen(i)&&tSt(v.id).ch<6),lock=L.filter(([v,i])=>!townOpen(i));
+  const nb=Math.min(lock.length,window.__vMore||5),rest=lock.length-nb;
+  return (open.length?`<p class="vsec">📍 À visiter maintenant</p>${open.map(fn).join('')}`:'')
+   +(done.length?`<details class="vdone"><summary>✅ Villes déjà sauvées (${done.length}) <small>· touchez pour les revoir</small></summary>${done.map(fn).join('')}</details>`:'')
+   +(nb?`<p class="vsec">🔒 Prochaines villes</p>${lock.slice(0,nb).map(fn).join('')}`:'')
+   +(rest>0?`<button class="ghost" id="vMore5" style="width:100%">Voir les ${Math.min(5,rest)} villes suivantes (encore ${rest} à découvrir)</button>`:'')}
 function travelDlg(){const cur=curTown();
   letterBox(`<div class="head"><span>🗺️ Les voyages de Bergamote</span><span>Le carnet d’adresses d’Huguette</span></div><h3>Où allons-nous ?</h3>
    <div class="vmap">${cur?`<button class="vdest" data-v="home"><span>🏡</span><span><b>Saint-Chinon-sur-Lys</b><small>Retour à la boutique · gratuit</small></span></button>`:''}
-   ${(()=>{const fl=VILLES.findIndex((v,i)=>!townOpen(i));return VILLES.map((v,i)=>[v,i]).filter(([v,i])=>fl<0||i<=fl+1)})().map(([v,i])=>{const ok=townOpen(i),st=tSt(v.id),here=cur&&cur.id===v.id;return `<button class="vdest${ok?'':' lock'}${here?' here':''}" data-v="${v.id}" ${ok&&!here?'':'disabled'}><span>${v.emo}</span><span><b>${v.n}</b> <small>(${v.reg})</small><small>${here?'📍 Vous y êtes':!ok?'🔒 Sauvez d’abord '+(i?VILLES[i-1].n:'Saint-Chinon'):st.ch>=6?'✅ Ville sauvée · ⛽ '+v.fare+' 🪙':st.ch?'Étape '+st.ch+' / 5 · ⛽ '+v.fare+' 🪙':'Nouvelle ville ! · ⛽ '+v.fare+' 🪙'}</small></span></button>`}).join('')}${(()=>{const fl=VILLES.findIndex((v,i)=>!townOpen(i));const n=fl<0?0:VILLES.length-fl-2;return n>0?`<p class="vmore">🧭 Encore <b>${n}</b> villes à découvrir dans le carnet d’Huguette…</p>`:''})()}</div>
+   ${vGroups(([v,i])=>{const ok=townOpen(i),st=tSt(v.id),here=cur&&cur.id===v.id;return `<button class="vdest${ok?'':' lock'}${here?' here':''}" data-v="${v.id}" ${ok&&!here?'':'disabled'}><span>${v.emo}</span><span><b>${v.n}</b> <small>(${v.reg})</small><small>${here?'📍 Vous y êtes':!ok?'🔒 Sauvez d’abord '+(i?VILLES[i-1].n:'Saint-Chinon'):st.ch>=6?'✅ Ville sauvée · ⛽ '+v.fare+' 🪙':st.ch?'Étape '+st.ch+' / 5 · ⛽ '+v.fare+' 🪙':'Nouvelle ville ! · ⛽ '+v.fare+' 🪙'}</small></span></button>`})}</div>
    <div class="btns"><button class="ghost" id="vCab3">🏛️ Cabinet (${nTres()})</button><button class="ghost" id="vNo">Rester ici</button></div>`);
-  $('vNo').onclick=closeLetter;$('vCab3').onclick=cabinetDlg;
+  $('vNo').onclick=closeLetter;$('vCab3').onclick=cabinetDlg;if($('vMore5'))$('vMore5').onclick=()=>{click();window.__vMore=(window.__vMore||5)+5;travelDlg()};
   document.querySelectorAll('.vdest:not([disabled])').forEach(b=>b.onclick=()=>{click();const id=b.dataset.v;
     if(id==='home'){S.vl.cur=null;save();closeLetter();toast('🏡 Retour à Saint-Chinon. Moustache vous attendait !');return toEtal()}
     const v=VILLES.find(x=>x.id===id);if(S.coins<v.fare){toast(`⛽ Il faut ${v.fare} 🪙 d’essence pour ce voyage.`);return}
@@ -6249,6 +6257,34 @@ function svNag(){if(!S.notaire)return;const n=S.nres||0;if(n<15)return;const las
 
 /* ---------- Statistiques anonymes (GoatCounter, sans cookie) ---------- */
 const GC='https://mabrocante.goatcounter.com/count';
+/* ---------- Onglet « Moi » : profil du joueur + avis ---------- */
+function sendAvis(path,title){try{const app=!!window.Capacitor;const u=GC+'?p='+encodeURIComponent('/brocante/avis/'+path)+'&t='+encodeURIComponent((title||path).slice(0,250))+'&e=true&r='+encodeURIComponent(app?'appli-android':location.hostname)+'&rnd='+Math.random().toString(36).slice(2);if(navigator.sendBeacon)navigator.sendBeacon(u);else new Image().src=u}catch(e){}}
+function moiDlg(){const nT=(()=>{try{return nTres()}catch(e){return 0}})()+(S.tresorReine?1:0)+Object.keys(S.qtr||{}).length;
+  const LIKE=['Restaurer les objets','L’histoire d’Huguette','Les voyages','Les trésors','Moustache le chat','Les dessins'],MISS=['Plus de variété','Ça va trop lentement','Jouer avec des amis','Échanger des objets','Plus de récompenses','Une meilleure musique'];
+  letterBox(`<div class="head"><span>👤 Mon profil</span><span>Ma Brocante</span></div><h3>${S.pseudo?'Bonjour '+S.pseudo.replace(/[<>&"]/g,'')+' !':'Mon carnet de brocanteur'}</h3><div class="body">
+  <input id="mPseudo" maxlength="20" placeholder="Votre prénom ou pseudo" value="${(S.pseudo||'').replace(/[<>&"]/g,'')}">
+  <div class="mstat"><div><b>${nfmt(S.nres||0)}</b>objets restaurés</div><div><b>${Object.keys(S.album||{}).length} / ${OBJECTS.length}</b>objets dans l’album</div>
+   <div><b>${(S.owned||[]).length} / 12</b>lieux de Saint-Chinon</div><div><b>${(S.vl&&S.vl.done)||0} / ${VILLES.length}</b>villes sauvées</div>
+   <div><b>${nT}</b>trésors légendaires</div><div><b>${S.tkDays||1}</b>jour${(S.tkDays||1)>1?'s':''} de jeu</div></div>
+  <h3 style="margin-top:14px">⭐ Votre avis nous aide</h3><p style="margin:2px 0">Le jeu est tout neuf : dites-nous ce que vous en pensez, on lit tout !</p>
+  <div class="stars">${[1,2,3,4,5].map(n=>`<button data-n="${n}">⭐</button>`).join('')}</div>
+  <p style="margin:8px 0 2px"><b>Ce que vous aimez</b></p><div class="chips" id="cLike">${LIKE.map(x=>`<button>${x}</button>`).join('')}</div>
+  <p style="margin:2px 0"><b>Ce qui vous manque</b></p><div class="chips" id="cMiss">${MISS.map(x=>`<button>${x}</button>`).join('')}</div>
+  <textarea id="avTxt" rows="3" maxlength="240" placeholder="Une idée, un souci, un mot gentil ? (facultatif)"></textarea>
+  <p class="tiny" id="avMsg" style="color:#6f6a63;margin-top:6px">Votre avis est envoyé de façon anonyme.</p></div>
+  <div class="btns"><button class="gold" id="avSend">Envoyer mon avis</button>${window.Capacitor?`<button class="ghost" id="avPlay">Noter le jeu sur Google Play</button>`:''}<button class="ghost" id="mOk">Fermer</button></div>`);
+  let note=0;const st=document.querySelectorAll('.stars button');st.forEach(b=>b.onclick=()=>{click();note=+b.dataset.n;st.forEach(x=>x.classList.toggle('on',+x.dataset.n<=note))});
+  document.querySelectorAll('.chips button').forEach(b=>b.onclick=()=>{click();b.classList.toggle('on')});
+  $('mPseudo').onchange=()=>{S.pseudo=$('mPseudo').value.trim().slice(0,20);save()};
+  $('mOk').onclick=()=>{S.pseudo=$('mPseudo').value.trim().slice(0,20);save();closeLetter()};
+  if($('avPlay'))$('avPlay').onclick=()=>{window.open('https://play.google.com/store/apps/details?id=com.toboa.mabrocante','_blank')};
+  $('avSend').onclick=()=>{const likes=[...document.querySelectorAll('#cLike .on')].map(b=>b.textContent),miss=[...document.querySelectorAll('#cMiss .on')].map(b=>b.textContent),txt=$('avTxt').value.trim();
+    if(!note&&!likes.length&&!miss.length&&!txt){$('avMsg').style.color='#9b2f1e';$('avMsg').textContent='Touchez au moins une étoile ou une case.';return}
+    if(note)sendAvis('note-'+note,'Note : '+note+' étoile'+(note>1?'s':''));likes.forEach(x=>sendAvis('aime/'+x,'Aime : '+x));miss.forEach(x=>sendAvis('manque/'+x,'Manque : '+x));
+    if(txt)sendAvis('commentaire/'+Date.now().toString(36),(note?note+'★ ':'')+txt);
+    S.avis=(S.avis||0)+1;save();$('avSend').disabled=true;$('avSend').textContent='Merci, avis envoyé ! 💛';$('avMsg').style.color='#2e6b3a';
+    $('avMsg').textContent=note>=4&&window.Capacitor?'Ça vous plaît ? Un petit mot sur Google Play nous aiderait énormément !':'Merci ! On s’en sert pour améliorer le jeu.';try{chime()}catch(e){}}}
+
 function track(path,title){try{if(S.stats===false)return;const app=!!window.Capacitor;if(!app&&(!/^https?:$/.test(location.protocol)||/^(localhost|127\.)/.test(location.hostname)))return;
   const u=GC+'?p='+encodeURIComponent('/brocante/'+path)+'&t='+encodeURIComponent(title||path)+'&e=true&r='+encodeURIComponent(app?'appli-android':location.hostname)+'&rnd='+Math.random().toString(36).slice(2);
   if(navigator.sendBeacon)navigator.sendBeacon(u);else new Image().src=u}catch(e){}}
