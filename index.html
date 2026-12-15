@@ -505,7 +505,7 @@ body.big{zoom:1.12}
 .streak{display:flex;gap:6px;justify-content:center;margin:8px 0}.streak span{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#ebe6dc;font-size:13px;font-weight:800}.streak span.on{background:var(--gold)}
 </style>
 
-<script src="assets1.js?v=0.31"></script><script src="assets2.js?v=0.31"></script><script src="assets3.js?v=0.31"></script><script src="assets4.js?v=0.31"></script><script src="assets5.js?v=0.31"></script><script src="assets6.js?v=0.31"></script>
+<script src="assets1.js?v=0.32"></script><script src="assets2.js?v=0.32"></script><script src="assets3.js?v=0.32"></script><script src="assets4.js?v=0.32"></script><script src="assets5.js?v=0.32"></script><script src="assets6.js?v=0.32"></script>
 <script>
 {
 const ASSETS=window.__A;
@@ -6305,21 +6305,22 @@ function decoDlg(){S.deco=S.deco||{};S.decoOwn=S.decoOwn||[];
 /* ---------- Pubs récompensées (toujours au choix du joueur) ---------- */
 const Ads={test:true,unit:'ca-app-pub-3940256099942544/5224354917',
   native(){return window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.AdMob},
+  gift(){return !!window.Capacitor&&!this.native()},lbl(){return this.gift()?'🎁 Bonus':'📺 Pub'},
   async show(kind){track('pub/'+kind+'/demande','Pub demandée : '+kind);
     const A=this.native();
     if(A){try{await A.prepareRewardVideoAd({adId:this.unit,isTesting:this.test});const r=await A.showRewardVideoAd();const ok=!!(r&&(r.amount!=null||r.type));if(ok)track('pub/'+kind+'/vue','Pub vue : '+kind);return ok}catch(e){toast('Pas de publicité disponible pour le moment.');return false}}
-    return new Promise(res=>{const d=document.createElement('div');d.className='adfake';let n=3;d.innerHTML=`<div><b>Publicité</b><p>Version d’essai : dans l’appli, une vraie publicité s’affiche ici.</p><span>${n}</span></div>`;document.body.appendChild(d);
+    return new Promise(res=>{const d=document.createElement('div');d.className='adfake';let n=3;d.innerHTML=this.gift()?`<div><b>🎁 Un instant…</b><p>Moustache prépare votre bonus.</p><span>${n}</span></div>`:`<div><b>Publicité</b><p>Version d’essai : dans l’appli, une vraie publicité s’affiche ici.</p><span>${n}</span></div>`;document.body.appendChild(d);
       const iv=setInterval(()=>{n--;d.querySelector('span').textContent=n;if(n<=0){clearInterval(iv);d.remove();track('pub/'+kind+'/vue','Pub vue : '+kind);res(true)}},1000)})}};
 {const st=document.createElement('style');st.textContent='.adfake{position:fixed;inset:0;z-index:99;background:rgba(20,14,10,.92);display:grid;place-items:center;color:#fffaf0;text-align:center}.adfake div{max-width:300px;padding:20px}.adfake span{display:inline-grid;place-items:center;width:54px;height:54px;border-radius:50%;border:3px solid #d9a12b;font:900 24px Fraunces,serif;margin-top:10px}.adbtn{background:#2c6e8f!important}';document.head.appendChild(st)}
 /* 1. doubler une vente */
-{const _fi=finish;finish=function(){const r=_fi.apply(this,arguments);try{window.__dbl=false;const sb=$('sellBtn');let b=$('adDbl');if(!b){b=document.createElement('button');b.id='adDbl';b.className='adbtn';sb.parentNode.insertBefore(b,sb)}b.disabled=false;b.textContent='📺 Pub : vente ×2';b.classList.remove('hide');
+{const _fi=finish;finish=function(){const r=_fi.apply(this,arguments);try{window.__dbl=false;const sb=$('sellBtn');let b=$('adDbl');if(!b){b=document.createElement('button');b.id='adDbl';b.className='adbtn';sb.parentNode.insertBefore(b,sb)}b.disabled=false;b.textContent=Ads.lbl()+' : vente ×2';b.classList.remove('hide');
   b.onclick=async()=>{b.disabled=true;const ok=await Ads.show('vente-x2');if(ok){window.__dbl=true;b.textContent='✓ Prochaine vente ×2';sb.classList.add('pulse')}else b.disabled=false}}catch(e){}return r}}
-{const _as3=afterSale;afterSale=function(base,obj,pep){const r=_as3.apply(this,arguments);try{if(window.__dbl&&base>0){window.__dbl=false;S.coins+=base;save();updateTop();setTimeout(()=>toast(`📺 Vente doublée : +${nfmt(base)} 🪙`),600)}const b=$('adDbl');if(b)b.classList.add('hide')}catch(e){}return r}}
+{const _as3=afterSale;afterSale=function(base,obj,pep){const r=_as3.apply(this,arguments);try{if(window.__dbl&&base>0){window.__dbl=false;S.coins+=base;save();updateTop();setTimeout(()=>toast(`${Ads.gift()?'🎁':'📺'} Vente doublée : +${nfmt(base)} 🪙`),600)}const b=$('adDbl');if(b)b.classList.add('hide')}catch(e){}return r}}
 /* 2. pépite garantie dans les cartons (une fois par heure) */
-{const _fc=fCartons;fCartons=function(p){const r=_fc.apply(this,arguments);try{const sc=[...document.querySelectorAll('.cart')].pop();const last=S.adPep||0;if(sc&&Date.now()-last>3600e3&&(S.nres||0)>=3){const b=document.createElement('button');b.className='adbtn';b.style.cssText='position:absolute;left:50%;top:6%;transform:translateX(-50%);z-index:6;font-size:14px;min-height:40px';b.textContent='📺 Pub : pépite dorée garantie';sc.appendChild(b);
+{const _fc=fCartons;fCartons=function(p){const r=_fc.apply(this,arguments);try{const sc=[...document.querySelectorAll('.cart')].pop();const last=S.adPep||0;if(sc&&Date.now()-last>3600e3&&(S.nres||0)>=3){const b=document.createElement('button');b.className='adbtn';b.style.cssText='position:absolute;left:50%;top:6%;transform:translateX(-50%);z-index:6;font-size:14px;min-height:40px';b.textContent=Ads.lbl()+' : pépite dorée garantie';sc.appendChild(b);
   b.onclick=async e=>{e.stopPropagation();b.disabled=true;const ok=await Ads.show('pepite');if(ok){S.freePep=true;S.adPep=Date.now();save();b.textContent='✨ Le prochain carton cache une pépite !'}else b.disabled=false}}}catch(e){}return r}}
 /* 3. faire revenir un client (commande) */
-{const _te2=toEtal;toEtal=function(){const r=_te2.apply(this,arguments);try{if(!fewSeen()&&!(S.orders||[]).length&&(S.paid||0)>=1&&!$('adCli')){const L=$('decoBtn')||$('ledger');L&&L.insertAdjacentHTML('afterend','<button class="adbtn" id="adCli" style="width:100%;margin:0 0 10px">📺 Pub : faire venir un client (commande bien payée)</button>');$('adCli').onclick=async()=>{const b=$('adCli');b.disabled=true;const ok=await Ads.show('client');if(ok){newOrder();renderOrders&&renderOrders();b.remove();toast('🔔 Un client entre avec une commande !')}else b.disabled=false}}}catch(e){}return r}}
+{const _te2=toEtal;toEtal=function(){const r=_te2.apply(this,arguments);try{if(!fewSeen()&&!(S.orders||[]).length&&(S.paid||0)>=1&&!$('adCli')){const L=$('decoBtn')||$('ledger');L&&L.insertAdjacentHTML('afterend','<button class="adbtn" id="adCli" style="width:100%;margin:0 0 10px">'+Ads.lbl()+' : faire venir un client (commande bien payée)</button>');$('adCli').onclick=async()=>{const b=$('adCli');b.disabled=true;const ok=await Ads.show('client');if(ok){newOrder();renderOrders&&renderOrders();b.remove();toast('🔔 Un client entre avec une commande !')}else b.disabled=false}}}catch(e){}return r}}
 /* ---------- rappel quotidien (appli Android) ---------- */
 (async function(){try{const N=window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.LocalNotifications;if(!N)return;const p=await N.requestPermissions();if(p.display!=='granted')return;
   await N.cancel({notifications:[{id:1}]}).catch(()=>{});const t=new Date();t.setDate(t.getDate()+1);t.setHours(18,30,0,0);
