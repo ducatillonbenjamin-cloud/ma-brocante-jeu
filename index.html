@@ -4852,10 +4852,10 @@ const QUARTIERS=[
   intro:'Autour de la fontaine, les volets sont clos depuis des années. M. Vautrin, le promoteur, veut tout racheter pour en faire des parkings. Rachetez avant lui et rouvrez les commerces !',
   done:'Les quatre commerces de la place ont rouvert. Le samedi matin, on y croise à nouveau tout le village.',
   shops:[
-   {id:'atelier',emo:'🛠️',name:'L’atelier d’Huguette',price:1000,rec:5,perk:'Flair de brocanteur : plus de pépites dorées dans les cartons.',story:'Sous la poussière de l’arrière-boutique, l’établi d’Huguette vous attendait : chaque outil est encore rangé à sa place.'},
-   {id:'cafe',emo:'☕',name:'Le Café de la Place',price:1600,rec:8,perk:'Les habitués passent à la boutique : vos ventes rapportent 10 % de plus.',story:'Marcel, l’ancien patron, rallume le percolateur : « Le premier café est offert à la maison ! »'},
-   {id:'boulang',emo:'🥖',name:'La boulangerie Fournier',price:2400,rec:12,perk:'L’odeur du pain attire les curieux : un objet gardé en vitrine rapporte 30 🪙 au lieu de 15.',story:'Le four à bois réchauffe toute la rue. Les enfants collent leur nez à votre vitrine en sortant avec leur pain au chocolat.'},
-   {id:'quinc',emo:'🔩',name:'La quincaillerie de Firmin',price:3200,rec:15,perk:'Firmin vous confie ses contacts : un 4e carton au vide-grenier.',story:'Firmin vous tend les clés en souriant : « Huguette serait fière. Moi, je pars à la pêche ! »'}]},
+   {id:'atelier',emo:'🛠️',name:'L’atelier d’Huguette',price:850,rec:5,perk:'Flair de brocanteur : plus de pépites dorées dans les cartons.',story:'Sous la poussière de l’arrière-boutique, l’établi d’Huguette vous attendait : chaque outil est encore rangé à sa place.'},
+   {id:'cafe',emo:'☕',name:'Le Café de la Place',price:1400,rec:8,perk:'Les habitués passent à la boutique : vos ventes rapportent 10 % de plus.',story:'Marcel, l’ancien patron, rallume le percolateur : « Le premier café est offert à la maison ! »'},
+   {id:'boulang',emo:'🥖',name:'La boulangerie Fournier',price:2050,rec:12,perk:'L’odeur du pain attire les curieux : un objet gardé en vitrine rapporte 30 🪙 au lieu de 15.',story:'Le four à bois réchauffe toute la rue. Les enfants collent leur nez à votre vitrine en sortant avec leur pain au chocolat.'},
+   {id:'quinc',emo:'🔩',name:'La quincaillerie de Firmin',price:2750,rec:15,perk:'Firmin vous confie ses contacts : un 4e carton au vide-grenier.',story:'Firmin vous tend les clés en souriant : « Huguette serait fière. Moi, je pars à la pêche ! »'}]},
  {id:'gare',emo:'🚂',name:'Le quartier de la gare',lock:'Possédez les quatre commerces de la place.',
   intro:'Depuis que le train ne s’arrête plus qu’une fois par jour, le quartier de la gare s’endort. M. Vautrin y a déjà posé ses panneaux « À vendre ».',
   done:'Le quartier de la gare revit : le Rex affiche complet et le bal du samedi soir déborde sur le trottoir.',
@@ -4962,7 +4962,27 @@ function buy(id){const s=SHOPS[id];if(!s||own(id)||S.coins<s.price)return;S.owne
    ${beat?`<div class="reward"><span style="font-size:26px">🎩</span><div><b>Vautrin coiffé au poteau !</b><br>Firmin vous rembourse 25 % : +${beat} 🪙</div></div>`:''}
    ${full?`<p><b>${q.name} est entièrement à vous !</b> ${q.done}</p>`:`<p style="color:#6f6a63"><i>M. Vautrin, de l’autre côté de la place, froisse son plan de parking.</i></p>`}</div>
    <div class="btns"><button class="gold" id="okB">${full?'Voir la suite de la ville':'Continuer'}</button></div>`);
-  $('okB').onclick=()=>{closeLetter();toVille();if(full)setTimeout(confetti,200)}}
+  $('okB').onclick=()=>{closeLetter();if(full&&QTRES[q.id]&&!(S.qtr||{})[q.id]){setTimeout(()=>qTresor(q.id),300);return}toVille();if(full)setTimeout(confetti,200)}}
+const QTRES={
+ place:{amt:6700,ic:'💠',n:'Un diamant du collier de la reine',lieu:'Trouvée dans la cave du Café de la Place',
+  leg:'Quand le célèbre collier de Marie-Antoinette fut démonté par des voleurs, un de ses diamants aurait été caché dans un village du Nord, au fond d’une cave, en attendant que l’affaire se calme…',
+  vrai:'L’affaire du collier de la reine a bien eu lieu, en 1785. Des escrocs menés par la comtesse de La Motte se sont fait remettre un collier de diamants hors de prix, en faisant croire au cardinal de Rohan que la reine voulait l’acheter en secret. Le collier a été démonté et ses diamants vendus, surtout à Londres. Le scandale a beaucoup abîmé l’image de Marie-Antoinette.',
+  offre:'Un grand joaillier parisien propose aussitôt de la racheter.'},
+ gare:{amt:14700,ic:'💼',n:'La mallette de l’Orient-Express',lieu:'Oubliée dans la consigne de la gare',
+  leg:'On raconte qu’une princesse, en route pour Constantinople, aurait oublié sa mallette de bijoux lors d’un arrêt imprévu… et que personne ne serait jamais venu la réclamer.',
+  vrai:'L’Orient-Express a bien existé : ce train de luxe est parti de Paris pour la première fois en octobre 1883, direction Constantinople (aujourd’hui Istanbul). Il est devenu le symbole des grands voyages, et Agatha Christie en a fait le décor d’un célèbre roman policier en 1934.',
+  offre:'Une maison de ventes aux enchères vous en offre un prix fou.'},
+ ville:{amt:10700,ic:'🖼️',n:'La « fausse » Joconde du grenier',lieu:'Cachée derrière un mur du musée Huguette-Vasseur',
+  leg:'Pendant que la Joconde avait disparu, des copies parfaites auraient circulé en secret. Celle-ci, signée d’un faussaire de génie, serait l’une d’elles.',
+  vrai:'La Joconde a vraiment été volée au Louvre, le 21 août 1911, par Vincenzo Peruggia, un vitrier qui avait travaillé au musée. Elle a été retrouvée à Florence en décembre 1913. Pendant l’enquête, le poète Guillaume Apollinaire a même été arrêté quelques jours !',
+  offre:'Un collectionneur passionné veut absolument l’acheter.'}};
+function qTresor(id){const T=QTRES[id];
+  letterBox(`<div class="head"><span>${T.lieu}</span><span>Trésor légendaire</span></div>
+  <div style="text-align:center;font-size:64px;line-height:1.1;margin:6px 0">${T.ic}</div>
+  <h3 style="text-align:center">${T.n}</h3><div class="body"><p><b>La légende :</b> ${T.leg}</p><p><b>Ce qui est vrai :</b> ${T.vrai}</p><p>${T.offre}</p></div>
+  <div class="btns"><button class="gold" id="qtSell">Accepter l’offre : +${nfmt(T.amt)} 🪙</button></div>`);
+  try{confetti();chime()}catch(e){}
+  $('qtSell').onclick=()=>{S.qtr=S.qtr||{};S.qtr[id]=1;S.coins+=T.amt;save();updateTop();try{coin();buzz(80);confetti()}catch(e){}closeLetter();toVille()}}
 
 /* ---------- v0.9 : coloris rares, commandes, vitrine, Vautrin, outils, carte, sauvegarde ---------- */
 const VARIANTS=[{n:'série « Printemps »',h:95,s:1.15},{n:'série « Riviera »',h:185,s:1.2},{n:'série « Bordeaux »',h:-40,s:1.3}];
@@ -6012,6 +6032,8 @@ const VILLES=[
    6:`<p>${d.n} fait la fête en votre honneur ! À la nuit tombée, ${d.ami} vous entraîne vers une vieille porte : « Huguette avait trouvé la piste. À toi de voir… »</p>`};
   VILLES.push(v)})}
 function nfmt(n){n=Math.round(+n||0);const a=Math.abs(n);if(a>=1e6)return (n/1e6).toFixed(a>=1e7?0:1).replace('.',',').replace(',0','')+'\u202fM';if(a>=1e5)return Math.round(n/1e3)+'\u202fk';return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'\u202f')}
+VILLES.forEach(v=>{v.base=v.shops.reduce((a,x)=>a+x.price,0);v.shops.forEach(x=>{x.price*=2})});
+function trVal(t){const i=VILLES.indexOf(t),nx=VILLES[i+1];return nx?nx.base:Math.round(t.base*1.2/100)*100}
 const VSH={};VILLES.forEach(v=>v.shops.forEach(s=>{s.town=v.id;VSH[s.id]=s}));
 const VCH=[null,'Premier jour','Gagner la confiance','Le premier commerce','Le défi','Sauver la ville','Fête !'];
 function curTown(){return S.vl.cur?VILLES.find(v=>v.id===S.vl.cur):null}
@@ -6070,10 +6092,10 @@ function fragBox(t,n){const k={1:0,2:1,3:2,5:3}[n];return k==null||!t.frag?'':`<
 function trCard(t,full){const tr=t.tr;if(!tr)return '';const im=ASSETS['tr_'+t.id];
   return `<div class="vtres"><div class="vti">${im?`<img src="${im}" alt="">`:`<span>${tr.ic}</span>`}</div><h4>${tr.n}</h4><div class="vtl"><b>✨ La légende</b><p>${tr.leg}</p></div>${full?`<div class="vtv"><b>🔎 Ce qu’on sait vraiment</b><p>${tr.vrai}</p><small>Sources : ${tr.src.join(' · ')}</small></div>`:''}</div>`}
 function nTres(){return Object.keys(S.vl.tr||{}).length}
-function vAdvance(t,n,stay){const st=tSt(t.id);const first=st.ch<n;st.ch=n;if(n===6&&first){S.coins+=600;S.vl.done=(S.vl.done||0)+1;S.vl.tr=S.vl.tr||{};S.vl.tr[t.id]=1}save();updateTop();
+function vAdvance(t,n,stay){const st=tSt(t.id);const first=st.ch<n;st.ch=n;if(n===6&&first){S.coins+=trVal(t);S.vl.done=(S.vl.done||0)+1;S.vl.tr=S.vl.tr||{};S.vl.tr[t.id]=1}save();updateTop();
   const nx=VILLES[VILLES.indexOf(t)+1];
   letterBox(`<div class="head"><span>${t.emo} ${t.n} · ${t.reg}</span><span>${n<6?'Étape '+n+' / 5':'Épilogue'}</span></div><h3>${VCH[n]}</h3><div class="body">${t.L[n]}${n===4?`<p><b>⚔️ Défi :</b> ${t.defi}.</p>`:''}${fragBox(t,n)}${n===6?`<p class="hand">Vous avez retrouvé la trace d’un trésor légendaire !</p>`+trCard(t,true):''}</div>
-   <div class="reward"><span>${n<6?'🧳':'🏛️'}</span><span>${n<6?vGoal(t):'+600 🪙 · Trésor ajouté au <b>Cabinet des trésors</b> ('+nTres()+' / '+VILLES.length+') · toutes vos ventes +2 %'+(nx?' · Nouvelle ville : <b>'+nx.n+'</b>':' · Titre : <b>Ami de toute la Terre</b>')}</span></div>
+   <div class="reward"><span>${n<6?'🧳':'🏛️'}</span><span>${n<6?vGoal(t):'+'+nfmt(trVal(t))+' 🪙 · Trésor ajouté au <b>Cabinet des trésors</b> ('+nTres()+' / '+VILLES.length+') · toutes vos ventes +2 %'+(nx?' · Nouvelle ville : <b>'+nx.n+'</b>':' · Titre : <b>Ami de toute la Terre</b>')}</span></div>
    <div class="btns">${n===6?'<button class="ghost" id="vCab">🏛️ Voir le Cabinet</button>':''}<button class="gold" id="vGo">${n===6?'Quelle aventure !':'Noter dans le carnet'}</button></div>`);confetti();chime();
   $('vGo').onclick=()=>{closeLetter();if(!stay)chinerHome()};if($('vCab'))$('vCab').onclick=()=>cabinetDlg()}
 function cabinetDlg(){const T=VILLES;letterBox(`<div class="head"><span>🏛️ Cabinet des trésors légendaires</span><span>${nTres()} / ${T.length}</span></div><h3>Les trésors d’Huguette</h3>
