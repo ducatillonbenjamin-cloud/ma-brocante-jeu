@@ -218,7 +218,7 @@ body.on-intro main{max-width:none;padding:0}
   <div class="ishelf" id="introShelf"></div>
   <div class="ibottom">
     <div class="tag">Chinez. Restaurez. Racontez.</div>
-    <p>Tante Huguette vous a légué sa vieille brocante, fermée depuis 1987, son chat Moustache… et 600 pièces de dettes. À vous de remettre la boutique à flot !</p>
+    <p>Tante Huguette vous a légué sa vieille brocante, fermée depuis 1987, son chat Moustache… et 1 800 pièces de dettes. À vous de remettre la boutique à flot !</p>
     <button id="startBtn">Ouvrir la brocante</button>
     <div class="foot">Un jeu tout doux · sans chrono</div>
   </div>
@@ -4753,24 +4753,24 @@ function bump(){const c=$('coinChip');c.classList.remove('bump');void c.offsetWi
 
 /* ---------- Histoire : la reprise de la boutique ---------- */
 const DEBTS=[
- {id:'elec',who:'Régie électrique de Saint-Chinon',what:'Factures d’électricité impayées',amt:120,
+ {id:'elec',who:'Régie électrique de Saint-Chinon',what:'Factures d’électricité impayées',amt:360,
   reward:['💡','Les lampions de l’étal se rallument !'],
   title:'« Tu as rallumé la lumière »',
   letter:['Si tu lis ceci, c’est que la lumière est revenue dans la boutique. J’ai glissé ce mot dans le tiroir du comptoir en sachant que tu l’ouvrirais un jour.',
    'Tu dois te demander comment ta vieille tante a pu laisser filer autant de dettes. La vérité, c’est que je n’ai jamais su dire non. Quand quelqu’un du village avait besoin d’argent, je lui rachetais un objet de famille, en lui promettant de le garder pour lui.',
    'Alors j’ai gardé. Les cartons se sont empilés, et la caisse s’est vidée. Ces objets ne valent rien s’ils dorment. Toi, tu sais leur redonner vie : continue.']},
- {id:'quinc',who:'Firmin, le quincaillier de la place',what:'Ardoise de cire, vernis, colle et vis',amt:180,
+ {id:'quinc',who:'Firmin, le quincaillier de la place',what:'Ardoise de cire, vernis, colle et vis',amt:540,
   reward:['🪧','Le panneau « OUVERT » est raccroché à la porte !'],
   title:'« L’ardoise de Firmin »',
   letter:['Firmin m’a fait crédit pendant quarante ans sans jamais rien me réclamer. Tous les samedis, il me disait : « Huguette, tu me paieras quand le cheval à bascule aura trouvé preneur. » Il a attendu longtemps.',
    'Merci d’avoir réglé son ardoise : il est fier comme un coq, il me l’a écrit. Maintenant, accroche le panneau et ouvre la porte en grand. Le village n’attend que ça.',
    'Moustache, lui, s’en moque : tant qu’il a son coussin au soleil sur l’étal, la boutique peut bien crouler sous les dettes.']},
- {id:'banque',who:'Banque de Saint-Chinon',what:'Prêt de 1979 (toiture), échéances en retard',amt:300,
+ {id:'banque',who:'Banque de Saint-Chinon',what:'Prêt de 1979 (toiture), échéances en retard',amt:900,
   reward:['🏅','La boutique sort du rouge : plaque de laiton « Maison restaurée » !'],
   title:'« Le secret du plancher »',
   letter:['Te voilà libre de toute dette. Tu as fait en quelques semaines ce que je n’ai pas su faire en quarante ans. La boutique est à toi, pour de bon.',
    'Il est temps que je te confie mon secret. Sous la troisième latte du plancher de l’arrière-boutique, il y a une boîte à biscuits. Dedans, mon carnet : la liste de tous les trésors que j’ai rachetés, et des gens à qui ils appartenaient.',
-   'Certains sont très rares. On dit même qu’une pièce de la collection du Joaillier du Tsar serait passée par Saint-Chinon… Retrouve-les, et rends au village ses souvenirs. Je t’embrasse fort.']}
+   'Certains sont très rares. On dit même qu’une pièce de la collection du Joaillier du Tsar serait passée par Saint-Chinon… Retrouve-les, et rends au village ses souvenirs.','Ah, et une dernière chose : au fond de la boîte, enveloppé dans un mouchoir brodé, il y a un bijou que je n’ai jamais osé vendre. Il est à toi. Tu l’as bien mérité. Je t’embrasse fort.']}
 ];
 const DEBT_TOTAL=DEBTS.reduce((a,d)=>a+d.amt,0);
 function debtLeft(){return DEBTS.slice(S.paid||0).reduce((a,d)=>a+d.amt,0)}
@@ -4817,7 +4817,17 @@ function huguette(i,fresh){const d=DEBTS[i];
   <h3>${d.title}</h3><div class="body">${d.letter.map(t=>`<p class="hand">${t}</p>`).join('')}</div>
   <div class="sig">Ta tante Huguette</div>
   <div class="btns"><button class="gold" id="okL">${i===DEBTS.length-1&&fresh?'La suite…':'Continuer'}</button></div>`);
-  $('okL').onclick=()=>{closeLetter();if(i===DEBTS.length-1&&fresh)finChapitre()}}
+  $('okL').onclick=()=>{closeLetter();if(i===DEBTS.length-1&&fresh)setTimeout(tresorReine,300)}}
+function tresorReine(){if(S.tresorReine){finChapitre();return}
+  letterBox(`<div class="head"><span>Trouvé sous la 3e latte du plancher</span><span>Trésor légendaire</span></div>
+  <div style="text-align:center;font-size:64px;line-height:1.1;margin:6px 0">💎</div>
+  <h3 style="text-align:center">La broche aux saphirs de la reine Victoria</h3><div class="body">
+  <p><b>La légende :</b> en 1855, la reine Victoria vient à Paris pour l’Exposition universelle. Au bal donné en son honneur, une dame de compagnie perd une broche de saphirs et de diamants offerte par la reine. Elle aurait fini, des générations plus tard, dans un carton de la brocante d’Huguette…</p>
+  <p><b>Ce qui est vrai :</b> la reine Victoria a bien visité Paris en août 1855, invitée par l’empereur Napoléon III. C’était la première visite d’un souverain anglais à Paris depuis plus de quatre siècles. La reine adorait les saphirs : son mari, le prince Albert, lui avait offert une célèbre broche de saphir la veille de leur mariage, en 1840.</p>
+  <p>Un musée de Londres propose aussitôt de racheter la broche pour l’exposer.</p></div>
+  <div class="btns"><button class="gold" id="trSell">Accepter l’offre du musée : +5 000 🪙</button></div>`);
+  try{confetti();chime()}catch(e){}
+  $('trSell').onclick=()=>{S.tresorReine=true;S.coins+=5000;save();updateTop();try{coin();buzz(80);confetti()}catch(e){}closeLetter();setTimeout(finChapitre,300)}}
 function finChapitre(){S.fin=true;save();
   letterBox(`<div class="head"><span>Fin du chapitre 1</span><span>Saint-Chinon-sur-Lys</span></div>
   <h3>La brocante est sauvée !</h3><div class="body">
