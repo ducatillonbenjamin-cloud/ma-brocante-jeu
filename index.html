@@ -4559,7 +4559,7 @@ const KEY='mabrocante_proto_v1';
 let S={coins:0,album:{},vitrine:[],intro:false,purrs:0,music:true,paid:0,notaire:false,fin:false};
 try{const t=localStorage.getItem(KEY);if(t)S=Object.assign(S,JSON.parse(t))}catch(e){}
 if(S.nres==null)S.nres=Object.keys(S.album).length;if(!S.owned)S.owned=[];if(!S.qok)S.qok=[];if(S.kept==null)S.kept=S.vitrine.length;if(S.peps==null)S.peps=S.vitrine.filter(v=>v.pep).length;
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function save(){if(window.__wiped)return;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 
 /* ---------- Son ---------- */
 let AC=null,noise=null,rubSrc=null,rubG=null,rubF=null,rubT=0;
@@ -5041,10 +5041,15 @@ function setDlg(){const row=(k,t,d,def)=>{const on=S[k]===undefined?def:!!S[k];r
   letterBox(`<div class="head"><span>Réglages</span><span>Ma Brocante</span></div><h3>⚙️ Réglages</h3><div class="body">
   ${row('music','Musique','La petite valse de la boutique',true)}${row('sfx','Bruitages','Frottements, pièces, clochettes',true)}${row('vib','Vibrations','Petites vibrations du téléphone',true)}
   ${row('easy','Restauration facile','Il faut frotter moins longtemps',false)}${row('big','Texte plus grand','Agrandit tout l’affichage',false)}</div>
-  <div class="btns"><button class="ghost" id="setSave">💾 Sauvegarde de la partie</button><button class="gold" id="setOk">Fermer</button></div>`);
+  <div class="btns"><button class="ghost" id="setSave">💾 Sauvegarde de la partie</button><button class="ghost" id="setReset" style="color:#b3261e;border-color:#b3261e">🔄 Réinitialiser la partie</button><button class="gold" id="setOk">Fermer</button></div>`);
   document.querySelectorAll('.sw').forEach(b=>b.onclick=()=>{const k=b.dataset.k,cur=S[k]===undefined?b.dataset.def==='true':!!S[k],v=!cur;S[k]=v;save();b.classList.toggle('on',v);b.textContent=v?'Oui':'Non';
     if(k==='music'){audio();Music.set(v)}if(k==='big')applySettings();if(v&&k==='vib')buzz(40);if(v&&k==='sfx')coin()});
-  $('setSave').onclick=saveDlg;$('setOk').onclick=closeLetter}
+  $('setSave').onclick=saveDlg;$('setOk').onclick=closeLetter;$('setReset').onclick=resetDlg}
+function resetDlg(){letterBox(`<div class="head"><span>Réglages</span><span>Ma Brocante</span></div><h3>🔄 Réinitialiser la partie</h3><div class="body"><p>Toute la partie sera effacée : pièces, objets, collections, boutique, villes et histoire. Le jeu repartira du tout début.</p><p><b>Cette action est définitive.</b> Pensez à garder un code de sauvegarde si vous voulez pouvoir revenir en arrière.</p></div>
+  <div class="btns"><button class="ghost" id="rsYes" style="color:#b3261e;border-color:#b3261e">Oui, tout effacer et recommencer</button><button class="gold" id="rsNo">Non, garder ma partie</button></div>`);
+  $('rsNo').onclick=setDlg;$('rsYes').onclick=()=>{const b=$('rsYes');if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Vraiment sûr ? Touchez encore pour effacer';return}
+    const keep={sfx:S.sfx,vib:S.vib,easy:S.easy,big:S.big,music:S.music};window.__wiped=1;try{localStorage.setItem(KEY,JSON.stringify(keep))}catch(e){}
+    b.textContent='Partie effacée, le jeu redémarre…';setTimeout(()=>location.reload(),700)}}
 function dailyGift(){if(!S.notaire)return false;const d=new Date(),today=d.toDateString();if(S.gDay===today)return false;
   const y=new Date(d-864e5).toDateString();S.streak=S.gDay===y?Math.min((S.streak||0)+1,7):1;S.gDay=today;
   const amt=10+S.streak*10,pep=S.streak===7;S.coins+=amt;if(pep)S.freePep=true;save();updateTop();
