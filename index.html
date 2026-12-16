@@ -507,7 +507,7 @@ body.big{zoom:1.12}
 .streak{display:flex;gap:6px;justify-content:center;margin:8px 0}.streak span{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#ebe6dc;font-size:13px;font-weight:800}.streak span.on{background:var(--gold)}
 </style>
 
-<script src="assets1.js?v=0.34"></script><script src="assets2.js?v=0.34"></script><script src="assets3.js?v=0.34"></script><script src="assets4.js?v=0.34"></script><script src="assets5.js?v=0.34"></script><script src="assets6.js?v=0.34"></script>
+<script src="assets1.js?v=0.34"></script><script src="assets2.js?v=0.34"></script><script src="assets3.js?v=0.34"></script><script src="assets4.js?v=0.34"></script><script src="assets5.js?v=0.34"></script><script src="assets6.js?v=0.34"></script><script src="assets7.js?v=0.35"></script>
 <script>
 {
 const ASSETS=window.__A;
@@ -6437,6 +6437,93 @@ setTimeout(()=>{try{Ads.init()}catch(e){}},2500);
   await N.schedule({notifications:[{id:1,title:'Ma Brocante',body:M[Math.floor(Math.random()*M.length)],schedule:{at:t}}]})}catch(e){}})();
 if(typeof updateTop==='function'){const _ut=updateTop;updateTop=function(){_ut.apply(this,arguments);const c=$('coins');if(c&&S)c.textContent=nfmt(S.coins)}}
 /* =====================================================================
+   ÉVÉNEMENT DE NOËL (1er décembre → 6 janvier)
+   ===================================================================== */
+function noelOn(){const d=new Date(),m=d.getMonth(),j=d.getDate();return (m===11)||(m===0&&j<=6)}
+const NOEL=[
+ {id:'n_boule',name:'Boule de Noël en verre soufflé',price:140,found:'Ternie et poussiéreuse… mais l’étoile dorée brille encore sous la crasse.',
+  steps:[{type:'dust'},{type:'glue',rect:[240,300,170,150]},{type:'polish'}],
+  fact:"Selon une tradition populaire, en 1858, faute de pommes pour décorer les sapins après une sécheresse, les verriers de Goetzenbruck, en Moselle, auraient soufflé des boules de verre pour les remplacer.",
+  buyer:"Mme Rose : « Il y en avait une toute pareille sur le sapin de mes parents ! »",
+  card:{marque:'Verreries de la Lys',modele:'Boule « Étoile du Berger »',annee:'1934',lieu:'Saint-Chinon-sur-Lys (Nord)',matieres:'Verre soufflé argenté à l’intérieur, peinture dorée, attache en laiton',taille:'8 cm',etat:'Argenture ternie, petite fêlure',detail:'Sous l’attache, une minuscule inscription au crayon : « Pour Louise, Noël 1934 ».'}},
+ {id:'n_etoile',name:'Étoile de cime en verre doré',price:160,found:'Elle a passé cinquante Noëls au fond d’un carton à chaussures.',
+  steps:[{type:'dust'},{type:'glue',rect:[250,200,150,150]},{type:'polish'}],
+  fact:"L’étoile placée au sommet du sapin rappelle l’étoile qui, dans le récit de la Nativité, guide les Rois mages jusqu’à Bethléem.",
+  buyer:"Jules : « Sur mon sapin, ça va être la star. Littéralement. »",
+  card:{marque:'Maison Fontenoy',modele:'Étoile de cime n° 12',annee:'1952',lieu:'Lyon',matieres:'Verre soufflé doré et argenté',taille:'22 cm',etat:'Dorure ternie, une branche recollée',detail:'La pointe porte encore un bout de fil de fer qui la tenait au sapin.'}},
+ {id:'n_cloche',name:'Cloche de Noël en laiton',price:120,found:'Le ruban est tout froissé, et le battant ne tinte plus.',
+  steps:[{type:'rust',zone:'all'},{type:'dust'},{type:'polish'}],
+  fact:"La nuit de Noël, les cloches des églises sonnaient à toute volée pour appeler les familles à la messe de minuit : c’est pour cela qu’on les retrouve sur les décorations.",
+  buyer:"Gaby : « Je la ferai sonner au bal du réveillon ! »",
+  card:{marque:'Fonderie Delattre',modele:'Clochette « Minuit »',annee:'1925',lieu:'Douai (Nord)',matieres:'Laiton fondu, ruban de velours, houx en tissu',taille:'14 cm',etat:'Laiton terni, ruban froissé',detail:'Sur la lèvre de la cloche, la gravure « D 1925 » est encore lisible.'}},
+ {id:'n_bougie',name:'Bougie de sapin à pince',price:110,found:'La pince est grippée et la cire a coulé partout.',
+  steps:[{type:'dust'},{type:'rust',zone:'all'},{type:'polish'}],
+  fact:"Avant l’électricité, on éclairait le sapin avec de vraies bougies fixées par des pinces. Les premières guirlandes électriques pour sapin ont été présentées en 1882 à New York par Edward H. Johnson, un associé de Thomas Edison.",
+  buyer:"Le docteur Morel : « Décorative… mais on ne l’allumera pas, promis ! »",
+  card:{marque:'Ateliers Lumière d’Antan',modele:'Bougeoir à pince n° 4',annee:'1922',lieu:'Saint-Étienne',matieres:'Laiton estampé, bougie en cire rouge',taille:'12 cm',etat:'Pince grippée, coulures de cire',detail:'Le ressort de la pince porte le poinçon « DÉPOSÉ ».'}},
+ {id:'n_pin',name:'Pomme de pin en verre argenté',price:130,found:'Toute grise de poussière, on la prenait pour une vraie pomme de pin.',
+  steps:[{type:'dust'},{type:'glue',rect:[250,260,150,170]},{type:'polish'}],
+  fact:"Les premiers sapins de Noël étaient décorés de pommes, de noix et de friandises. Les décorations en verre soufflé se sont répandues au XIXe siècle, notamment grâce aux verriers de Lauscha, en Allemagne.",
+  buyer:"M. Gaston : « Une pièce de verrier. Je la mets sous cloche, dans ma collection. »",
+  card:{marque:'Verreries de la Lys',modele:'« Pomme de pin argent »',annee:'1938',lieu:'Saint-Chinon-sur-Lys (Nord)',matieres:'Verre soufflé dans un moule, argenture, attache en laiton',taille:'9 cm',etat:'Argenture ternie, attache tordue',detail:'Au fond du carton, elle était enveloppée dans une page du journal de décembre 1938.'}},
+ {id:'n_sucre',name:'Sucre d’orge géant d’antan',price:90,found:'Collant, poussiéreux… et étonnamment intact !',
+  steps:[{type:'dust'},{type:'color',zone:'all'},{type:'polish'}],
+  fact:"Le sucre d’orge doit son nom à l’orge dont on faisait autrefois une décoction pour le préparer. À Moret-sur-Loing, des religieuses en fabriquaient déjà au XVIIe siècle.",
+  buyer:"Les jumeaux Lefebvre : « On a le droit de le manger ? Non ? Bon… »",
+  card:{marque:'Confiserie Vasseur',modele:'Canne de vitrine',annee:'1950',lieu:'Saint-Chinon-sur-Lys (Nord)',matieres:'Sucre cuit, colorant rouge (objet de vitrine)',taille:'30 cm',etat:'Poussiéreux, couleurs passées',detail:'Huguette l’exposait chaque Noël dans la vitrine de la boutique.'}},
+ {id:'n_couronne',name:'Couronne de l’Avent',price:170,found:'Les rubans ont perdu leur éclat et deux bougies sont cassées.',
+  steps:[{type:'dust'},{type:'glue',rect:[220,180,200,120]},{type:'color',zone:'all'}],
+  fact:"La couronne de l’Avent a été imaginée en 1839 à Hambourg par le pasteur Johann Hinrich Wichern : sa première version, une roue de charrette, portait une bougie pour chaque jour jusqu’à Noël.",
+  buyer:"Mme Rose : « Chez nous, on allumait une bougie chaque dimanche de décembre. »",
+  card:{marque:'Couronnes Hennebert',modele:'Couronne « Quatre dimanches »',annee:'1947',lieu:'Lille',matieres:'Sapin stabilisé, laiton, rubans de soie, cire',taille:'38 cm',etat:'Rubans ternis, 2 bougies brisées',detail:'Un petit carton est attaché dessous : « Fabriquée à la main pour l’église Saint-Vaast ».'}},
+ {id:'n_santon',name:'Santon de Provence : le berger',price:150,found:'Il lui manque un peu de peinture, mais il tient toujours son agneau.',
+  steps:[{type:'dust'},{type:'glue',rect:[250,240,140,140]},{type:'color',zone:'all'}],
+  fact:"Les santons de Provence, petites figurines de crèche en argile peinte, se sont répandus après la Révolution. À Marseille, une foire aux santons a lieu chaque année depuis 1803.",
+  buyer:"Mme Rose : « Il manquait justement un berger à ma crèche ! »",
+  card:{marque:'Atelier Carbonel-Roux',modele:'Le berger à l’agneau',annee:'1931',lieu:'Aubagne (Provence)',matieres:'Argile cuite peinte à la main',taille:'15 cm',etat:'Peinture écaillée, bâton recollé',detail:'Sous le socle, une signature à l’encre et le prix d’origine : « 2 F 50 ».'}}];
+NOEL.forEach(o=>{o.draw=drawImgObj(o.id);o.noel=true;OBJECTS.push(o);COLL[o.id]='noel'});
+COLLS.push(['noel','🎄 Noël d’autrefois']);
+function noelPool(){const L=NOEL.map(n=>OBJECTS.find(o=>o.id===n.id)),U=L.filter(o=>!S.album[o.id]);return U.length?U:L}
+function noelFound(){return NOEL.filter(n=>S.album[n.id]).length}
+const _pbN=pickBase;pickBase=function(){let o=_pbN(),g=0;while(o&&o.noel&&!noelOn()&&g++<20)o=_pbN();return o};
+const _dpNoel=drawPick;drawPick=function(boost){if(noelOn()&&S.notaire&&!curTown()&&(S.noelNext||Math.random()<(noelFound()<NOEL.length?.3:.12))){S.noelNext=false;const P=noelPool();return {obj:P[Math.floor(Math.random()*P.length)],pep:Math.random()<pepChance(.18+(boost||0))}}return _dpNoel(boost)};
+const _dcNoel=drawCandidates;drawCandidates=function(n){const out=_dcNoel(n);if(noelOn()&&S.notaire&&!curTown()&&out.length&&(S.noelNext||Math.random()<.35)){S.noelNext=false;const P=noelPool().filter(o=>!out.some(x=>x.id===o.id));if(P.length)out[out.length-1]=P[Math.floor(Math.random()*P.length)]}return out};
+const PERE_NOEL={id:'perenoel',ic:'🎅',n:'Le Père Noël',r:'en tournée de repérage',likes:['noel','jouets'],fin:'',col:1,hag:.85,bonus:.2,
+  hi:['Ho ho ho ! Cet objet ferait un cadeau merveilleux.','Mes lutins n’en reviendront pas. Combien pour celui-ci ?'],no:'Ho ho… même le Père Noël a un budget. Mon dernier prix :',yes:'Ho ho ho ! Joyeux Noël, et à l’année prochaine !'};
+/* calendrier de l'Avent */
+function avent(){const d=new Date();if(d.getMonth()!==11||d.getDate()>24)return;S.av24=S.av24||[];const today=d.getDate();
+  letterBox(`<div class="head"><span>Calendrier de l’Avent</span><span>Saint-Chinon</span></div><h3>🎄 Une case par jour jusqu’à Noël</h3>
+   <div class="avgrid">${Array.from({length:24},(_,i)=>{const n=i+1,op=S.av24.includes(n);return `<button class="avc${op?' op':''}${n===today&&!op?' now':''}" data-n="${n}" ${n!==today||op?'disabled':''}>${op?'✨':n}</button>`}).join('')}</div>
+   <p class="tiny" style="text-align:center;color:#6f6a63">${S.av24.includes(today)?'Revenez demain pour la case suivante !':'La case du jour clignote : ouvrez-la !'}</p>
+   <div class="btns"><button class="ghost" id="avOk">Fermer</button></div>`);
+  $('avOk').onclick=()=>{click();closeLetter()};
+  document.querySelectorAll('.avc.now').forEach(b=>b.onclick=()=>{S.av24.push(today);const sc=1+(S.owned||[]).length*.25,r=Math.random();let msg;
+    if(today===24){S.freePep=true;S.noelNext=true;const g=Math.round(300*sc);S.coins+=g;msg=`🎁 Joyeux réveillon ! <b>+${nfmt(g)} 🪙</b>, une pépite dorée et un objet de Noël dans le prochain carton !`}
+    else if(r<.25){S.noelNext=true;msg='🎄 Un objet de Noël vous attend dans le prochain carton !'}
+    else if(r<.4){S.freePep=true;msg='✨ Une pépite dorée vous attend dans le prochain carton !'}
+    else{const g=Math.round((40+Math.random()*80)*sc/5)*5;S.coins+=g;msg=`🍪 Un petit sachet de pièces : <b>+${nfmt(g)} 🪙</b>`}
+    save();updateTop();coin();chime();confetti();closeLetter();toast(msg,3500);try{toEtal()}catch(e){}})}
+function noelEtal(){const sc=$('etalScene'),on=noelOn();if(!sc)return;sc.classList.toggle('noel',on);let sn=$('snow');
+  if(on&&!sn){sn=document.createElement('div');sn.id='snow';sn.innerHTML=Array.from({length:26},(_,i)=>`<i style="left:${Math.random()*100}%;animation-delay:${-Math.random()*9}s;animation-duration:${6+Math.random()*6}s;font-size:${8+Math.random()*10}px">❄</i>`).join('')+'<div class="garl">🎄✨🔴✨🟡✨🔴✨🟡✨🔴✨🎄</div>';sc.appendChild(sn)}
+  if(!on&&sn)sn.remove();
+  let bn=$('noelBan');if(!on){if(bn)bn.remove();return}
+  if(!bn){bn=document.createElement('div');bn.id='noelBan';bn.className='ledger noelban';sc.parentNode.insertBefore(bn,sc.nextSibling)}
+  const d=new Date(),adv=d.getMonth()===11&&d.getDate()<=24,todo=adv&&!(S.av24||[]).includes(d.getDate());
+  bn.innerHTML=`<div class="row"><span class="lbl">🎄 Noël à Saint-Chinon</span><span class="qcount">jusqu’au 6 janvier</span></div>
+   <div class="next">Des objets de Noël anciens se cachent dans les cartons : <b>${noelFound()} / ${NOEL.length}</b> trouvés. Le Père Noël passe parfois à la boutique… 🎅</div>
+   ${adv?`<button class="${todo?'gold':'ghost'}" id="aventBtn" style="width:100%;margin-top:8px">${todo?'🎁 Ouvrir la case du jour du calendrier de l’Avent':'📅 Calendrier de l’Avent (case du jour ouverte)'}</button>`:''}`;
+  if($('aventBtn'))$('aventBtn').onclick=()=>{click();avent()}}
+{const st=document.createElement('style');st.textContent=`
+#snow{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:2}#snow i{position:absolute;top:-20px;color:#fff;opacity:.9;text-shadow:0 0 3px rgba(0,0,0,.25);animation:snowf linear infinite}
+@keyframes snowf{to{transform:translateY(120vh) translateX(30px) rotate(200deg)}}
+#snow .garl{position:absolute;top:2px;left:0;right:0;text-align:center;font-size:15px;letter-spacing:2px;white-space:nowrap;overflow:hidden}
+.noelban{border:2px solid #c0392b;background:linear-gradient(180deg,#fff7f2,#fff)}.noelban .lbl{color:#a5281b}
+.avgrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin:8px 0}
+.avc{min-height:46px;padding:0;border-radius:10px;font:800 16px Nunito,sans-serif;background:#2f6b4f;color:#fff;border:2px solid #24553e;box-shadow:none}
+.avc:disabled{opacity:.55}.avc.op{background:#f3e6c4;color:#a07a2a;border-color:#e8d3a2;opacity:1}.avc.now{background:#c0392b;border-color:#a5281b;animation:avp 1s ease-in-out infinite alternate}
+@keyframes avp{to{transform:scale(1.08)}}@media (prefers-reduced-motion:reduce){#snow i,.avc.now{animation:none}}`;document.head.appendChild(st)}
+
+/* =====================================================================
    PLAISIR DE JEU : clients & marchandage, surprises, patine ou neuf,
    missions du jour, Moustache plus présent
    ===================================================================== */
@@ -6465,7 +6552,7 @@ const VAUTRIN={id:'vautrin',ic:'🕴️',n:'M. Vautrin',r:'l’agent immobilier'
 function clLevel(id){return S.cl[id]||0}
 function clientsFor(obj){const k=COLL[obj.id];let L=CLIENTS.slice();
   L.sort((a,b)=>(b.likes.includes(k)?1:0)-(a.likes.includes(k)?1:0)+rnd2(-.6,.6));
-  if(Math.random()<.12)L.splice(1,0,VAUTRIN);return L}
+  if(Math.random()<.12)L.splice(1,0,VAUTRIN);if(noelOn()&&(COLL[obj.id]==='noel'?Math.random()<.6:Math.random()<.2))L.unshift(PERE_NOEL);return L}
 function offerOf(c,val){const k=COLL[R.obj.id];let f=rnd2(.78,.98)-(c.low||0)+(c.bonus||0);
   if(c.likes.includes(k))f+=.14;if(c.fin&&c.fin===R.fin)f+=.14;if(c.col&&R.sur&&R.sur.k==='rare')f+=.25;
   f+=Math.min(.15,clLevel(c.id)*.03);return Math.max(5,Math.round(val*f))}
@@ -6489,7 +6576,7 @@ function sellFlow(){audio();click();const val=+$('sellBtn').dataset.p;const L=cl
          <div class="body"><p><i>« ${c.no} <b>${nfmt(fin)} 🪙</b> »</i></p></div>
          <div class="btns"><button class="gold" id="clFin">Accepter ${nfmt(fin)} 🪙</button>${last?'':'<button class="ghost" id="clNext2">Attendre un autre client</button>'}<button class="ghost" id="clBack2">Revenir à l’objet</button></div>`);
         $('clFin').onclick=()=>done(c,fin,false);$('clBack2').onclick=()=>{click();closeLetter()};if($('clNext2'))$('clNext2').onclick=()=>{click();i++;ask()}}}};
-  const done=(c,price,hag)=>{closeLetter();S.coins+=price;const was=clLevel(c.id);if(c.id!=='vautrin')S.cl[c.id]=was+1;
+  const done=(c,price,hag)=>{closeLetter();S.coins+=price;const was=clLevel(c.id);if(c.id!=='vautrin'&&c.id!=='perenoel')S.cl[c.id]=was+1;
     let msg=`${c.ic} <i>« ${c.yes} »</i><br><b>+${nfmt(price)} 🪙</b>${hag?' · 🤝 marchandage réussi !':''}`;
     if(c.id!=='vautrin'&&S.cl[c.id]===3){const g=50+Math.round(val*.3);S.coins+=g;msg+=`<br>⭐ ${c.n} devient un habitué de la boutique ! Cadeau : +${nfmt(g)} 🪙`}
     else if(c.id!=='vautrin'&&S.cl[c.id]>3&&S.cl[c.id]%5===0){S.freePep=true;msg+=`<br>🎁 ${c.n} vous glisse un tuyau : le prochain carton contient une pépite dorée !`}
@@ -6540,10 +6627,11 @@ const DMP=[
  {k:'keep',t:()=>'Garder un objet en vitrine',n:[1],r:40},
  {k:'cat',t:n=>`Caresser Moustache ${n} fois`,n:[3,5],r:25},
  {k:'chiner',t:n=>`Chiner ${n} objets`,n:[3,4],r:50},
- {k:'regular',t:()=>'Vendre à un client habitué ⭐',n:[1],r:90}];
+ {k:'regular',t:()=>'Vendre à un client habitué ⭐',n:[1],r:90},
+ {k:'noel',t:()=>'Restaurer un objet de Noël 🎄',n:[1],r:80}];
 function dmScale(){return 1+(S.owned||[]).length*.5}
 function dmEnsure(){const td=new Date().toDateString();if(S.dm&&S.dm.day===td)return;
-  const pool=DMP.filter(m=>m.k!=='regular'||Object.values(S.cl).some(v=>v>=3)).sort(()=>Math.random()-.5).slice(0,3);
+  const pool=DMP.filter(m=>(m.k!=='regular'||Object.values(S.cl).some(v=>v>=3))&&(m.k!=='noel'||noelOn())).sort(()=>Math.random()-.5).slice(0,3);
   S.dm={day:td,bonus:0,L:pool.map(m=>{const n=pickOne(m.n);return {k:m.k,t:m.t(n),n,v:0,r:Math.round(m.r*dmScale()/5)*5,c:0}})};save()}
 function dmTick(k,a){if(!S.notaire)return;dmEnsure();let ch=0;S.dm.L.forEach(m=>{if(m.k===k&&m.v<m.n){m.v=Math.min(m.n,m.v+a);ch=1;if(m.v>=m.n)setTimeout(()=>toast(`📅 Mission du jour remplie : ${m.t} !<br>Récompense à récupérer sur l’étal.`,2800),1200)}});if(ch){save();dmRender()}}
 window.dmTick=dmTick;
@@ -6555,7 +6643,7 @@ function dmRender(){if(!S.notaire)return;dmEnsure();let el=$('dmBox');if(!el){el
    `<div class="next">${all?(S.dm.bonus?'🎉 Toutes les missions sont faites ! Revenez demain.':''):`Les 3 missions faites = <b>une pépite dorée</b> dans le prochain carton. Nouvelles missions demain.`}</div>`;
   el.querySelectorAll('[data-dm]').forEach(b=>b.onclick=()=>{const m=S.dm.L[+b.dataset.dm];if(m.c)return;m.c=1;S.coins+=m.r;coin();bump();chime();updateTop();
     if(S.dm.L.every(x=>x.c)&&!S.dm.bonus){S.dm.bonus=1;S.freePep=true;confetti();toast('🎉 Toutes les missions du jour sont faites !<br>Une pépite dorée vous attend dans le prochain carton.',3500)}save();dmRender()})}
-const _ase=afterSale;afterSale=function(base,obj,pep){dmTick('rest',1);if(base>0&&R&&R.fin)dmTick(R.fin,1);return _ase(base,obj,pep)};
+const _ase=afterSale;afterSale=function(base,obj,pep){dmTick('rest',1);if(obj&&COLL[obj.id]==='noel')dmTick('noel',1);if(base>0&&R&&R.fin)dmTick(R.fin,1);return _ase(base,obj,pep)};
 const _sf=showFound;showFound=function(obj,pep,extra){dmTick('chiner',1);return _sf(obj,pep,extra)};
 /* ---------- 5. Moustache ---------- */
 const CAT_IDLE=['Moustache fait sa toilette sur le comptoir.','Moustache vous regarde travailler, l’air très sérieux.','Moustache dort dans un carton vide. Chut…','Moustache chasse un rayon de soleil.','Moustache s’est couché sur la caisse. Impossible de vendre quoi que ce soit !','Moustache réclame une caresse.'];
@@ -6563,7 +6651,7 @@ const CAT_BAD=[['Moustache a renversé la boîte de vis… et il a l’air très
 const CAT_REV=['Moustache vient renifler votre travail. Il approuve !','Moustache se frotte contre l’objet. Il l’adopte !','Moustache s’installe juste à côté. C’est sa nouvelle place.','« Miaou ! » Moustache est impressionné.','Moustache tapote l’objet de la patte. Validé !'];
 function rvCat(){const e=$('rvCat');if(!e)return;e.classList.add('hide');if(Math.random()<.55)setTimeout(()=>{if(!R)return;e.textContent='🐈 '+pickOne(CAT_REV);e.classList.remove('hide')},2300)}
 function catBubble(txt){const st=$('etalScene');if(!st)return;let b=$('catSay');if(!b){b=document.createElement('div');b.id='catSay';b.className='catsay';st.appendChild(b)}b.innerHTML=txt;b.classList.remove('go');void b.offsetWidth;b.classList.add('go')}
-const _te=toEtal;toEtal=function(){_te();try{dmRender()}catch(e){}
+const _te=toEtal;toEtal=function(){_te();try{dmRender()}catch(e){}try{noelEtal()}catch(e){}
   if(!S.notaire||(S.nres||0)<1)return;const r=Math.random();
   if(r<.12){const [t,g]=pickOne(CAT_BAD);if(g){S.coins+=g;save();updateTop()}setTimeout(()=>catBubble(`😼 ${t}${g?` <b>+${g} 🪙</b>`:''}`),600)}
   else if(r<.45)setTimeout(()=>catBubble('🐈 '+pickOne(CAT_IDLE)),600)};
@@ -6583,7 +6671,7 @@ const _te=toEtal;toEtal=function(){_te();try{dmRender()}catch(e){}
 .catsay.go{animation:cs 5s ease forwards}@keyframes cs{0%{opacity:0;transform:translateY(-6px)}8%,85%{opacity:1;transform:none}100%{opacity:0}}`;document.head.appendChild(st)}
 })();
 
-const APPV='2026-12-16h';
+const APPV='2026-12-16i';
 /* mise à jour automatique de la version web : si une version plus récente est en ligne, on recharge */
 (function(){if(window.Capacitor||!/^https?:/.test(location.protocol))return;try{fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/const APPV='([^']+)'/);if(m&&m[1]!==APPV){let k;try{k=sessionStorage.getItem('mbv')}catch(e){}if(k===m[1])return;try{sessionStorage.setItem('mbv',m[1])}catch(e){}try{save()}catch(e){}location.replace(location.pathname+'?v='+m[1])}}).catch(()=>{})}catch(e){}})();
 window.__V={as:(...a)=>afterSale(...a),dp:(...a)=>drawPick(...a),dcand:(...a)=>drawCandidates(...a),no:()=>newOrder(),rl:()=>renderLedger(),dc:()=>dailyCheck(),loadColl,packS,unpackS,track,needColls,get S(){return S},VILLES,tSt,vAdvance,curTown,home:()=>chinerHome(),travel:()=>travelDlg(),cab:()=>cabinetDlg(),G:VGAMES,etal:()=>toEtal()};
