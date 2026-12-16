@@ -5192,7 +5192,7 @@ S.av=S.av||{ch:0,seen:{}};
 const AV_CH=[
  null,
  {t:'Le billet dans l’objet',goal:'Fouillez la cave voûtée, « là où dort la lumière ».',place:'cave'},
- {t:'Bergamote',goal:'Réparez Bergamote, la vieille camionnette du garage (250 🪙).',place:'garage'},
+ {t:'Bergamote',goal:'Réparez Bergamote, la vieille camionnette du garage (500 🪙).',place:'garage'},
  {t:'Chez Marcelle',goal:'Partez en tournée vider la maison de Marcelle Leroux, la meilleure amie d’Huguette.',place:'debarras'},
  {t:'La malle du grenier',goal:'Ouvrez la malle du grenier : le code est l’année où Huguette a ouvert sa boutique.',place:'grenier'},
  {t:'L’autre moitié',goal:'Au vide-grenier, retrouvez l’autre moitié de la carte d’Huguette.',place:'vide'},
@@ -5204,8 +5204,8 @@ const AV_CH=[
 const PLACES=[
  {id:'cartons',n:'Les cartons du dépôt',ic:'📦',d:'Trois cartons, une surprise.',mode:'Rapide',bg:'decor',ok:()=>true},
  {id:'grenier',n:'Le grenier d’Huguette',ic:'🕯️',d:'Soulevez les draps, ouvrez les valises.',mode:'Fouille',bg:'av_grenier',ok:()=>true},
- {id:'vide',n:'Vide-grenier de la place',ic:'🎪',d:'Choisissez un objet et marchandez.',mode:'Marchandage',bg:'av_vide',ok:()=>(S.nres||0)>=2||S.av.ch>=1,lock:'Après 2 objets restaurés'},
- {id:'cave',n:'La cave voûtée',ic:'🔦',d:'Dans le noir, à la lampe torche.',mode:'Lampe torche',bg:'av_cave',ok:()=>S.av.ch>=1,lock:'Suivez le carnet d’Huguette'},
+ {id:'vide',n:'Vide-grenier de la place',ic:'🎪',d:'Choisissez un objet et marchandez.',mode:'Marchandage',bg:'av_vide',ok:()=>(S.nres||0)>=8||S.av.ch>=1,lock:'Après 8 objets restaurés'},
+ {id:'cave',n:'La cave voûtée',ic:'🔦',d:'Dans le noir, à la lampe torche.',mode:'Lampe torche',bg:'av_cave',ok:()=>S.av.ch>=1,lock:'Après 10 objets restaurés (carnet d’Huguette)'},
  {id:'debarras',n:'La maison de Marcelle',ic:'🏠',d:'Un débarras : retrouvez la liste d’objets.',mode:'Cherche et trouve',bg:'av_maison',trip:1,ok:()=>S.av.ch>=3||qDone('place'),lock:'Il faut la camionnette (carnet ch. 2) ou la place rachetée'},
  {id:'riviere',n:'Les berges du Lys',ic:'📡',d:'Détecteur : chaud… froid… creusez !',mode:'Détecteur',bg:'av_riviere',trip:1,ok:()=>S.av.ch>=6||qDone('gare'),lock:'Carnet d’Huguette (ch. 6) ou quartier de la gare racheté'},
  {id:'ventes',n:'La salle des ventes',ic:'🔨',d:'Enchérissez contre M. Vautrin.',mode:'Enchères',bg:'av_ventes',trip:1,ok:()=>S.av.ch>=7||qDone('ville'),lock:'Carnet d’Huguette (ch. 7) ou toute la ville rachetée'}
@@ -5234,7 +5234,7 @@ function chinerHome(){pick=null;$('found').classList.add('hide');$('chTitle').te
   const c=S.av.ch,ch=AV_CH[c];
   $('chSub').innerHTML=c?`<button class="avbook" id="avBook"><span>📔</span><span><b>Carnet d’Huguette · ${c<9?'Chapitre '+c:'Terminé'}</b><br><small>${ch.goal}</small></span></button>`:'Chaque lieu se fouille à sa façon. D’autres s’ouvriront en chemin…';
   const sc=$('chinerScene');sc.className='avhome';sc.style.backgroundImage='none';
-  sc.innerHTML=PLACES.map(p=>{const ok=p.ok(),hot=ch&&ch.place===p.id;return `<button class="avplace${ok?'':' lock'}${hot?' hot':''}" data-p="${p.id}" ${ok?'':'disabled'}><i style="background-image:url(${avImg(p.bg)})"></i><span class="pn">${p.ic} ${p.n}</span><span class="pd">${ok?p.d:'🔒 '+p.lock}</span><span class="pm">${p.mode}${p.trip?` · 🚐 ${FUEL} 🪙`:''}${hot?' · 📔':''}</span></button>`}).join('')+(c===2?`<button class="avplace hot" data-p="garage"><i style="background-image:url(${avImg('av_garage')})"></i><span class="pn">🔧 Le garage</span><span class="pd">Bergamote attend sous sa bâche.</span><span class="pm">Réparation · 250 🪙 · 📔</span></button>`:'');
+  sc.innerHTML=PLACES.map(p=>{const ok=p.ok(),hot=ch&&ch.place===p.id;return `<button class="avplace${ok?'':' lock'}${hot?' hot':''}" data-p="${p.id}" ${ok?'':'disabled'}><i style="background-image:url(${avImg(p.bg)})"></i><span class="pn">${p.ic} ${p.n}</span><span class="pd">${ok?p.d:'🔒 '+p.lock}</span><span class="pm">${p.mode}${p.trip?` · 🚐 ${FUEL} 🪙`:''}${hot?' · 📔':''}</span></button>`}).join('')+(c===2?`<button class="avplace hot" data-p="garage"><i style="background-image:url(${avImg('av_garage')})"></i><span class="pn">🔧 Le garage</span><span class="pd">Bergamote attend sous sa bâche.</span><span class="pm">Réparation · 500 🪙 · 📔</span></button>`:'');
   sc.querySelectorAll('.avplace').forEach(b=>b.onclick=()=>{audio();click();goPlace(b.dataset.p)});
   if($('avBook'))$('avBook').onclick=()=>{audio();click();carnetDlg()};
   show('chiner')}
@@ -5390,8 +5390,8 @@ function roadTrip(p,then){const r={boost:0},ev=EVENTS.slice().sort(()=>Math.rand
   step()}
 /* ---------- 🔧 Garage ---------- */
 function garage(){const sc=sceneFor({id:'garage',bg:'av_garage',n:'Le garage',d:''},'Le garage d’Huguette','Sous la bâche : Bergamote, la camionnette d’Huguette. Elle a besoin d’un peu d’amour.');
-  const b=document.createElement('button');b.className='gold avrepair';b.textContent='🔧 Réparer Bergamote (250 🪙)';sc.appendChild(b);
-  b.onclick=()=>{if(S.coins<250){toast(`Il manque ${250-S.coins} 🪙. Restaurez et vendez encore quelques objets !`);return}S.coins-=250;save();updateTop();coin();confetti();avAdvance(3)}}
+  const b=document.createElement('button');b.className='gold avrepair';b.textContent='🔧 Réparer Bergamote (500 🪙)';sc.appendChild(b);
+  b.onclick=()=>{if(S.coins<500){toast(`Il manque ${500-S.coins} 🪙. Restaurez et vendez encore quelques objets !`);return}S.coins-=500;save();updateTop();coin();confetti();avAdvance(3)}}
 /* ---------- 📔 Chapitres ---------- */
 const AV_LET={
  1:o=>`<div class="head"><span>Un papier jauni</span><span>caché dans un objet restauré</span></div><h3>« Là où dort la lumière »</h3>
@@ -5401,7 +5401,7 @@ const AV_LET={
   <div class="reward"><span>🔦</span><span>Nouveau lieu : <b>la cave voûtée</b> (fouille à la lampe torche)</span></div>`,
  2:()=>`<div class="head"><span>Chapitre 2</span><span>La cave</span></div><h3>Bergamote</h3><div class="body"><p>La clé étiquetée « GARAGE » ouvre la vieille porte au fond de la cour. Sous une bâche poussiéreuse : une petite camionnette crème, avec « Bergamote » peint à la main sur la portière.</p>
   <p class="hand">Une photo est coincée sous l’essuie-glace : Huguette, jeune, devant Bergamote chargée de meubles. Au dos : « Nos tournées, avec Marcelle. »</p></div>
-  <div class="reward"><span>🔧</span><span>Réparez Bergamote (250 🪙) pour partir en tournée</span></div>`,
+  <div class="reward"><span>🔧</span><span>Réparez Bergamote (500 🪙) pour partir en tournée</span></div>`,
  3:()=>`<div class="head"><span>Chapitre 3</span><span>Bergamote roule !</span></div><h3>« Nos tournées, avec Marcelle »</h3><div class="body"><p>Le moteur tousse, crachote… et démarre ! Bergamote est prête pour les tournées.</p><p>Au café, on vous apprend que Marcelle Leroux, la meilleure amie d’Huguette, part en maison de retraite. Elle cherche quelqu’un pour vider sa maison.</p></div>
   <div class="reward"><span>🏠</span><span>Nouveau lieu : <b>la maison de Marcelle</b> (cherche et trouve, en tournée)</span></div>`,
  4:()=>`<div class="head"><span>Chapitre 4</span><span>Lettre trouvée chez Marcelle</span></div><h3>« Ma chère Marcelle »</h3><div class="body"><p class="hand">« Vautrin père veut racheter toute la place, et il lorgne sur l’Oiseau d’or, l’oiseau chanteur qui ouvrait chaque année la fête des Lys. Je l’ai mis à l’abri. Si un jour il m’arrive quelque chose, la suite est dans ma malle, au grenier. Elle n’ouvre que pour qui connaît l’année de mes débuts. »</p>
@@ -5437,7 +5437,7 @@ const _pickBase=pickBase;pickBase=function(){let b,g=0;do b=_pickBase();while(b.
 $('chinerBtn').onclick=()=>{audio();chinerHome()};
 
 const _afterSale=afterSale;afterSale=function(base,obj,pep){S.av.last=obj&&obj.name;return _afterSale(base,obj,pep)};
-const _toEtal=toEtal;toEtal=function(){_toEtal();if(S.notaire&&S.av.ch===0&&(S.nres||0)>=3)setTimeout(()=>{if($('story').classList.contains('hide'))avAdvance(1,{name:S.av.last||'l’objet'})},700)};
+const _toEtal=toEtal;toEtal=function(){_toEtal();if(S.notaire&&S.av.ch===0&&(S.nres||0)>=10)setTimeout(()=>{if($('story').classList.contains('hide'))avAdvance(1,{name:S.av.last||'l’objet'})},700)};
 
 const _rl=renderLedger;renderLedger=function(){_rl();const L=$('ledger');if(!L)return;let x=L.querySelector('.ledgerx');if(!x){x=document.createElement('div');x.className='ledgerx';L.appendChild(x)}
   const n=(S.owned||[]).length,r=recettes(),vb=vitrineBonus();x.innerHTML=`<span>🏘️ Propriétés <b>${n} / 12</b></span><span>🪙 Bonus par objet restauré <b>+${r+vb}</b></span><small>${r} des commerces · ${vb} de la vitrine${(S.tools||[]).length?` · ${(S.tools||[]).length} outil${(S.tools||[]).length>1?'s':''}`:''}</small>`};
@@ -6429,7 +6429,7 @@ setTimeout(()=>{try{Ads.init()}catch(e){}},2500);
   const M=['Moustache vous attend : un nouveau carton est arrivé au dépôt 📦','Un client est passé à la boutique… il reviendra ? 🛎️','Tante Huguette aurait adoré votre dernière trouvaille ✨'];
   await N.schedule({notifications:[{id:1,title:'Ma Brocante',body:M[Math.floor(Math.random()*M.length)],schedule:{at:t}}]})}catch(e){}})();
 if(typeof updateTop==='function'){const _ut=updateTop;updateTop=function(){_ut.apply(this,arguments);const c=$('coins');if(c&&S)c.textContent=nfmt(S.coins)}}
-const APPV='2026-12-16c';
+const APPV='2026-12-16d';
 /* mise à jour automatique de la version web : si une version plus récente est en ligne, on recharge */
 (function(){if(window.Capacitor||!/^https?:/.test(location.protocol))return;try{fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/const APPV='([^']+)'/);if(m&&m[1]!==APPV){let k;try{k=sessionStorage.getItem('mbv')}catch(e){}if(k===m[1])return;try{sessionStorage.setItem('mbv',m[1])}catch(e){}try{save()}catch(e){}location.replace(location.pathname+'?v='+m[1])}}).catch(()=>{})}catch(e){}})();
 window.__V={as:(...a)=>afterSale(...a),dp:(...a)=>drawPick(...a),dcand:(...a)=>drawCandidates(...a),no:()=>newOrder(),rl:()=>renderLedger(),dc:()=>dailyCheck(),loadColl,packS,unpackS,track,needColls,get S(){return S},VILLES,tSt,vAdvance,curTown,home:()=>chinerHome(),travel:()=>travelDlg(),cab:()=>cabinetDlg(),G:VGAMES,etal:()=>toEtal()};
