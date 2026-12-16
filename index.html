@@ -5233,7 +5233,7 @@ function showFound(obj,pep,extra){pick={obj,pep};
 function chinerHome(){pick=null;$('found').classList.add('hide');$('chTitle').textContent='Où chiner aujourd’hui ?';
   const c=S.av.ch,ch=AV_CH[c];
   $('chSub').innerHTML=c?`<button class="avbook" id="avBook"><span>📔</span><span><b>Carnet d’Huguette · ${c<9?'Chapitre '+c:'Terminé'}</b><br><small>${ch.goal}</small></span></button>`:'Chaque lieu se fouille à sa façon. D’autres s’ouvriront en chemin…';
-  const sc=$('chinerScene');sc.className='avhome';sc.style.backgroundImage='none';
+  const sc=(()=>{const o=$('chinerScene'),n=o.cloneNode(false);n.removeAttribute('style');o.replaceWith(n);return n})();sc.className='avhome';sc.style.backgroundImage='none';
   sc.innerHTML=PLACES.map(p=>{const ok=p.ok(),hot=ch&&ch.place===p.id;return `<button class="avplace${ok?'':' lock'}${hot?' hot':''}" data-p="${p.id}" ${ok?'':'disabled'}><i style="background-image:url(${avImg(p.bg)})"></i><span class="pn">${p.ic} ${p.n}</span><span class="pd">${ok?p.d:'🔒 '+p.lock}</span><span class="pm">${p.mode}${p.trip?` · 🚐 ${FUEL} 🪙`:''}${hot?' · 📔':''}</span></button>`}).join('')+(c===2?`<button class="avplace hot" data-p="garage"><i style="background-image:url(${avImg('av_garage')})"></i><span class="pn">🔧 Le garage</span><span class="pd">Bergamote attend sous sa bâche.</span><span class="pm">Réparation · 600 🪙 · 📔</span></button>`:'');
   sc.querySelectorAll('.avplace').forEach(b=>b.onclick=()=>{audio();click();goPlace(b.dataset.p)});
   if($('avBook'))$('avBook').onclick=()=>{audio();click();carnetDlg()};
@@ -6090,7 +6090,7 @@ const _vsf=sceneFor;sceneFor=function(...a){freshScene();return _vsf(...a)};
 const _vch=chinerHome;chinerHome=function(){freshScene();const t=curTown();if(!t){_vch();const sc=$('chinerScene');if(travelOpen()){const b=document.createElement('button');b.className='avplace vtravel';b.innerHTML=`<i style="background-image:url(${avImg('av_port')})"></i><span class="pn">🗺️ Partir en voyage</span><span class="pd">Huguette avait des amis dans toute la France…</span><span class="pm">Avec Bergamote</span>`;b.onclick=()=>{audio();click();travelDlg()};sc.prepend(b)}vPend();return}
   pick=null;$('found').classList.add('hide');const st=tSt(t.id);$('chTitle').textContent=`${t.emo} ${t.n}`;
   $('chSub').innerHTML=`<button class="avbook" id="vBook"><span>🧳</span><span><b>Carnet de voyage · ${st.ch<6?'Étape '+st.ch+' / 5':'Ville sauvée'}</b><br><small>${vGoal(t)}</small></span></button>`;
-  const sc=$('chinerScene');sc.className='avhome';sc.style.backgroundImage='none';
+  const sc=(()=>{const o=$('chinerScene'),n=o.cloneNode(false);n.removeAttribute('style');o.replaceWith(n);return n})();sc.className='avhome';sc.style.backgroundImage='none';
   const g=t.game,hot=st.ch===1||st.ch===4;
   sc.innerHTML=`<button class="avplace${hot?' hot':''}" data-p="game"><i style="background-image:url(${avImg(t.bg)})"></i><span class="pn">${g.ic} ${g.n}</span><span class="pd">${g.d}</span><span class="pm">${g.mode}${hot?' · 🧳':''}</span></button>
    ${st.ch===4?`<button class="avplace hot" data-p="defi"><i style="background-image:url(${avImg(t.bg)})"></i><span class="pn">⚔️ Le défi de ${t.rival}</span><span class="pd">${t.defi}.</span><span class="pm">Défi · 🧳</span></button>`:''}
@@ -6708,7 +6708,7 @@ const _te=toEtal;toEtal=function(){_te();try{dmRender()}catch(e){}try{noelEtal()
 .catsay.go{animation:cs 5s ease forwards}@keyframes cs{0%{opacity:0;transform:translateY(-6px)}8%,85%{opacity:1;transform:none}100%{opacity:0}}`;document.head.appendChild(st)}
 })();
 
-const APPV='2026-12-16j';
+const APPV='2026-12-16k';
 /* mise à jour automatique de la version web : si une version plus récente est en ligne, on recharge */
 (function(){if(window.Capacitor||!/^https?:/.test(location.protocol))return;try{fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/const APPV='([^']+)'/);if(m&&m[1]!==APPV){let k;try{k=sessionStorage.getItem('mbv')}catch(e){}if(k===m[1])return;try{sessionStorage.setItem('mbv',m[1])}catch(e){}try{save()}catch(e){}location.replace(location.pathname+'?v='+m[1])}}).catch(()=>{})}catch(e){}})();
 window.__V={as:(...a)=>afterSale(...a),dp:(...a)=>drawPick(...a),dcand:(...a)=>drawCandidates(...a),no:()=>newOrder(),rl:()=>renderLedger(),dc:()=>dailyCheck(),loadColl,packS,unpackS,track,needColls,get S(){return S},VILLES,tSt,vAdvance,curTown,home:()=>chinerHome(),travel:()=>travelDlg(),cab:()=>cabinetDlg(),G:VGAMES,etal:()=>toEtal()};
