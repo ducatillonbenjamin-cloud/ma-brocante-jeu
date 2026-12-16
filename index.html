@@ -153,7 +153,7 @@ button.wood{background:var(--wood)}button.gold{background:var(--gold);color:#2e2
 .vmap{max-height:58vh;overflow-y:auto}
 .vmap .vdest{flex-shrink:0}
 .toast{pointer-events:none}
-</style>
+.buy small.miss{display:block;font-size:11px;font-weight:600;opacity:.85;margin-top:2px}</style>
 </head>
 <body>
 
@@ -4950,18 +4950,18 @@ function renderVilleBtn(){const b=$('villeBtn');if(!b)return;const open=qOpen(0)
 function toVille(){audio();const n=(S.owned||[]).length;
   $('villeRank').innerHTML=`<b>${rank()}</b> · ${n}/12 lieux rachetés · recettes <b>+${recettes()} 🪙</b> par objet restauré`;
   const tools=`<div class="quart"><div class="qh"><span class="qe">🧰</span><div><h3>L’établi d’Huguette</h3><small>${(S.tools||[]).length} / 4 outils · ils rendent la restauration plus rapide</small></div></div><div class="shops">${TOOLS.map(t=>{const o=hasTool(t.id),ok=S.coins>=t.price;
-    return `<div class="shop${o?' own':''}"><span class="se">${t.emo}</span><div class="sb"><b>${t.name}</b><small class="perk">${t.d}</small></div>${o?'<span class="se">✅</span>':`<button class="${ok?'gold':'ghost'} buy" data-t="${t.id}" ${ok?'':'disabled'}>${ok?'Acheter':'🔒'}<br><b>${t.price} 🪙</b></button>`}</div>`}).join('')}</div></div>`;
+    return `<div class="shop${o?' own':''}"><span class="se">${t.emo}</span><div class="sb"><b>${t.name}</b><small class="perk">${t.d}</small></div>${o?'<span class="se">✅</span>':`<button class="${ok?'gold':'ghost'} buy" data-t="${t.id}" ${ok?'':'disabled'}>${ok?'Acheter':'🔒'}<br><b>Prix : ${nfmt(t.price)} 🪙</b></button>`}</div>`}).join('')}</div></div>`;
   $('villeMap').innerHTML=mapHTML()+tools+QUARTIERS.map((q,i)=>{const open=qOpen(i),done=qDone(q.id);
    return `<div class="quart${open?'':' locked'}${done?' done':''}"><div class="qh"><span class="qe">${open?q.emo:'🔒'}</span><div><h3>${q.name}</h3><small>${open?(done?'✅ Quartier racheté !':`${q.shops.filter(s=>own(s.id)).length} / ${q.shops.length} lieux`):q.lock}</small></div></div>
    ${open?`<p class="qi">${done?q.done:q.intro}</p>`:''}
    ${q.shops.length?`<div class="shops">${q.shops.map(s=>{const o=own(s.id),ok=open&&S.coins>=s.price;
      const vt=S.vt&&S.vt.id===s.id;
      return `<div class="shop${o?' own':''}${vt?' vt':''}" id="shop_${s.id}"><img class="bimg" src="${ASSETS['b_'+s.id]}" alt=""><div class="sb"><b>${s.name}</b><small>${o?'✅ À vous · ':''}+${s.rec} 🪙 par objet restauré</small>${vt?`<small class="vtr">🎩 Vautrin le veut ! Rachetez-le dans les ${S.vt.left} prochains objets : 25 % remboursés.</small>`:''}<small class="perk">${s.perk}</small></div>
-     ${o?'':`<button class="${ok?'gold':'ghost'} buy" data-s="${s.id}" ${ok?'':'disabled'}>${ok?'Racheter':open?'Il manque '+(s.price-S.coins):'🔒 Quartier fermé'}<br><b>${s.price} 🪙</b></button>`}</div>`}).join('')}</div>`:''}
+     ${o?'':`<button class="${ok?'gold':'ghost'} buy" data-s="${s.id}" ${ok?'':'disabled'}>${ok?'Racheter':open?'Pas encore assez':'🔒 Quartier fermé'}<br><b>Prix : ${nfmt(s.price)} 🪙</b>${!ok&&open?`<small class="miss">il vous manque ${nfmt(s.price-S.coins)} 🪙</small>`:''}</button>`}</div>`}).join('')}</div>`:''}
    ${!open&&i===QUARTIERS.length-1?`<p class="qi">${q.intro}</p>`:''}</div>`}).join('');
   $('villeMap').querySelectorAll('.buy[data-s]').forEach(b=>b.onclick=()=>buy(b.dataset.s));
   $('villeMap').querySelectorAll('.buy[data-t]').forEach(b=>b.onclick=()=>buyTool(b.dataset.t));
-  $('villeMap').querySelectorAll('.pin').forEach(p=>p.onclick=()=>{const el=$('shop_'+p.dataset.p);if(el){el.scrollIntoView({behavior:'smooth',block:'center'});el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash')}{const s=SHOPS[p.dataset.p],q=QUARTIERS.find(x=>x.id===s.q),qi=QUARTIERS.indexOf(q);toast(`<b>${s.name}</b><br>${own(s.id)?'✅ Déjà à vous':`Prix : <b>${s.price} 🪙</b>`+(qOpen(qi)?(S.coins>=s.price?' · vous pouvez le racheter !':` · il manque ${s.price-S.coins} 🪙`):`<br>🔒 ${q.lock}`)}<br><small>+${s.rec} 🪙 par objet restauré</small>`,3400)}});
+  $('villeMap').querySelectorAll('.pin').forEach(p=>p.onclick=()=>{const el=$('shop_'+p.dataset.p);if(el){el.scrollIntoView({behavior:'smooth',block:'center'});el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash')}{const s=SHOPS[p.dataset.p],q=QUARTIERS.find(x=>x.id===s.q),qi=QUARTIERS.indexOf(q);toast(`<b>${s.name}</b><br>${own(s.id)?'✅ Déjà à vous':`Prix : <b>${nfmt(s.price)} 🪙</b>`+(qOpen(qi)?(S.coins>=s.price?' · vous pouvez le racheter !':` · il manque ${s.price-S.coins} 🪙`):`<br>🔒 ${q.lock}`)}<br><small>+${s.rec} 🪙 par objet restauré</small>`,3400)}});
   show('ville')}
 function buy(id){const s=SHOPS[id];if(!s||own(id)||S.coins<s.price)return;S.owned=S.owned||[];S.coins-=s.price;S.owned.push(id);
   let beat=0;if(S.vt&&S.vt.id===id){beat=Math.round(s.price*.25);S.coins+=beat;S.vt=null;S.vtCool=4;S.vtWins=(S.vtWins||0)+1}save();updateTop();chime();buzz(60);confetti();
@@ -5045,7 +5045,7 @@ const POS={atelier:[26.6,72],cafe:[28,86],boulang:[83,75],quinc:[74,87],hotel:[2
 function mapHTML(){const owned=(S.owned||[]).filter(id=>POS[id]);
   const mask=owned.map(id=>`radial-gradient(ellipse 15% 11% at ${POS[id][0]}% ${POS[id][1]}%,#000 55%,transparent 100%)`).join(',');
   const pins=Object.keys(POS).map(id=>{const s=SHOPS[id],qi=QUARTIERS.findIndex(q=>q.id===s.q),o=own(id),op=qOpen(qi),ok=op&&!o&&S.coins>=s.price,vt=S.vt&&S.vt.id===id;
-    return `<button class="pin${o?' own':ok?' ok':op?'':' lock'}${vt?' vt':''}" data-p="${id}" style="left:${POS[id][0]}%;top:${POS[id][1]}%" aria-label="${s.name}">${o?'✅':vt?'🎩':ok?'🪙':op?'·':'🔒'}${o?'':`<span class="pprice">${s.price}</span>`}</button>`}).join('');
+    return `<button class="pin${o?' own':ok?' ok':op?'':' lock'}${vt?' vt':''}" data-p="${id}" style="left:${POS[id][0]}%;top:${POS[id][1]}%" aria-label="${s.name}">${o?'✅':vt?'🎩':ok?'🪙':op?'·':'🔒'}${o?'':`<span class="pprice">${nfmt(s.price)}</span>`}</button>`}).join('');
   return `<div class="map"><img src="${ASSETS.carte}" alt="Carte de Saint-Chinon" class="m0">${owned.length?`<img src="${ASSETS.carte}" alt="" class="m1" style="-webkit-mask-image:${mask};mask-image:${mask}">`:''}${pins}</div>
   <p class="maplg">✅ racheté · 🪙 rachat possible · 🎩 visé par Vautrin · 🔒 quartier fermé</p>`}
 /* Sauvegarde */
@@ -5500,7 +5500,7 @@ Object.assign(STEPINFO,{
  grattoir:{label:'Gratter',ins:'Grattez la vieille peinture en glissant bien à l’horizontale ↔.'},
  tache:{label:'Détacher',ins:'Touchez chaque tache pour la faire disparaître.'},
  cire:{label:'Cirer',ins:'Faites de petits cercles avec la cire pour la faire pénétrer.'},
- vernis:{label:'Vernir',ins:'Passez le pinceau de haut en bas ↓ pour poser le vernis.'},
+ vernis:{label:'Vernir',ins:'Donnez 7 grands coups de pinceau de haut en bas ↕ pour poser le vernis.'},
  pinceau:{label:'Retoucher',ins:'Partez du point qui clignote et suivez le chemin en pointillés avec le doigt.'},
  clous:{label:'Déclouer',ins:'Appuyez longtemps sur chaque vieux clou rouillé pour l’arracher.'},
  huile:{label:'Huiler',ins:'Touchez chaque articulation qui grince pour y mettre une goutte d’huile.'},
@@ -5601,6 +5601,7 @@ work.addEventListener('pointermove',e=>{if(!A||!GP)return;const L=A.steps[A.cur]
 const gUp=()=>{if(!A){GP=null;return}const L=A.steps[A.cur];GP=null;A.hold=null;A.mag=null;A.nail=null;rubLevel(0);if(!L||L.done)return;const t=L.type;
   if(t==='etiquette'&&A.lab){const l=A.lab;A.lab=null;if(Math.hypot(l.x-l.ox,l.y-l.oy)>90){l.gone=1;snap();prog(L,cnt(L.labs,l=>l.gone),L.labs.length)}else{l.x=l.ox;l.y=l.oy}}
   if(t==='loupe'){if(!L.seen&&Math.hypot(L.lx-L.hm.x,L.ly-L.hm.y)<65)loupeOk(L);L.lx=-99}
+  if(t==='vernis'){if((L.sd||0)>120){L.strokes=(L.strokes||0)+1;const g=L.g;g.globalCompositeOperation='destination-out';g.fillStyle=`rgba(0,0,0,${L.strokes>=7?1:.2})`;g.fillRect(0,0,g.canvas.width,g.canvas.height);g.globalCompositeOperation='source-over';SFX.paper();setProg&&0;check(L,true)}L.sd=0}
   if(t==='redresser'){if(L.v>=L.zone[0]&&L.v<=L.zone[1]){snap();chime();L.y0=null;stepDone()}else if(L.v>0.05){tone(160,.25,'square',.06);toast(L.v>L.zone[1]?'Trop fort ! Recommencez plus doucement.':'Pas assez ! Tirez un peu plus.',1600);L.v=0}}
   if(L.g&&!L.done)check(L,true)};
 work.addEventListener('pointerup',gUp);work.addEventListener('pointercancel',gUp);
@@ -5609,7 +5610,7 @@ function gMove(L,a,b){const t=L.type,dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy);
   if(t==='eponge'&&d>0){const n=Math.max(1,Math.ceil(d/12));for(let i=0;i<=n;i++)clr(L,a.x+dx*i/n,a.y+dy*i/n,44,.5);rubLevel(.15);check(L,false)}
   if(t==='chiffon'&&d>2){const s=Math.sign(dx);if(s&&s!==GDIR&&Math.abs(dx)>4){GDIR=s;clr(L,b.x,b.y,85,.75);tone(700,.04,'triangle',.05)}const n=Math.max(1,Math.ceil(d/14));for(let i=0;i<=n;i++)clr(L,a.x+dx*i/n,a.y+dy*i/n,40,.22);check(L,false)}
   if(t==='grattoir'&&d>0){if(Math.abs(dx)>Math.abs(dy)*1.4){const n=Math.max(1,Math.ceil(d/10));for(let i=0;i<=n;i++)clrRect(L,a.x+dx*i/n,a.y+dy*i/n,46,20,.6);rubLevel(.22)}check(L,false)}
-  if(t==='vernis'&&d>0){if(dy>Math.abs(dx)*1.2){const n=Math.max(1,Math.ceil(d/10));for(let i=0;i<=n;i++)clrRect(L,a.x+dx*i/n,a.y+dy*i/n,40,26,.55);rubLevel(.12)}check(L,false)}
+  if(t==='vernis'&&d>0){if(Math.abs(dy)>Math.abs(dx)*.8){const n=Math.max(1,Math.ceil(d/10));for(let i=0;i<=n;i++)clrRect(L,a.x+dx*i/n,a.y+dy*i/n,90,30,.7);L.sd=(L.sd||0)+d;rubLevel(.12)}check(L,false)}
   if(t==='cire'&&d>1){L.pv=L.pv||{x:dx,y:dy};const cr=L.pv.x*dy-L.pv.y*dx,dot=L.pv.x*dx+L.pv.y*dy;const ang=Math.abs(Math.atan2(cr,dot));L.pv={x:dx,y:dy};if(ang>.15)clr(L,b.x,b.y,48,.35);rubLevel(.1);check(L,false)}
   if(t==='toile'&&d>14)L.webs.forEach(w=>{if(w.cut)return;const k=Math.max(0,Math.min(1,((w.x-a.x)*dx+(w.y-a.y)*dy)/(d*d))),px=a.x+dx*k,py=a.y+dy*k;if(Math.hypot(px-w.x,py-w.y)<w.r*.7){w.cut=1;tone(1400,.06,'sine',.07);puffAt({x:w.x,y:w.y});prog(L,cnt(L.webs,w=>w.cut),L.webs.length)}});
   if(t==='remonter'&&GP){const an=Math.atan2(b.y-L.cy,b.x-L.cx);let da=an-GA;if(da>Math.PI)da-=Math.PI*2;if(da<-Math.PI)da+=Math.PI*2;GA=an;if(Math.hypot(b.x-L.cx,b.y-L.cy)>60){L.turn+=Math.abs(da);if(Math.floor(L.turn/0.6)!==Math.floor((L.turn-Math.abs(da))/0.6))tone(1800,.02,'square',.04);prog(L,Math.min(L.turn,L.need),L.need)}}
@@ -6708,7 +6709,7 @@ const _te=toEtal;toEtal=function(){_te();try{dmRender()}catch(e){}try{noelEtal()
 .catsay.go{animation:cs 5s ease forwards}@keyframes cs{0%{opacity:0;transform:translateY(-6px)}8%,85%{opacity:1;transform:none}100%{opacity:0}}`;document.head.appendChild(st)}
 })();
 
-const APPV='2026-12-16k';
+const APPV='2026-12-16l';
 /* mise à jour automatique de la version web : si une version plus récente est en ligne, on recharge */
 (function(){if(window.Capacitor||!/^https?:/.test(location.protocol))return;try{fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/const APPV='([^']+)'/);if(m&&m[1]!==APPV){let k;try{k=sessionStorage.getItem('mbv')}catch(e){}if(k===m[1])return;try{sessionStorage.setItem('mbv',m[1])}catch(e){}try{save()}catch(e){}location.replace(location.pathname+'?v='+m[1])}}).catch(()=>{})}catch(e){}})();
 window.__V={as:(...a)=>afterSale(...a),dp:(...a)=>drawPick(...a),dcand:(...a)=>drawCandidates(...a),no:()=>newOrder(),rl:()=>renderLedger(),dc:()=>dailyCheck(),loadColl,packS,unpackS,track,needColls,get S(){return S},VILLES,tSt,vAdvance,curTown,home:()=>chinerHome(),travel:()=>travelDlg(),cab:()=>cabinetDlg(),G:VGAMES,etal:()=>toEtal()};
