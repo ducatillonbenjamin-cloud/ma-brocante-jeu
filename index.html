@@ -5488,7 +5488,7 @@ const _toEtal2=toEtal;toEtal=function(){_toEtal2();if(S.notaire&&svOn()&&!S.sv.i
 
 /* ================= 24 façons de restaurer : nouveaux gestes à l'atelier ================= */
 Object.assign(STEPINFO,{
- souffle:{label:'Souffler',ins:'Tapotez partout pour souffler la poussière : pfff !'},
+ souffle:{label:'Souffler',ins:'Tapotez 7 fois pour souffler la poussière : pfff !'},
  spray:{label:'Vaporiser',ins:'Gardez le doigt appuyé : le vaporisateur nettoie là où vous visez.'},
  eponge:{label:'Éponger',ins:'Passez l’éponge sur les taches d’eau.',r:44,s:.55,f:900,q:.6},
  chiffon:{label:'Chiffonner',ins:'Faites des allers-retours rapides avec le chiffon (zigzag).'},
@@ -5575,7 +5575,7 @@ const _dol=drawObjectLayers;drawObjectLayers=function(g,before){_dol(g,before);i
 /* ---- gestes ---- */
 let GP=null,GA=0,GDIR=0;
 work.addEventListener('pointerdown',e=>{if(!A)return;const L=A.steps[A.cur];if(!L||!STEPINFO[L.type]||L.done)return;const p=pos(e),t=L.type;GP=p;A.idle=performance.now();
-  if(t==='souffle'){clr(L,p.x,p.y,85,.95);tone(300,.18,'sawtooth',.03,120);puffAt(p);check(L,true)}
+  if(t==='souffle'){L.taps=(L.taps||0)+1;clr(L,p.x,p.y,110,.95);{const g=L.g;g.globalCompositeOperation='destination-out';g.fillStyle=`rgba(0,0,0,${L.taps>=7?1:.18})`;g.fillRect(0,0,g.canvas.width,g.canvas.height);g.globalCompositeOperation='source-over'}tone(300,.18,'sawtooth',.03,120);puffAt(p);check(L,true)}
   if(t==='tampon'){L.taps=(L.taps||0)+1;clr(L,p.x,p.y,150,.9);{const g=L.g;g.globalCompositeOperation='destination-out';g.fillStyle=`rgba(0,0,0,${L.taps>=5?1:.22})`;g.fillRect(0,0,g.canvas.width,g.canvas.height);g.globalCompositeOperation='source-over'}tone(220+L.taps*40,.06,'triangle',.08);check(L,true)}
   if(t==='spray'){A.hold=p}
   if(t==='tache'){const s=L.spots.find(s=>!s.gone&&Math.hypot(s.x-p.x,s.y-p.y)<s.r+22);if(s){s.gone=1;tone(900,.08,'sine',.1);buzz(10);prog(L,cnt(L.spots,s=>s.gone),L.spots.length)}}
