@@ -5092,15 +5092,24 @@ function resetDlg(){letterBox(`<div class="head"><span>Réglages</span><span>Ma 
     const keep={sfx:S.sfx,vib:S.vib,easy:S.easy,big:S.big,music:S.music};window.__wiped=1;try{localStorage.setItem(KEY,JSON.stringify(keep))}catch(e){}
     b.textContent='Partie effacée, le jeu redémarre…';setTimeout(()=>location.reload(),700)}}
 function dailyGift(){if(!S.notaire)return false;const d=new Date(),today=d.toDateString();if(S.gDay===today)return false;
-  const y=new Date(d-864e5).toDateString();S.streak=((S.streak||0)%7)+1;S.gDay=today;
-  const amt=10+S.streak*10,pep=S.streak===7;S.coins+=amt;if(pep)S.freePep=true;save();updateTop();
+  const y=new Date(d-864e5).toDateString(),prev=S.streak||0,missed=!!S.gDay&&S.gDay!==y&&prev>0;S.gDay=today;save();
+  if(!missed){giftGive((prev%7)+1);return true}
+  const nx=(prev%7)+1;
+  setTimeout(()=>{letterBox(`<div class="head"><span>Cadeau du jour</span><span>Série en pause</span></div>
+   <div class="gift">😿</div><h3 style="text-align:center">Moustache vous a attendu hier…</h3>
+   <div class="body"><p style="text-align:center">Votre série était au <b>jour ${prev} / 7</b>. Regardez une petite pub pour la reprendre là où vous en étiez, et recevoir le cadeau du <b>jour ${nx}</b>.</p>
+   <div class="streak">${[1,2,3,4,5,6,7].map(i=>`<span class="${i<=prev?'on':''}">${i}</span>`).join('')}</div></div>
+   <div class="btns"><button class="gold" id="gKeep">${Ads.lbl()} · Reprendre ma série (jour ${nx})</button><button class="ghost" id="gReset">Recommencer au jour 1</button></div>`);
+   $('gKeep').onclick=async()=>{$('gKeep').disabled=true;const ok=await Ads.show('serie');closeLetter();giftGive(ok?nx:1,!ok)};
+   $('gReset').onclick=()=>{closeLetter();giftGive(1)}},500);return true}
+function giftGive(n,adFail){S.streak=n;const amt=10+S.streak*10,pep=S.streak===7;S.coins+=amt;if(pep)S.freePep=true;save();updateTop();
   const G=['🧶','🔑','🪙','🧵','🗝️','🎀','🏺'];
   setTimeout(()=>{letterBox(`<div class="head"><span>Cadeau du jour</span><span>Jour ${S.streak} / 7</span></div>
    <div class="gift">${G[S.streak-1]}</div><h3 style="text-align:center">Moustache a trouvé quelque chose !</h3>
-   <div class="body"><p style="text-align:center">En fouillant le grenier cette nuit, Moustache a rapporté un petit trésor.<br><b>+${amt} 🪙</b>${pep?'<br>✨ Et le prochain carton contiendra une pépite dorée !':''}</p>
+   <div class="body"><p style="text-align:center">${adFail?'La pub n’a pas pu se lancer, la série repart au jour 1.<br>':''}En fouillant le grenier cette nuit, Moustache a rapporté un petit trésor.<br><b>+${amt} 🪙</b>${pep?'<br>✨ Et le prochain carton contiendra une pépite dorée !':''}</p>
    <div class="streak">${[1,2,3,4,5,6,7].map(i=>`<span class="${i<=S.streak?'on':''}">${i}</span>`).join('')}</div>
-   <p style="text-align:center;color:#6f6a63;font-size:14px">Chaque cadeau grossit, et le 7e une pépite dorée vous attend. Un jour sans jouer ? Pas grave : votre série vous attend sagement.</p></div>
-   <div class="btns"><button class="gold" id="okG">Merci Moustache ! 🐾</button></div>`);$('okG').onclick=()=>{closeLetter();coin();bump();purr&&purr()}},500);return true}
+   <p style="text-align:center;color:#6f6a63;font-size:14px">Revenez chaque jour : le cadeau grossit, et le 7e jour une pépite dorée vous attend. Un jour raté ? Une petite pub et votre série repart.</p></div>
+   <div class="btns"><button class="gold" id="okG">Merci Moustache ! 🐾</button></div>`);$('okG').onclick=()=>{closeLetter();coin();bump();purr&&purr()}},400)}
 /* ---------- Écrans ---------- */
 const CACHE={};
 function img(id,pep){const k=id+(pep?'*':'');if(!CACHE[k]){const o=OBJECTS.find(o=>o.id===id),c=render(o);CACHE[k]=thumb(pep?golden(c):c)}return CACHE[k]}
