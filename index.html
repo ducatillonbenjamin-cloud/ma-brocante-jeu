@@ -6382,6 +6382,7 @@ function decoApply(){const sc=$('etalScene');if(!sc)return;S.deco=S.deco||{};S.d
   const pl=sc.querySelector('.plaque');if(pl)pl.dataset.v=S.deco.pl||''}
 function decoDlg(){S.deco=S.deco||{};S.decoOwn=S.decoOwn||[];
   letterBox(`<div class="head"><span>Décoration</span><span>Ma Brocante</span></div><h3>🎨 Décorer la boutique</h3><div class="body"><p>Vous avez <b>${nfmt(S.coins)} 🪙</b>.</p>${Object.entries(DECO).map(([k,c])=>`<h4 style="margin:10px 0 4px">${c.n}</h4>`+c.l.map(([id,nm,pr])=>{const own=!pr||S.decoOwn.includes(k+id),on=(S.deco[k]||'')===id;return `<div class="setrow"><div><b>${nm}</b><small>${pr?nfmt(pr)+' 🪙':'Gratuit'}</small></div><button class="${on?'sw on':'sw'}" data-dk="${k}" data-did="${id}" data-dp="${pr}">${on?'Choisi':own?'Choisir':'Acheter'}</button></div>`}).join('')).join('')}</div><button class="gold" id="okL">Fermer</button>`);
+  $('okL').onclick=()=>{click();closeLetter()};
   document.querySelectorAll('[data-dk]').forEach(b=>b.onclick=()=>{const k=b.dataset.dk,id=b.dataset.did,pr=+b.dataset.dp,own=!pr||S.decoOwn.includes(k+id);
     if(!own){if(S.coins<pr){toast(`Il vous manque ${nfmt(pr-S.coins)} 🪙`);return}S.coins-=pr;S.decoOwn.push(k+id);chime&&chime();trackOnce('deco_'+k+id,'decoration/'+k+'-'+(id||'base'),'Décoration achetée')}
     S.deco[k]=id;save();updateTop();decoApply();decoDlg()})}
@@ -6428,7 +6429,7 @@ setTimeout(()=>{try{Ads.init()}catch(e){}},2500);
   const M=['Moustache vous attend : un nouveau carton est arrivé au dépôt 📦','Un client est passé à la boutique… il reviendra ? 🛎️','Tante Huguette aurait adoré votre dernière trouvaille ✨'];
   await N.schedule({notifications:[{id:1,title:'Ma Brocante',body:M[Math.floor(Math.random()*M.length)],schedule:{at:t}}]})}catch(e){}})();
 if(typeof updateTop==='function'){const _ut=updateTop;updateTop=function(){_ut.apply(this,arguments);const c=$('coins');if(c&&S)c.textContent=nfmt(S.coins)}}
-const APPV='2026-12-16b';
+const APPV='2026-12-16c';
 /* mise à jour automatique de la version web : si une version plus récente est en ligne, on recharge */
 (function(){if(window.Capacitor||!/^https?:/.test(location.protocol))return;try{fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/const APPV='([^']+)'/);if(m&&m[1]!==APPV){let k;try{k=sessionStorage.getItem('mbv')}catch(e){}if(k===m[1])return;try{sessionStorage.setItem('mbv',m[1])}catch(e){}try{save()}catch(e){}location.replace(location.pathname+'?v='+m[1])}}).catch(()=>{})}catch(e){}})();
 window.__V={as:(...a)=>afterSale(...a),dp:(...a)=>drawPick(...a),dcand:(...a)=>drawCandidates(...a),no:()=>newOrder(),rl:()=>renderLedger(),dc:()=>dailyCheck(),loadColl,packS,unpackS,track,needColls,get S(){return S},VILLES,tSt,vAdvance,curTown,home:()=>chinerHome(),travel:()=>travelDlg(),cab:()=>cabinetDlg(),G:VGAMES,etal:()=>toEtal()};
