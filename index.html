@@ -5507,7 +5507,7 @@ Object.assign(STEPINFO,{
  remonter:{label:'Remonter',ins:'Tournez en rond autour de l’objet pour remonter le mécanisme.'},
  etiquette:{label:'Décoller',ins:'Faites glisser chaque vieille étiquette hors de l’objet.'},
  aimant:{label:'Aimanter',ins:'Promenez l’aimant pour ramasser la limaille et les épingles.'},
- loupe:{label:'Expertiser',ins:'Promenez la loupe (elle flotte au-dessus de votre doigt) pour trouver le poinçon caché, puis lâchez dessus.'},
+ loupe:{label:'Expertiser',ins:'Promenez la loupe vers la petite étoile qui scintille : le cercle devient orange quand vous chauffez, vert quand vous y êtes !'},
  redresser:{label:'Redresser',ins:'Tirez vers le haut pour redresser la bosse… et lâchez dans le vert !'}
 });
 Object.assign(Z,{souffle:5,spray:5,eponge:5,chiffon:5,toile:7,tampon:5,grattoir:4,tache:6,cire:3,vernis:3,pinceau:1,clous:6,huile:6,remonter:6,etiquette:7,aimant:7,loupe:8,redresser:8});
@@ -5575,12 +5575,13 @@ const _dol=drawObjectLayers;drawObjectLayers=function(g,before){_dol(g,before);i
         if(nx===P[0]){g.font='800 22px Nunito,sans-serif';g.textAlign='center';g.lineWidth=6;g.strokeStyle='#fff';g.strokeText('Départ',nx.x,nx.y-26);g.fillStyle='#1f5f56';g.fillText('Départ',nx.x,nx.y-26)}}}
       g.restore()}
     if(t==='aimant')L.fil.forEach(f=>{if(!before&&f.got)return;g.save();g.translate(f.x,f.y);g.rotate(f.a);g.fillStyle=f.pin?'#8d949b':'#3a3a3a';g.shadowColor='rgba(0,0,0,.4)';g.shadowBlur=3;if(f.pin){g.fillRect(-18,-1.5,36,3);g.beginPath();g.arc(-18,0,5,0,7);g.fill()}else{g.fillRect(-8,-2,16,4);g.fillRect(-2,-8,4,16)}g.restore()});
-    if(t==='loupe'&&live){if(L.seen){g.fillStyle='#d4a13a';g.font='800 22px Georgia,serif';g.textAlign='center';g.fillText('✦ 1891 ✦',L.hm.x,L.hm.y)}if(L.lx>0){g.save();g.beginPath();g.arc(L.lx,L.ly,52,0,7);g.clip();g.fillStyle='rgba(255,250,225,.25)';g.fillRect(0,0,W,H);if(Math.hypot(L.lx-L.hm.x,L.ly-L.hm.y)<60){g.fillStyle='#a6782a';g.font='700 16px Georgia,serif';g.textAlign='center';g.fillText('poinçon',L.hm.x,L.hm.y)}g.restore();g.strokeStyle='#6b4f2a';g.lineWidth=7;g.beginPath();g.arc(L.lx,L.ly,52,0,7);g.stroke();g.beginPath();g.moveTo(L.lx+37,L.ly+37);g.lineTo(L.lx+80,L.ly+80);g.lineWidth=12;g.stroke()}}
+    if(t==='loupe'&&live){if(!L.seen){const k=(performance.now()/700)%1,d=L.lx>0?Math.hypot(L.lx-L.hm.x,L.ly-L.hm.y):999,a=.35+.35*Math.sin(k*6.28);g.save();g.globalAlpha=Math.max(.15,a);g.fillStyle='#fff3c4';g.font='700 26px serif';g.textAlign='center';g.fillText('✦',L.hm.x,L.hm.y+9);g.restore();if(L.lx>0){g.save();g.beginPath();g.arc(L.lx,L.ly,62,0,7);g.strokeStyle=d<60?'rgba(90,200,120,.95)':d<150?'rgba(240,170,60,.85)':'rgba(255,255,255,.6)';g.lineWidth=6;g.stroke();g.restore()}}if(L.seen){g.fillStyle='#d4a13a';g.font='800 22px Georgia,serif';g.textAlign='center';g.fillText('✦ 1891 ✦',L.hm.x,L.hm.y)}if(L.lx>0){g.save();g.beginPath();g.arc(L.lx,L.ly,52,0,7);g.clip();g.fillStyle='rgba(255,250,225,.25)';g.fillRect(0,0,W,H);if(Math.hypot(L.lx-L.hm.x,L.ly-L.hm.y)<60){g.fillStyle='#a6782a';g.font='700 16px Georgia,serif';g.textAlign='center';g.fillText('poinçon',L.hm.x,L.hm.y)}g.restore();g.strokeStyle='#6b4f2a';g.lineWidth=7;g.beginPath();g.arc(L.lx,L.ly,52,0,7);g.stroke();g.beginPath();g.moveTo(L.lx+37,L.ly+37);g.lineTo(L.lx+80,L.ly+80);g.lineWidth=12;g.stroke()}}
     if(t==='redresser'&&(live||before)){g.fillStyle='rgba(60,40,25,.35)';g.beginPath();g.ellipse(L.dx,L.dy,30,16,0,0,7);g.fill();if(live){const x=W-70,y0=120,h=360;g.fillStyle='#eee';g.fillRect(x,y0,22,h);g.fillStyle='rgba(95,174,148,.85)';g.fillRect(x,y0+h*(1-L.zone[1]),22,h*(L.zone[1]-L.zone[0]));g.fillStyle='#d9573c';g.fillRect(x-6,y0+h*(1-L.v)-3,34,6)}}
   }
   if(!before&&cur&&cur.type==='aimant'&&A.mag){g.font='44px serif';g.textAlign='center';g.fillText('🧲',A.mag.x,A.mag.y+14)}
   if(!before&&cur&&cur.type==='spray'&&A.hold){const k=(now/60)%1;g.fillStyle='rgba(180,220,240,.35)';for(let i=0;i<10;i++){g.beginPath();g.arc(A.hold.x+rnd(-40,40),A.hold.y+rnd(-40,40),rnd(2,5),0,7);g.fill()}}
 };
+function loupeOk(L){if(L.seen)return;L.seen=1;chime();buzz&&buzz(30);S.coins+=5;save();updateTop();toast('🔍 Poinçon trouvé : l’objet est authentique ! +5 🪙');setTimeout(()=>{if(!L.done&&A&&A.steps[A.cur]===L)stepDone()},700)}
 /* ---- gestes ---- */
 let GP=null,GA=0,GDIR=0;
 work.addEventListener('pointerdown',e=>{if(!A)return;const L=A.steps[A.cur];if(!L||!STEPINFO[L.type]||L.done)return;const p=pos(e),t=L.type;GP=p;A.idle=performance.now();
@@ -5599,7 +5600,7 @@ work.addEventListener('pointerdown',e=>{if(!A)return;const L=A.steps[A.cur];if(!
 work.addEventListener('pointermove',e=>{if(!A||!GP)return;const L=A.steps[A.cur];if(!L||L.done)return;const p=pos(e);gMove(L,GP,p);GP=p});
 const gUp=()=>{if(!A){GP=null;return}const L=A.steps[A.cur];GP=null;A.hold=null;A.mag=null;A.nail=null;rubLevel(0);if(!L||L.done)return;const t=L.type;
   if(t==='etiquette'&&A.lab){const l=A.lab;A.lab=null;if(Math.hypot(l.x-l.ox,l.y-l.oy)>90){l.gone=1;snap();prog(L,cnt(L.labs,l=>l.gone),L.labs.length)}else{l.x=l.ox;l.y=l.oy}}
-  if(t==='loupe'){if(Math.hypot(L.lx-L.hm.x,L.ly-L.hm.y)<45){L.seen=1;chime();S.coins+=5;save();updateTop();toast('🔍 Poinçon trouvé : l’objet est authentique ! +5 🪙');setTimeout(()=>{if(!L.done&&A&&A.steps[A.cur]===L)stepDone()},600)}L.lx=-99}
+  if(t==='loupe'){if(!L.seen&&Math.hypot(L.lx-L.hm.x,L.ly-L.hm.y)<65)loupeOk(L);L.lx=-99}
   if(t==='redresser'){if(L.v>=L.zone[0]&&L.v<=L.zone[1]){snap();chime();L.y0=null;stepDone()}else if(L.v>0.05){tone(160,.25,'square',.06);toast(L.v>L.zone[1]?'Trop fort ! Recommencez plus doucement.':'Pas assez ! Tirez un peu plus.',1600);L.v=0}}
   if(L.g&&!L.done)check(L,true)};
 work.addEventListener('pointerup',gUp);work.addEventListener('pointercancel',gUp);
@@ -5614,7 +5615,7 @@ function gMove(L,a,b){const t=L.type,dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy);
   if(t==='remonter'&&GP){const an=Math.atan2(b.y-L.cy,b.x-L.cx);let da=an-GA;if(da>Math.PI)da-=Math.PI*2;if(da<-Math.PI)da+=Math.PI*2;GA=an;if(Math.hypot(b.x-L.cx,b.y-L.cy)>60){L.turn+=Math.abs(da);if(Math.floor(L.turn/0.6)!==Math.floor((L.turn-Math.abs(da))/0.6))tone(1800,.02,'square',.04);prog(L,Math.min(L.turn,L.need),L.need)}}
   if(t==='pinceau'){let ch=0;L.path.forEach(p=>{if(!p.ok&&Math.hypot(p.x-b.x,p.y-b.y)<44){p.ok=1;ch=1}});if(ch){tone(1100+cnt(L.path,p=>p.ok)*10,.04,'sine',.05);prog(L,cnt(L.path,p=>p.ok),L.path.length)}}
   if(t==='aimant'&&A.mag){A.mag=b;let ch=0;L.fil.forEach(f=>{if(!f.got&&Math.hypot(f.x-b.x,f.y-b.y)<95){f.got=1;ch=1}});if(ch){tone(1500,.05,'triangle',.05);prog(L,cnt(L.fil,f=>f.got),L.fil.length)}}
-  if(t==='loupe'){L.lx=b.x-60;L.ly=Math.max(10,b.y-130)}
+  if(t==='loupe'){L.lx=b.x-60;L.ly=Math.max(10,b.y-130);if(!L.seen){const d=Math.hypot(L.lx-L.hm.x,L.ly-L.hm.y);if(d<60){if(!L.near){L.near=1;clearTimeout(L.nt);L.nt=setTimeout(()=>{if(L.near&&!L.seen)loupeOk(L)},450)}}else{L.near=0;clearTimeout(L.nt)}}}
   if(t==='etiquette'&&A.lab){A.lab.x+=dx;A.lab.y+=dy}
   if(t==='redresser'&&L.y0!=null&&GP){L.v=Math.max(0,Math.min(1,(L.y0-b.y)/320))}
 }
@@ -6435,7 +6436,7 @@ setTimeout(()=>{try{Ads.init()}catch(e){}},2500);
   const M=['Moustache vous attend : un nouveau carton est arrivé au dépôt 📦','Un client est passé à la boutique… il reviendra ? 🛎️','Tante Huguette aurait adoré votre dernière trouvaille ✨'];
   await N.schedule({notifications:[{id:1,title:'Ma Brocante',body:M[Math.floor(Math.random()*M.length)],schedule:{at:t}}]})}catch(e){}})();
 if(typeof updateTop==='function'){const _ut=updateTop;updateTop=function(){_ut.apply(this,arguments);const c=$('coins');if(c&&S)c.textContent=nfmt(S.coins)}}
-const APPV='2026-12-16f';
+const APPV='2026-12-16g';
 /* mise à jour automatique de la version web : si une version plus récente est en ligne, on recharge */
 (function(){if(window.Capacitor||!/^https?:/.test(location.protocol))return;try{fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/const APPV='([^']+)'/);if(m&&m[1]!==APPV){let k;try{k=sessionStorage.getItem('mbv')}catch(e){}if(k===m[1])return;try{sessionStorage.setItem('mbv',m[1])}catch(e){}try{save()}catch(e){}location.replace(location.pathname+'?v='+m[1])}}).catch(()=>{})}catch(e){}})();
 window.__V={as:(...a)=>afterSale(...a),dp:(...a)=>drawPick(...a),dcand:(...a)=>drawCandidates(...a),no:()=>newOrder(),rl:()=>renderLedger(),dc:()=>dailyCheck(),loadColl,packS,unpackS,track,needColls,get S(){return S},VILLES,tSt,vAdvance,curTown,home:()=>chinerHome(),travel:()=>travelDlg(),cab:()=>cabinetDlg(),G:VGAMES,etal:()=>toEtal()};
