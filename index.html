@@ -4827,7 +4827,8 @@ function tresorReine(){if(S.tresorReine){finChapitre();return}
   <p><b>La légende :</b> en 1855, la reine Victoria vient à Paris pour l’Exposition universelle. Au bal donné en son honneur, une dame de compagnie perd une broche de saphirs et de diamants offerte par la reine. Elle aurait fini, des générations plus tard, dans un carton de la brocante d’Huguette…</p>
   <p><b>Ce qui est vrai :</b> la reine Victoria a bien visité Paris en août 1855, invitée par l’empereur Napoléon III. C’était la première visite d’un souverain anglais à Paris depuis plus de quatre siècles. La reine adorait les saphirs : son mari, le prince Albert, lui avait offert une célèbre broche de saphir la veille de leur mariage, en 1840.</p>
   <p>Un musée de Londres propose aussitôt de racheter la broche pour l’exposer.</p></div>
-  <div class="btns"><button class="gold" id="trSell">Accepter l’offre du musée : +5 000 🪙</button></div>`);
+  <div class="btns"><button class="gold" id="trSell">Accepter l’offre du musée : +5 000 🪙</button><button class="ghost" id="trShare">📤 Montrer à mes amis</button></div>`);
+  $('trShare').onclick=()=>shareTresor('💎','La broche aux saphirs de la reine Victoria',5000);
   try{confetti();chime()}catch(e){}
   $('trSell').onclick=()=>{S.tresorReine=true;S.coins+=5000;save();updateTop();try{coin();buzz(80);confetti()}catch(e){}closeLetter();setTimeout(finChapitre,300)}}
 function finChapitre(){S.fin=true;save();
@@ -4925,6 +4926,13 @@ function renderQuests(){const el=$('quests');if(!el)return;const O=questsOpen(),
   $('quests').classList.toggle('glow',ready>0)}
 function claim(id){const q=QUESTS.find(x=>x[0]===id);if(!q||S.qok.includes(id)||q[2]()<q[3])return;audio();S.qok.push(id);S.coins+=q[4];save();updateTop();coin();chime();bump();confetti();
   toast(`🎯 Objectif rempli : ${q[1]}<br><b>+${q[4]} 🪙</b>`);renderQuests();renderLedger();renderVilleBtn()}
+function shareTresor(ic,name,amt){const app=!!window.Capacitor;
+  const txt=`${ic} J’ai trouvé « ${name} »${amt?' (+'+nfmt(amt)+' pièces)':''} dans Ma Brocante, le jeu cosy où l’on restaure les trésors d’autrefois ! Viens jouer :`;
+  const url=app?'https://play.google.com/store/apps/details?id=com.toboa.mabrocante':'https://ducatillonbenjamin-cloud.github.io/ma-brocante-jeu/';
+  try{track('partage-tresor')}catch(e){}
+  (async()=>{try{const P=app&&Capacitor.Plugins&&Capacitor.Plugins.Share;if(P){await P.share({title:'Ma Brocante',text:txt,url,dialogTitle:'Montrer à mes amis'});return}
+    if(navigator.share){await navigator.share({title:'Ma Brocante',text:txt,url});return}
+    await navigator.clipboard.writeText(txt+' '+url);toast('📋 Message copié : collez-le à vos amis !')}catch(e){if(e&&e.name!=='AbortError')try{await navigator.clipboard.writeText(txt+' '+url);toast('📋 Message copié : collez-le à vos amis !')}catch(_){}}})()}
 function toast(html,ms=2600){const t=document.createElement('div');t.className='toast';t.style.bottom=(92+document.querySelectorAll('.toast:not(.out)').length*86)+'px';t.innerHTML=html;document.body.appendChild(t);setTimeout(()=>t.classList.add('out'),ms);setTimeout(()=>t.remove(),ms+500)}
 /* Ventes : recettes des commerces */
 function afterSale(base,obj,pep){S.nres=(S.nres||0)+1;if(pep)S.peps=(S.peps||0)+1;
@@ -4982,7 +4990,8 @@ function qTresor(id){const T=QTRES[id];
   letterBox(`<div class="head"><span>${T.lieu}</span><span>Trésor légendaire</span></div>
   <div style="text-align:center;font-size:64px;line-height:1.1;margin:6px 0">${T.ic}</div>
   <h3 style="text-align:center">${T.n}</h3><div class="body"><p><b>La légende :</b> ${T.leg}</p><p><b>Ce qui est vrai :</b> ${T.vrai}</p><p>${T.offre}</p></div>
-  <div class="btns"><button class="gold" id="qtSell">Accepter l’offre : +${nfmt(T.amt)} 🪙</button></div>`);
+  <div class="btns"><button class="gold" id="qtSell">Accepter l’offre : +${nfmt(T.amt)} 🪙</button><button class="ghost" id="qtShare">📤 Montrer à mes amis</button></div>`);
+  $('qtShare').onclick=()=>shareTresor(T.ic,T.n,T.amt);
   try{confetti();chime()}catch(e){}
   $('qtSell').onclick=()=>{S.qtr=S.qtr||{};S.qtr[id]=1;S.coins+=T.amt;save();updateTop();try{coin();buzz(80);confetti()}catch(e){}closeLetter();toVille()}}
 
@@ -5083,14 +5092,14 @@ function resetDlg(){letterBox(`<div class="head"><span>Réglages</span><span>Ma 
     const keep={sfx:S.sfx,vib:S.vib,easy:S.easy,big:S.big,music:S.music};window.__wiped=1;try{localStorage.setItem(KEY,JSON.stringify(keep))}catch(e){}
     b.textContent='Partie effacée, le jeu redémarre…';setTimeout(()=>location.reload(),700)}}
 function dailyGift(){if(!S.notaire)return false;const d=new Date(),today=d.toDateString();if(S.gDay===today)return false;
-  const y=new Date(d-864e5).toDateString();S.streak=S.gDay===y?Math.min((S.streak||0)+1,7):1;S.gDay=today;
+  const y=new Date(d-864e5).toDateString();S.streak=((S.streak||0)%7)+1;S.gDay=today;
   const amt=10+S.streak*10,pep=S.streak===7;S.coins+=amt;if(pep)S.freePep=true;save();updateTop();
   const G=['🧶','🔑','🪙','🧵','🗝️','🎀','🏺'];
   setTimeout(()=>{letterBox(`<div class="head"><span>Cadeau du jour</span><span>Jour ${S.streak} / 7</span></div>
    <div class="gift">${G[S.streak-1]}</div><h3 style="text-align:center">Moustache a trouvé quelque chose !</h3>
    <div class="body"><p style="text-align:center">En fouillant le grenier cette nuit, Moustache a rapporté un petit trésor.<br><b>+${amt} 🪙</b>${pep?'<br>✨ Et le prochain carton contiendra une pépite dorée !':''}</p>
    <div class="streak">${[1,2,3,4,5,6,7].map(i=>`<span class="${i<=S.streak?'on':''}">${i}</span>`).join('')}</div>
-   <p style="text-align:center;color:#6f6a63;font-size:14px">Revenez chaque jour : le cadeau grossit, et le 7e jour une pépite dorée vous attend.</p></div>
+   <p style="text-align:center;color:#6f6a63;font-size:14px">Chaque cadeau grossit, et le 7e une pépite dorée vous attend. Un jour sans jouer ? Pas grave : votre série vous attend sagement.</p></div>
    <div class="btns"><button class="gold" id="okG">Merci Moustache ! 🐾</button></div>`);$('okG').onclick=()=>{closeLetter();coin();bump();purr&&purr()}},500);return true}
 /* ---------- Écrans ---------- */
 const CACHE={};
@@ -6104,8 +6113,8 @@ function vAdvance(t,n,stay){const st=tSt(t.id);const first=st.ch<n;st.ch=n;if(n=
   const nx=VILLES[VILLES.indexOf(t)+1];
   letterBox(`<div class="head"><span>${t.emo} ${t.n} · ${t.reg}</span><span>${n<6?'Étape '+n+' / 5':'Épilogue'}</span></div><h3>${VCH[n]}</h3><div class="body">${t.L[n]}${n===4?`<p><b>⚔️ Défi :</b> ${t.defi}.</p>`:''}${fragBox(t,n)}${n===6?`<p class="hand">Vous avez retrouvé la trace d’un trésor légendaire !</p>`+trCard(t,true):''}</div>
    <div class="reward"><span>${n<6?'🧳':'🏛️'}</span><span>${n<6?vGoal(t):'+'+nfmt(trVal(t))+' 🪙 · Trésor ajouté au <b>Cabinet des trésors</b> ('+nTres()+' / '+VILLES.length+') · toutes vos ventes +2 %'+(nx?' · Nouvelle ville : <b>'+nx.n+'</b>':' · Titre : <b>Ami de toute la Terre</b>')}</span></div>
-   <div class="btns">${n===6?'<button class="ghost" id="vCab">🏛️ Voir le Cabinet</button>':''}<button class="gold" id="vGo">${n===6?'Quelle aventure !':'Noter dans le carnet'}</button></div>`);confetti();chime();
-  $('vGo').onclick=()=>{closeLetter();if(!stay)chinerHome()};if($('vCab'))$('vCab').onclick=()=>cabinetDlg()}
+   <div class="btns">${n===6&&t.tr?'<button class="ghost" id="vShare">📤 Montrer à mes amis</button>':''}${n===6?'<button class="ghost" id="vCab">🏛️ Voir le Cabinet</button>':''}<button class="gold" id="vGo">${n===6?'Quelle aventure !':'Noter dans le carnet'}</button></div>`);confetti();chime();
+  $('vGo').onclick=()=>{closeLetter();if(!stay)chinerHome()};if($('vCab'))$('vCab').onclick=()=>cabinetDlg();if($('vShare'))$('vShare').onclick=()=>shareTresor(t.tr.ic,t.tr.n,trVal(t))}
 function cabinetDlg(){const T=VILLES;letterBox(`<div class="head"><span>🏛️ Cabinet des trésors légendaires</span><span>${nTres()} / ${T.length}</span></div><h3>Les trésors d’Huguette</h3>
   <div class="body"><p><small>Chaque trésor retrouvé augmente toutes vos ventes de 2 % (actuellement +${nTres()*2} %).</small></p><div class="vcab">${T.map(v=>{const ok=(S.vl.tr||{})[v.id],im=ASSETS['tr_'+v.id];return `<button class="vcb${ok?'':' lock'}" data-v="${v.id}" ${ok?'':'disabled'}><i>${ok?(im?`<img src="${im}" alt="">`:v.tr.ic):'❓'}</i><span>${ok?v.tr.n:v.n}</span></button>`}).join('')}</div></div>
   <div class="btns"><button class="gold" id="vOk">Fermer</button></div>`);$('vOk').onclick=closeLetter;
