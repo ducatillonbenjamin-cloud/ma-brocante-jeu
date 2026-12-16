@@ -6072,7 +6072,7 @@ function tSt(id){S.vl.t[id]=S.vl.t[id]||{ch:0,n:0,own:[]};return S.vl.t[id]}
 function travelOpen(){return S.av.ch>=9||qDone('ville')}
 function townOpen(i){return travelOpen()&&(i===0||tSt(VILLES[i-1].id).ch>=6)}
 function vOwn(id){return Object.values(S.vl.t).some(t=>(t.own||[]).includes(id))}
-function vGoal(v){const t=tSt(v.id);return ({1:`Chinez à « ${v.game.n} ».`,2:`Restaurez 4 objets de ${v.n} (${Math.min(t.n,4)} / 4).`,3:`Rachetez ${v.shops[0].name} (${nfmt(v.shops[0].price)} 🪙).`,4:`Défi contre ${v.rival} : ${v.defi.toLowerCase()}.`,5:`Rouvrez les 4 commerces de ${v.n} (${t.own.length} / 4).`,6:`${v.n} est sauvée !`})[t.ch]||''}
+function vGoal(v){const t=tSt(v.id);return ({1:`Chinez à « ${v.game.n} ».`,2:`Restaurez 4 objets de ${v.n} (${Math.min(t.n||0,4)} / 4).`,3:`Rachetez ${v.shops[0].name} (${nfmt(v.shops[0].price)} 🪙).`,4:`Défi contre ${v.rival} : ${v.defi.toLowerCase()}.`,5:`Rouvrez les 4 commerces de ${v.n} (${t.own.length} / 4).`,6:`${v.n} est sauvée !`})[t.ch]||''}
 /* ---------- tirage : chaque ville a ses objets ---------- */
 function zoneOK(o){const c=COLL[o.id],t=curTown();return t?true:!TOWNC.includes(c)}
 function townPick(boost){const t=curTown();let un=ORDER.filter(id=>!S.album[id]&&COLL[id]===t.coll);let obj;
@@ -6709,7 +6709,13 @@ const _te=toEtal;toEtal=function(){_te();try{dmRender()}catch(e){}try{noelEtal()
 .catsay.go{animation:cs 5s ease forwards}@keyframes cs{0%{opacity:0;transform:translateY(-6px)}8%,85%{opacity:1;transform:none}100%{opacity:0}}`;document.head.appendChild(st)}
 })();
 
-const APPV='2026-12-16l';
+
+/* lisibilité : tout grand nombre suivi de 🪙 / pièces / objets prend un espace des milliers (3 600, 14 700…) */
+{const RX=/(^|[^\d  .,])(\d{4,})(?=[\s  ]?(🪙|pièce|pièces|objet|objets|€))/g;
+ const fix=n=>{const t=n.textContent;if(!/\d{4}/.test(t))return;const u=t.replace(RX,(m,a,d)=>a+nfmt(+d));if(u!==t)n.textContent=u};
+ const walk=r=>{if(r.nodeType===3){fix(r);return}if(r.nodeType!==1||/^(SCRIPT|STYLE|TEXTAREA|INPUT)$/.test(r.tagName))return;const w=document.createTreeWalker(r,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode())fix(n)};
+ new MutationObserver(ms=>{for(const m of ms){if(m.type==='characterData')fix(m.target);else m.addedNodes.forEach(walk)}}).observe(document.body,{childList:true,subtree:true,characterData:true});walk(document.body)}
+const APPV='2026-12-16m';
 /* mise à jour automatique de la version web : si une version plus récente est en ligne, on recharge */
 (function(){if(window.Capacitor||!/^https?:/.test(location.protocol))return;try{fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/const APPV='([^']+)'/);if(m&&m[1]!==APPV){let k;try{k=sessionStorage.getItem('mbv')}catch(e){}if(k===m[1])return;try{sessionStorage.setItem('mbv',m[1])}catch(e){}try{save()}catch(e){}location.replace(location.pathname+'?v='+m[1])}}).catch(()=>{})}catch(e){}})();
 window.__V={as:(...a)=>afterSale(...a),dp:(...a)=>drawPick(...a),dcand:(...a)=>drawCandidates(...a),no:()=>newOrder(),rl:()=>renderLedger(),dc:()=>dailyCheck(),loadColl,packS,unpackS,track,needColls,get S(){return S},VILLES,tSt,vAdvance,curTown,home:()=>chinerHome(),travel:()=>travelDlg(),cab:()=>cabinetDlg(),G:VGAMES,etal:()=>toEtal()};
