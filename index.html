@@ -516,7 +516,7 @@ body.big{zoom:1.12}
 .streak{display:flex;gap:6px;justify-content:center;margin:8px 0}.streak span{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#ebe6dc;font-size:13px;font-weight:800}.streak span.on{background:var(--gold)}
 </style>
 
-<script src="assets1.js?v=0.34"></script><script src="assets2.js?v=0.34"></script><script src="assets3.js?v=0.34"></script><script src="assets4.js?v=0.34"></script><script src="assets5.js?v=0.34"></script><script src="assets6.js?v=0.34"></script><script src="assets7.js?v=0.35"></script><script src="assets8.js?v=1"></script>
+<script src="assets1.js?v=0.34"></script><script src="assets2.js?v=0.34"></script><script src="assets3.js?v=0.34"></script><script src="assets4.js?v=0.34"></script><script src="assets5.js?v=0.34"></script><script src="assets6.js?v=0.34"></script><script src="assets7.js?v=0.35"></script><script src="assets8.js?v=1"></script><script src="assets9.js?v=1"></script>
 <script>
 {
 const ASSETS=window.__A;
@@ -6299,7 +6299,7 @@ function moiDlg(){const nT=(()=>{try{return nTres()}catch(e){return 0}})()+(S.tr
   <input id="mPseudo" maxlength="20" placeholder="Votre prénom ou pseudo" value="${(S.pseudo||'').replace(/[<>&"]/g,'')}">
   <div class="mstat"><div><b>${nfmt(S.nres||0)}</b>objets restaurés</div><div><b>${Object.keys(S.album||{}).length} / ${albCap()}</b>objets dans l’album</div>
    <div><b>${(S.owned||[]).length} / 12</b>lieux de Saint-Chinon</div><div><b>${(S.vl&&S.vl.done)||0} / ${vCap()}</b>villes sauvées</div>
-   <div><b>${nT}</b>trésors légendaires</div><div><b>${S.tkDays||1}</b>jour${(S.tkDays||1)>1?'s':''} de jeu</div><div><b>${Object.keys(S.myst||{}).length} / 12</b>objets mystère</div></div><button class="ghost" id="mCur" style="width:100%;margin-top:8px">🔍 Mon cabinet des curiosités</button>
+   <div><b>${nT}</b>trésors légendaires</div><div><b>${S.tkDays||1}</b>jour${(S.tkDays||1)>1?'s':''} de jeu</div><div><b>${Object.keys(S.myst||{}).length} / ${MYST.length}</b>objets mystère</div></div><button class="ghost" id="mCur" style="width:100%;margin-top:8px">🔍 Mon cabinet des curiosités</button>
   <h3 style="margin-top:14px">⭐ Votre avis nous aide</h3><p style="margin:2px 0">Le jeu est tout neuf : dites-nous ce que vous en pensez, on lit tout !</p>
   <div class="stars">${[1,2,3,4,5].map(n=>`<button data-n="${n}">⭐</button>`).join('')}</div>
   <p style="margin:8px 0 2px"><b>Ce que vous aimez</b></p><div class="chips" id="cLike">${LIKE.map(x=>`<button>${x}</button>`).join('')}</div>
@@ -6746,7 +6746,31 @@ const MYST=[
  {id:'my_tastevin',n:'Le tastevin',ep:'XIXe siècle',q:['Goûter et observer le vin à la cave','Servir la sauce à table','Ranger les bagues la nuit'],
   f:'Le vigneron y versait un peu de vin pour le goûter. Les bosses du fond reflètent la lumière de la bougie : dans une cave sombre, on voyait ainsi la couleur et la limpidité du vin.'},
  {id:'my_chaufferette',n:'La chaufferette',ep:'XIXe siècle',q:['Se chauffer les pieds','Garder le pain au chaud','Fumer le jambon'],
-  f:'On remplissait le petit pot en terre de braises et on posait les pieds sur la boîte en bois percée. Les marchandes des marchés et les fidèles à l’église ne s’en séparaient pas en hiver.'}];
+  f:'On remplissait le petit pot en terre de braises et on posait les pieds sur la boîte en bois percée. Les marchandes des marchés et les fidèles à l’église ne s’en séparaient pas en hiver.'},
+ {id:'my_couvrefeu',n:'Le couvre-feu',ep:'XVIIIe siècle',q:['Couvrir les braises du foyer pour la nuit','Faire sécher le linge près du feu','Garder la soupe au chaud'],
+  f:'Le soir, on rassemblait les braises au fond de la cheminée et on posait cette cloche dessus : le feu couvait sans risque d’incendie jusqu’au matin. C’est de là que vient le mot « couvre-feu » !'},
+ {id:'my_tuyauter',n:'Le fer à tuyauter',ep:'XIXe siècle',q:['Plisser les coiffes et les cols en petits tubes','Rouler les cigarettes','Enrouler le fil à coudre'],
+  f:'On glissait une tige chauffée dans le tube, puis on y enroulait la dentelle amidonnée des coiffes, bonnets et jabots : elle gardait de jolis plis ronds, les « tuyaux ».'},
+ {id:'my_buvard',n:'Le tampon-buvard',ep:'fin XIXe siècle',q:['Sécher l’encre fraîche d’une lettre','Repasser les rubans','Masser les mains'],
+  f:'Avec une plume, l’encre restait humide. On faisait basculer ce petit berceau garni de papier buvard sur la page : il absorbait l’encre en trop sans la faire baver.'},
+ {id:'my_absinthe',n:'La cuillère à absinthe',ep:'vers 1900',q:['Faire fondre un sucre dans un verre d’absinthe','Égoutter les olives','Servir la confiture'],
+  f:'On posait la cuillère ajourée sur le verre avec un sucre, puis on versait de l’eau glacée goutte à goutte : le sucre fondait et l’absinthe devenait trouble. Cette boisson a été interdite en France en 1915.'},
+ {id:'my_asperges',n:'La pince à asperges',ep:'XIXe siècle',q:['Servir les asperges à table','Attraper les escargots','Retourner les crêpes'],
+  f:'Dans les grands dîners, les asperges arrivaient en botte sur un plat. Cette large pince permettait d’en servir plusieurs d’un coup sans les casser.'},
+ {id:'my_miettes',n:'Le ramasse-miettes',ep:'début XXe siècle',q:['Débarrasser les miettes de la nappe','Ramasser la cendre de la cheminée','Lisser le sable du jardin'],
+  f:'Avant le dessert, on passait cette petite pelle et sa brosse sur la nappe pour enlever les miettes de pain : la table était de nouveau impeccable.'},
+ {id:'my_pyrogene',n:'Le pyrogène',ep:'années 1920',q:['Craquer les allumettes au comptoir','Écraser les mégots de cigarette','Tenir le menu du jour'],
+  f:'Posé sur les tables des cafés, il contenait la boîte d’allumettes et ses côtés striés servaient de grattoir. Souvent offert par une marque d’apéritif, il portait sa publicité.'},
+ {id:'my_tireligne',n:'Le tire-ligne',ep:'XIXe siècle',q:['Tracer des traits à l’encre de Chine','Graver les initiales sur l’argenterie','Mesurer l’épaisseur du tissu'],
+  f:'Architectes et dessinateurs le remplissaient d’encre entre ses deux lames : la petite vis réglait l’écart, donc l’épaisseur parfaite du trait, le long d’une règle.'},
+ {id:'my_gaufrier',n:'Le gaufrier à long manche',ep:'XIXe siècle',q:['Cuire des gaufres dans la cheminée','Griller les poissons','Presser le raisin'],
+  f:'On versait la pâte entre les deux plaques de fonte, on refermait, puis on tenait le gaufrier au-dessus des braises grâce à ses longs manches, en le retournant à mi-cuisson.'},
+ {id:'my_briquet',n:'Le briquet à silex',ep:'XVIIIe siècle',q:['Allumer le feu avec des étincelles','Aiguiser les couteaux','Ferrer les chevaux'],
+  f:'En frappant cette pièce d’acier contre un silex, on faisait jaillir des étincelles sur l’amadou, un champignon séché, qui se mettait à rougeoyer. Il ne restait qu’à souffler pour allumer le feu.'},
+ {id:'my_faceamain',n:'Le face-à-main',ep:'Belle Époque',q:['Lire de près en tenant les verres à la main','Admirer les pierres précieuses','Se protéger du soleil'],
+  f:'Ces lunettes sans branches se tenaient par le manche devant les yeux, le temps de lire un menu ou un programme. Les élégantes les portaient au bout d’une chaîne.'},
+ {id:'my_verriere',n:'La verrière',ep:'XVIIIe siècle',q:['Rafraîchir les verres à pied dans l’eau glacée','Laver les légumes','Présenter les fruits'],
+  f:'Remplie d’eau glacée, elle accueillait les verres à pied tête en bas, leur pied calé dans les échancrures du bord : ils étaient bien frais pour servir le vin.'}];
 function mystLeft(){S.myst=S.myst||{};return MYST.filter(m=>!S.myst[m.id]&&ASSETS[m.id])}
 function mystDlg(m){S.myst=S.myst||{};const ord=[0,1,2].sort(()=>Math.random()-.5);let done=0;
   letterBox(`<div class="head"><span>🔍 Objet mystère</span><span>${Object.keys(S.myst||{}).length} / ${MYST.length}</span></div>
@@ -6767,10 +6791,10 @@ function curioDlg(){S.myst=S.myst||{};const n=Object.keys(S.myst).length;
   document.querySelectorAll('.cgrid [data-c]').forEach(b=>b.onclick=()=>{click();const m=MYST.find(x=>x.id===b.dataset.c);$('cInfo').innerHTML=`<p><b>${m.n}</b> <i>(${m.ep})</i> — servait à ${m.q[0].charAt(0).toLowerCase()+m.q[0].slice(1)}. ${m.f}</p>`;$('cInfo').scrollIntoView({block:'nearest'})});
   $('cOk').onclick=()=>{click();closeLetter()}}
 window.curioDlg=curioDlg;window.__M={MYST,mystDlg,mystLeft};
-{const _f2=finish;finish=function(){_f2();if(!R||R.sur||(S.nres||0)<3)return;const L=mystLeft();if(!L.length||Math.random()>.18)return;const m=L[Math.floor(Math.random()*L.length)];
+{const _f2=finish;finish=function(){_f2();if(!R||R.sur||(S.nres||0)<3)return;const L=mystLeft();if(!L.length||Math.random()>.2)return;const m=L[Math.floor(Math.random()*L.length)];
   setTimeout(()=>{if(!R||$('reveal').classList.contains('hide')||!$('story').classList.contains('hide'))return;mystDlg(m)},1900)}}
 
-const APPV='2026-12-21a';
+const APPV='2026-12-21b';
 /* mise à jour automatique de la version web : si une version plus récente est en ligne, on recharge */
 (function(){if(window.Capacitor||!/^https?:/.test(location.protocol))return;try{fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/const APPV='([^']+)'/);if(m&&m[1]!==APPV){let k;try{k=sessionStorage.getItem('mbv')}catch(e){}if(k===m[1])return;try{sessionStorage.setItem('mbv',m[1])}catch(e){}try{save()}catch(e){}location.replace(location.pathname+'?v='+m[1])}}).catch(()=>{})}catch(e){}})();
 window.__V={as:(...a)=>afterSale(...a),dp:(...a)=>drawPick(...a),dcand:(...a)=>drawCandidates(...a),no:()=>newOrder(),rl:()=>renderLedger(),dc:()=>dailyCheck(),loadColl,packS,unpackS,track,needColls,get S(){return S},VILLES,tSt,vAdvance,curTown,home:()=>chinerHome(),travel:()=>travelDlg(),cab:()=>cabinetDlg(),G:VGAMES,etal:()=>toEtal()};
