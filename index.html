@@ -5177,23 +5177,16 @@ $('resetBtn').onclick=()=>{const b=$('resetBtn');if(!b.dataset.sure){b.dataset.s
 
 
 /* ---------- Musique : petite valse musette (générée, libre de droits) ---------- */
-const Music=(()=>{let on=false,timer=null,next=0,step=0,master=null;const BPM=112,beat=60/BPM;
-  const mel=[[64,2],[67,1],[72,2],[71,1],[69,1],[67,1],[65,1],[62,3],[65,2],[67,1],[71,2],[69,1],[67,1],[65,1],[64,1],[60,3],
-             [65,2],[69,1],[72,2],[69,1],[67,2],[64,1],[60,3],[62,1],[65,1],[67,1],[71,2],[67,1],[72,2],[67,1],[60,3]];
-  const CH={C:[48,[60,64,67]],G:[43,[59,62,65]],F:[41,[57,60,65]]},prog='CCGGGGCCFFCCGGCC';
-  const ev=[];let t=0;mel.forEach(([n,d])=>{ev.push({t,n,d});t+=d});const LOOP=t;
-  function voice(f,when,dur,vol,type,det){const a=AC,o1=a.createOscillator(),o2=a.createOscillator(),g=a.createGain(),lp=a.createBiquadFilter();
-    o1.type=o2.type=type;o1.frequency.value=f;o2.frequency.value=f*(1+det);lp.type='lowpass';lp.frequency.value=1800;
-    g.gain.setValueAtTime(0,when);g.gain.linearRampToValueAtTime(vol,when+.03);g.gain.setValueAtTime(vol*.8,when+dur*.7);g.gain.linearRampToValueAtTime(0,when+dur);
-    o1.connect(lp);o2.connect(lp);lp.connect(g);g.connect(master);o1.start(when);o2.start(when);o1.stop(when+dur+.05);o2.stop(when+dur+.05)}
-  const hz=m=>440*Math.pow(2,(m-69)/12);
-  function schedule(){if(!on||!AC)return;while(next<AC.currentTime+.4){const b=step%LOOP,bar=Math.floor(b/3),bt=b%3,ch=CH[prog[bar%16]];
-      if(bt===0)voice(hz(ch[0]+(bar%2?7:0)),next,beat*.9,.09,'triangle',0);
-      else ch[1].forEach(m=>voice(hz(m),next,beat*.45,.022,'sawtooth',.004));
-      ev.filter(e=>e.t===b).forEach(e=>voice(hz(e.n),next,beat*e.d*.95,.05,'sawtooth',.006));
-      next+=beat;step++}}
+const Music=(()=>{let on=false,el=null,idx=Math.floor(Math.random()*4),fadeT=null;const N=4,BASE=.5;
+  /* Musiques : Pixabay (licence Pixabay, usage commercial autorisé) — piste1 « French Café Waltz » (DesiFreeMusic), piste2 « French Waltz Musette » et piste4 « Java Musette » (Abydos_Music), piste3 « Warm Acoustic Guitar » (Universfield) */
+  const vol=()=>BASE*((S.volM==null?100:S.volM)/100);
+  window.__musEl=()=>el;window.__mMaster={gain:{set value(v){if(el&&!fadeT)el.volume=Math.max(0,Math.min(1,vol()))},get value(){return el?el.volume:0}}};
+  function fade(to,ms,done){clearInterval(fadeT);if(!el){done&&done();return}const from=el.volume,t0=Date.now();fadeT=setInterval(()=>{const k=Math.min(1,(Date.now()-t0)/ms);el.volume=Math.max(0,Math.min(1,from+(to-from)*k));if(k>=1){clearInterval(fadeT);fadeT=null;done&&done()}},50)}
+  function play(){if(!on)return;if(!el){el=new Audio();el.preload='auto';el.addEventListener('ended',()=>{idx=(idx+1)%N;play()});el.addEventListener('error',()=>{setTimeout(()=>{idx=(idx+1)%N;play()},2000)})}
+    el.src='musique/piste'+(idx+1)+'.mp3';el.volume=0;const pr=el.play();if(pr&&pr.catch)pr.catch(()=>{});fade(vol(),1500)}
   return {set(v){on=v;S.music=v;save();$('musicBtn').style.opacity=v?1:.45;$('musicBtn').setAttribute('aria-pressed',v);
-      if(v){const a=audio();if(!a)return;if(!master){master=a.createGain();master.gain.value=.55*((S.volM==null?100:S.volM)/100);window.__mMaster=master;master.connect(a.destination)}next=a.currentTime+.1;clearInterval(timer);timer=setInterval(schedule,100)}else clearInterval(timer)},
+      if(v){if(el&&el.src&&!el.paused)fade(vol(),800);else if(el&&el.src&&el.currentTime>0){const pr=el.play();if(pr&&pr.catch)pr.catch(()=>{});fade(vol(),1200)}else play()}
+      else if(el){fade(0,400,()=>{if(!on&&el)el.pause()})}},
     get on(){return on}}})();
 $('musicBtn').onclick=()=>{audio();Music.set(!Music.on)};
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&Music.on){Music.set(false);S.music=true;save();window.__resume=1}else if(!document.hidden&&window.__resume){window.__resume=0;Music.set(true)}});
