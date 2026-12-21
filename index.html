@@ -193,10 +193,16 @@ body.on-intro main{max-width:none;padding:0}
 .plank::before{left:9px}.plank::after{right:9px}
 .plank small{display:block;font:italic 400 13px Fraunces,Georgia,serif;letter-spacing:.06em;color:#e9d39a;opacity:.9}
 .plank h2{font:900 clamp(34px,11vw,52px)/1 Fraunces,Georgia,serif;letter-spacing:.01em;margin:4px 0 2px;background:linear-gradient(180deg,#fff4cf 0%,#f0c968 48%,#b9862e 52%,#f3d68a 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 0 #1a2a20) drop-shadow(0 4px 8px rgba(0,0,0,.5))}
-.plank .orn{display:flex;align-items:center;gap:8px;justify-content:center;color:#d9b45c;font:600 11px Fraunces,serif;letter-spacing:.32em;text-transform:uppercase}
+.plank .orn{display:flex;align-items:center;gap:8px;justify-content:center;color:#d9b45c;font:600 11px Fraunces,serif;letter-spacing:clamp(.16em,1vw,.32em);text-transform:uppercase;white-space:nowrap}
 .plank .orn::before,.plank .orn::after{content:"";height:1px;width:28px;background:linear-gradient(90deg,transparent,#d9b45c,transparent)}
 .ishelf{position:relative;z-index:3;margin-top:auto;width:100%;max-width:520px;height:min(30vh,210px);display:flex;align-items:flex-end;justify-content:center}
 .ishelf img{position:absolute;bottom:14px;filter:drop-shadow(0 10px 10px rgba(0,0,0,.55));animation:pop .9s cubic-bezier(.2,1.4,.4,1) both}
+.ishelf .iq{position:absolute;bottom:14px;background:none;border:0;box-shadow:none;padding:0;min-height:0;cursor:pointer;animation:pop .9s cubic-bezier(.2,1.4,.4,1) both}
+.ishelf .iq img{position:static;display:block;width:100%;animation:none;filter:drop-shadow(0 10px 10px rgba(0,0,0,.55))}
+.ishelf .qm{position:absolute;top:-4px;right:2%;width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3c9,#e2b34c 60%,#a5741f);color:#3a2410;font:900 14px/22px Fraunces,Georgia,serif;text-align:center;box-shadow:0 2px 6px rgba(0,0,0,.5);animation:qpulse 2.4s ease-in-out infinite}
+@keyframes qpulse{50%{transform:scale(1.18)}}
+.ishelf .iqb{position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);width:max-content;max-width:52vw;background:#fffaf0;color:#3a2410;border-radius:12px;padding:7px 11px;font:400 12.5px/1.35 Nunito,system-ui,sans-serif;box-shadow:0 6px 16px rgba(0,0,0,.45);z-index:5;animation:pop .35s both}
+.ishelf .iqb b{font-family:Fraunces,Georgia,serif}
 .ishelf::after{content:"";position:absolute;left:6%;right:6%;bottom:0;height:16px;border-radius:4px;background:linear-gradient(180deg,#8a5a34,#5a3219);box-shadow:0 8px 16px rgba(0,0,0,.55)}
 @keyframes pop{from{opacity:0;transform:translateY(30px) scale(.8)}}
 .ibottom{position:relative;z-index:3;width:100%;max-width:520px;padding:18px 24px max(26px,env(safe-area-inset-bottom))}
@@ -503,11 +509,14 @@ body.big{zoom:1.12}
 .setrow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px dashed #e7e2d9}
 .setrow small{display:block;color:#6f6a63;font-size:12.5px}
 .sw{min-height:34px;min-width:64px;padding:4px 10px;font-size:14px;background:#cdbb98;color:#2e2a27}.sw.on{background:var(--sage);color:#fff}
+.mimg{display:flex;justify-content:center;margin:4px 0 8px}.mimg img{width:min(48vw,210px);aspect-ratio:1;object-fit:contain;filter:drop-shadow(0 8px 10px rgba(60,35,10,.35));animation:pop .9s cubic-bezier(.2,1.4,.4,1) both}
+.mq{display:flex;flex-direction:column;gap:8px}.mq button{min-height:48px;font-weight:800;text-align:left;padding:10px 14px}.mq button.good{background:#dcefd2;border-color:#5f9a4a;color:#2d5a1e}.mq button.bad{background:#f6d9d2;border-color:#b5533e;color:#7a2a18}.mq button:disabled{opacity:1}.mq button:disabled:not(.good):not(.bad){background:#efe7da;color:#8a7d6a;border-color:#d8ccb8;box-shadow:none}
+.cgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.cgrid button{background:#fbf5e9;color:#5a4630;border:1px solid #e3d5bd;box-shadow:0 2px 0 #e3d5bd;display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px;min-height:0;font-size:11.5px;font-weight:700;line-height:1.2}.cgrid img{width:100%;aspect-ratio:1;object-fit:contain}.cgrid .lockd b{display:flex;align-items:center;justify-content:center;width:100%;aspect-ratio:1;font:900 34px Fraunces,Georgia,serif;color:#b9a888;background:rgba(120,90,50,.08);border-radius:10px}.cgrid .lockd{opacity:.75;background:#f4ede0}
 .gift{font-size:64px;text-align:center;animation:pop .9s cubic-bezier(.2,1.4,.4,1) both}
 .streak{display:flex;gap:6px;justify-content:center;margin:8px 0}.streak span{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#ebe6dc;font-size:13px;font-weight:800}.streak span.on{background:var(--gold)}
 </style>
 
-<script src="assets1.js?v=0.34"></script><script src="assets2.js?v=0.34"></script><script src="assets3.js?v=0.34"></script><script src="assets4.js?v=0.34"></script><script src="assets5.js?v=0.34"></script><script src="assets6.js?v=0.34"></script><script src="assets7.js?v=0.35"></script>
+<script src="assets1.js?v=0.34"></script><script src="assets2.js?v=0.34"></script><script src="assets3.js?v=0.34"></script><script src="assets4.js?v=0.34"></script><script src="assets5.js?v=0.34"></script><script src="assets6.js?v=0.34"></script><script src="assets7.js?v=0.35"></script><script src="assets8.js?v=1"></script>
 <script>
 {
 const ASSETS=window.__A;
@@ -525,8 +534,11 @@ const LOADED={};
 function loadImg(src){return new Promise((ok,ko)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=ko;i.src=src})}
 
 function introDress(){const sh=$('introShelf');if(sh.childElementCount)return;
- const L=[['lampe',15,25,1,0],['poupee',31,25,1,.12],['moulin',50,33,1,.24],['tsf',70,28,1,.36],['cheval',86,23,1,.48]];
- L.forEach(([k,x,w,sc,d])=>{const im=new Image();im.src=ASSETS[k];im.alt='';im.style.left=x+'%';im.style.width=w+'%';im.style.marginLeft=(-w/2)+'%';im.style.transform='translateX(0)';im.style.animationDelay=d+'s';sh.appendChild(im)});
+ const L=[['my_stereo',14,27,0],['my_peselettre',38,24,.15],['my_chaufferette',62,25,.3],['my_bouillotte',86,25,.45]].filter(x=>ASSETS[x[0]]);
+ const Q=['Pour regarder quoi ?','Que pesait-on dessus ?','Une boîte… pour quoi faire ?','Que mettait-on dedans ?'];
+ L.forEach(([k,x,w,d],i)=>{const b=document.createElement('button');b.className='iq';b.setAttribute('aria-label','Objet mystère : à quoi servait-il ?');b.style.left=x+'%';b.style.width=w+'%';b.style.marginLeft=(-w/2)+'%';b.style.animationDelay=d+'s';
+  b.innerHTML=`<img src="${ASSETS[k]}" alt=""><span class="qm">?</span>`;
+  b.onclick=e=>{e.stopPropagation();document.querySelectorAll('.iqb').forEach(x=>x.remove());const t=document.createElement('div');t.className='iqb';t.innerHTML=`<b>${Q[i]||'À quoi servait-il ?'}</b><br>Vous le découvrirez en chinant…`;b.appendChild(t);setTimeout(()=>t.remove(),2600);try{click()}catch(_){}};sh.appendChild(b)});
  const m=$('motes');for(let i=0;i<22;i++){const e=document.createElement('i');e.style.left=(Math.random()*100)+'%';e.style.top=(35+Math.random()*55)+'%';e.style.setProperty('--dx',(Math.random()*60-30)+'px');e.style.animationDuration=(6+Math.random()*8)+'s';e.style.animationDelay=(-Math.random()*10)+'s';m.appendChild(e)}}
 async function preload(){const K=Object.keys(ASSETS);let n=0;await Promise.all(K.map(async k=>{LOADED[k]=await loadImg(ASSETS[k]);n++;const p=$('lprog');if(p)p.style.width=Math.round(n/K.length*100)+'%'}));if(window.__afterPreload){try{await window.__afterPreload()}catch(e){}}const l=$('loader');if(l){l.classList.add('out');setTimeout(()=>l.remove(),600)}}
 function plate(g,cx,cy,w,h,l1,l2,oval){g.save();g.shadowColor='rgba(40,20,5,.45)';g.shadowBlur=4;g.shadowOffsetY=2;
@@ -4978,7 +4990,7 @@ const QTRES={
   leg:'Quand le célèbre collier de Marie-Antoinette fut démonté par des voleurs, un de ses diamants aurait été caché dans un village du Nord, au fond d’une cave, en attendant que l’affaire se calme…',
   vrai:'L’affaire du collier de la reine a bien eu lieu, en 1785. Des escrocs menés par la comtesse de La Motte se sont fait remettre un collier de diamants hors de prix, en faisant croire au cardinal de Rohan que la reine voulait l’acheter en secret. Le collier a été démonté et ses diamants vendus, surtout à Londres. Le scandale a beaucoup abîmé l’image de Marie-Antoinette.',
   offre:'Un grand joaillier parisien propose aussitôt de la racheter.'},
- gare:{amt:14700,ic:'💼',n:'La mallette de l’Orient-Express',lieu:'Oubliée dans la consigne de la gare',
+ gare:{amt:14700,ic:'💼',n:'La mallette de la princesse voyageuse',lieu:'Oubliée dans la consigne de la gare',
   leg:'On raconte qu’une princesse, en route pour Constantinople, aurait oublié sa mallette de bijoux lors d’un arrêt imprévu… et que personne ne serait jamais venu la réclamer.',
   vrai:'L’Orient-Express a bien existé : ce train de luxe est parti de Paris pour la première fois en octobre 1883, direction Constantinople (aujourd’hui Istanbul). Il est devenu le symbole des grands voyages, et Agatha Christie en a fait le décor d’un célèbre roman policier en 1934.',
   offre:'Une maison de ventes aux enchères vous en offre un prix fou.'},
@@ -6294,18 +6306,19 @@ function moiDlg(){const nT=(()=>{try{return nTres()}catch(e){return 0}})()+(S.tr
   <input id="mPseudo" maxlength="20" placeholder="Votre prénom ou pseudo" value="${(S.pseudo||'').replace(/[<>&"]/g,'')}">
   <div class="mstat"><div><b>${nfmt(S.nres||0)}</b>objets restaurés</div><div><b>${Object.keys(S.album||{}).length} / ${albCap()}</b>objets dans l’album</div>
    <div><b>${(S.owned||[]).length} / 12</b>lieux de Saint-Chinon</div><div><b>${(S.vl&&S.vl.done)||0} / ${vCap()}</b>villes sauvées</div>
-   <div><b>${nT}</b>trésors légendaires</div><div><b>${S.tkDays||1}</b>jour${(S.tkDays||1)>1?'s':''} de jeu</div></div>
+   <div><b>${nT}</b>trésors légendaires</div><div><b>${S.tkDays||1}</b>jour${(S.tkDays||1)>1?'s':''} de jeu</div><div><b>${Object.keys(S.myst||{}).length} / 12</b>objets mystère</div></div><button class="ghost" id="mCur" style="width:100%;margin-top:8px">🔍 Mon cabinet des curiosités</button>
   <h3 style="margin-top:14px">⭐ Votre avis nous aide</h3><p style="margin:2px 0">Le jeu est tout neuf : dites-nous ce que vous en pensez, on lit tout !</p>
   <div class="stars">${[1,2,3,4,5].map(n=>`<button data-n="${n}">⭐</button>`).join('')}</div>
   <p style="margin:8px 0 2px"><b>Ce que vous aimez</b></p><div class="chips" id="cLike">${LIKE.map(x=>`<button>${x}</button>`).join('')}</div>
   <p style="margin:2px 0"><b>Ce qui vous manque</b></p><div class="chips" id="cMiss">${MISS.map(x=>`<button>${x}</button>`).join('')}</div>
-  <textarea id="avTxt" rows="3" maxlength="240" placeholder="Une idée, un souci, un mot gentil ? (facultatif)"></textarea>
-  <p class="tiny" id="avMsg" style="color:#6f6a63;margin-top:6px">Votre avis est envoyé de façon anonyme.</p></div>
+  <textarea id="avTxt" rows="3" maxlength="240" placeholder="Une idée, un souci, un mot gentil ? (facultatif, sans nom ni coordonnées)"></textarea>
+  <p class="tiny" id="avMsg" style="color:#6f6a63;margin-top:6px">Votre avis est envoyé de façon anonyme : n’y écrivez pas d’informations personnelles (nom, adresse, téléphone…).</p></div>
   <div class="btns"><button class="gold" id="avSend">Envoyer mon avis</button>${window.Capacitor?`<button class="ghost" id="avPlay">Noter le jeu sur Google Play</button>`:''}<button class="ghost" id="mOk">Fermer</button></div>`);
   let note=0;const st=document.querySelectorAll('.stars button');st.forEach(b=>b.onclick=()=>{click();note=+b.dataset.n;st.forEach(x=>x.classList.toggle('on',+x.dataset.n<=note))});
   document.querySelectorAll('.chips button').forEach(b=>b.onclick=()=>{click();b.classList.toggle('on')});
   $('mPseudo').onchange=()=>{S.pseudo=$('mPseudo').value.trim().slice(0,20);save()};
   $('mOk').onclick=()=>{S.pseudo=$('mPseudo').value.trim().slice(0,20);save();closeLetter()};
+  $('mCur').onclick=()=>{S.pseudo=$('mPseudo').value.trim().slice(0,20);save();click();curioDlg()};
   if($('avPlay'))$('avPlay').onclick=()=>{window.open('https://play.google.com/store/apps/details?id=com.toboa.mabrocante','_blank')};
   $('avSend').onclick=()=>{const likes=[...document.querySelectorAll('#cLike .on')].map(b=>b.textContent),miss=[...document.querySelectorAll('#cMiss .on')].map(b=>b.textContent),txt=$('avTxt').value.trim();
     if(!note&&!likes.length&&!miss.length&&!txt){$('avMsg').style.color='#9b2f1e';$('avMsg').textContent='Touchez au moins une étoile ou une case.';return}
@@ -6518,7 +6531,7 @@ const NOEL=[
   steps:[{type:'dust'},{type:'glue',rect:[250,240,140,140]},{type:'color',zone:'all'}],
   fact:"Les santons de Provence, petites figurines de crèche en argile peinte, se sont répandus après la Révolution. À Marseille, une foire aux santons a lieu chaque année depuis 1803.",
   buyer:"Mme Rose : « Il manquait justement un berger à ma crèche ! »",
-  card:{marque:'Atelier Carbonel-Roux',modele:'Le berger à l’agneau',annee:'1931',lieu:'Aubagne (Provence)',matieres:'Argile cuite peinte à la main',taille:'15 cm',etat:'Peinture écaillée, bâton recollé',detail:'Sous le socle, une signature à l’encre et le prix d’origine : « 2 F 50 ».'}}];
+  card:{marque:'Atelier Bastide-Arnaud',modele:'Le berger à l’agneau',annee:'1931',lieu:'Aubagne (Provence)',matieres:'Argile cuite peinte à la main',taille:'15 cm',etat:'Peinture écaillée, bâton recollé',detail:'Sous le socle, une signature à l’encre et le prix d’origine : « 2 F 50 ».'}}];
 NOEL.forEach(o=>{o.draw=drawImgObj(o.id);o.noel=true;OBJECTS.push(o);COLL[o.id]='noel'});
 COLLS.push(['noel','🎄 Noël d’autrefois']);
 function noelPool(){const L=NOEL.map(n=>OBJECTS.find(o=>o.id===n.id)),U=L.filter(o=>!S.album[o.id]);return U.length?U:L}
@@ -6715,7 +6728,56 @@ const _te=toEtal;toEtal=function(){_te();try{dmRender()}catch(e){}try{noelEtal()
  const fix=n=>{const t=n.textContent;if(!/\d{4}/.test(t))return;const u=t.replace(RX,(m,a,d)=>a+nfmt(+d));if(u!==t)n.textContent=u};
  const walk=r=>{if(r.nodeType===3){fix(r);return}if(r.nodeType!==1||/^(SCRIPT|STYLE|TEXTAREA|INPUT)$/.test(r.tagName))return;const w=document.createTreeWalker(r,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode())fix(n)};
  new MutationObserver(ms=>{for(const m of ms){if(m.type==='characterData')fix(m.target);else m.addedNodes.forEach(walk)}}).observe(document.body,{childList:true,subtree:true,characterData:true});walk(document.body)}
-const APPV='2026-12-16m';
+/* ---------- 6. Objets mystère : « À quoi servait-il ? » ---------- */
+const MYST=[
+ {id:'my_tirebouton',n:'Le tire-bouton',ep:'vers 1890',q:['Boutonner les bottines et les gants','Crocheter les serrures','Démêler la laine à tricoter'],
+  f:'Les bottines et les gants des années 1880-1910 se fermaient avec des dizaines de minuscules boutons. On passait le crochet dans la boutonnière, on attrapait le bouton et on le tirait à travers : bien plus rapide qu’avec les doigts !'},
+ {id:'my_mouchettes',n:'Les mouchettes',ep:'XVIIIe siècle',q:['Couper la mèche brûlée des chandelles','Tailler les plumes pour écrire','Couper les cigares'],
+  f:'Une chandelle de suif fumait quand sa mèche carbonisée devenait trop longue. On la « mouchait » avec ces ciseaux : la petite boîte fixée sur la lame recueillait le bout de mèche encore chaud.'},
+ {id:'my_bassinoire',n:'La bassinoire',ep:'XIXe siècle',q:['Réchauffer les draps du lit','Griller les châtaignes','Frire les beignets'],
+  f:'On la remplissait de braises tirées de la cheminée, on fermait le couvercle et on la promenait entre les draps glacés avant de se coucher. Ne pas confondre avec la poêle à châtaignes, ouverte et percée de trous au fond !'},
+ {id:'my_oeuf',n:'L’œuf à repriser',ep:'début XXe siècle',q:['Repriser les chaussettes trouées','Lisser le cuir des chaussures','Écraser l’ail en cuisine'],
+  f:'Glissé dans la chaussette, l’œuf en bois tendait le tricot sous le trou. On pouvait alors tisser des fils croisés pour le refermer : une soirée de reprise faisait durer les chaussettes des années.'},
+ {id:'my_sucre',n:'La pince à sucre',ep:'XIXe siècle',q:['Casser le pain de sucre en morceaux','Tailler les haies du jardin','Arracher les clous'],
+  f:'Le sucre se vendait en gros « pains » coniques, durs comme de la pierre. À la maison, on en cassait des morceaux avec cette pince coupante avant de les servir avec le café.'},
+ {id:'my_friser',n:'Le fer à friser',ep:'XIXe siècle',q:['Friser les cheveux','Casser les noix','Plisser les rubans de chapeau'],
+  f:'Avant l’électricité, on le chauffait dans les braises ou sur une petite lampe, on testait la chaleur sur un papier, puis on enroulait les mèches autour pour faire boucles et anglaises.'},
+ {id:'my_stereo',n:'Le stéréoscope',ep:'vers 1900',q:['Voir des photographies en relief','Regarder les pièces de théâtre','Réparer les montres'],
+  f:'Les cartes portaient deux photos presque identiques, prises de deux points de vue un peu écartés, comme nos deux yeux. Dans les lentilles, le cerveau les fusionne : l’image apparaît en relief !'},
+ {id:'my_peselettre',n:'Le pèse-lettre',ep:'début XXe siècle',q:['Peser le courrier pour l’affranchir','Peser les bijoux en or','Mesurer la pression de l’air'],
+  f:'Le prix du timbre dépendait du poids de la lettre. On posait l’enveloppe sur le plateau et l’aiguille indiquait les grammes : plus besoin d’aller à la poste pour savoir quel timbre coller.'},
+ {id:'my_tirebottes',n:'Le tire-bottes',ep:'XIXe siècle',q:['Enlever ses bottes sans les mains','Caler la porte ouverte','Racler la boue des semelles'],
+  f:'On posait un pied sur l’arrière de l’objet et on coinçait le talon de l’autre botte dans l’encoche en V : il suffisait de tirer la jambe pour se déchausser, sans se baisser.'},
+ {id:'my_bouillotte',n:'La bouillotte en grès',ep:'début XXe siècle',q:['Réchauffer le lit avec de l’eau chaude','Conserver l’huile de noix','Emporter du vin aux champs'],
+  f:'Remplie d’eau bouillante et bien bouchée, on la glissait au fond du lit, souvent enveloppée d’un linge. Le grès garde la chaleur pendant des heures : de quoi avoir les pieds au chaud toute la nuit.'},
+ {id:'my_tastevin',n:'Le tastevin',ep:'XIXe siècle',q:['Goûter et observer le vin à la cave','Servir la sauce à table','Ranger les bagues la nuit'],
+  f:'Le vigneron y versait un peu de vin pour le goûter. Les bosses du fond reflètent la lumière de la bougie : dans une cave sombre, on voyait ainsi la couleur et la limpidité du vin.'},
+ {id:'my_chaufferette',n:'La chaufferette',ep:'XIXe siècle',q:['Se chauffer les pieds','Garder le pain au chaud','Fumer le jambon'],
+  f:'On remplissait le petit pot en terre de braises et on posait les pieds sur la boîte en bois percée. Les marchandes des marchés et les fidèles à l’église ne s’en séparaient pas en hiver.'}];
+function mystLeft(){S.myst=S.myst||{};return MYST.filter(m=>!S.myst[m.id]&&ASSETS[m.id])}
+function mystDlg(m){S.myst=S.myst||{};const ord=[0,1,2].sort(()=>Math.random()-.5);let done=0;
+  letterBox(`<div class="head"><span>🔍 Objet mystère</span><span>${Object.keys(S.myst||{}).length} / ${MYST.length}</span></div>
+  <h3 style="text-align:center">Un drôle d’objet était au fond du carton…</h3><div class="mimg"><img src="${ASSETS[m.id]}" alt="Objet mystère"></div>
+  <div class="body"><p style="text-align:center;margin:0 0 8px"><b>À votre avis, à quoi servait-il ?</b></p><div class="mq">${ord.map(i=>`<button data-i="${i}">${m.q[i]}</button>`).join('')}</div><div id="mRes"></div></div>`);
+  document.querySelectorAll('.mq button').forEach(b=>b.onclick=()=>{if(done)return;done=1;const ok=b.dataset.i==='0',g=ok?80:25;
+    document.querySelectorAll('.mq button').forEach(x=>{x.disabled=true;if(x.dataset.i==='0')x.classList.add('good');else if(x===b)x.classList.add('bad')});
+    S.myst[m.id]=ok?2:1;S.coins+=g;save();updateTop();ok?(chime(),confetti()):click();try{dmTick('myst',1)}catch(e){}
+    $('mRes').innerHTML=`<h3 style="text-align:center;margin:10px 0 4px">${ok?'Bravo, c’est exactement ça !':'Presque ! C’était pour '+m.q[0].charAt(0).toLowerCase()+m.q[0].slice(1)+'.'}</h3>
+     <p><b>${m.n}</b> <i>(${m.ep})</i> — ${m.f}</p><p style="text-align:center"><b>+${g} 🪙</b> · il rejoint votre cabinet des curiosités.</p>
+     <div class="btns"><button class="gold" id="mOk">Fascinant !</button></div>`;
+    $('mOk').onclick=()=>{click();closeLetter()};$('letter').scrollTop=9999})}
+function curioDlg(){S.myst=S.myst||{};const n=Object.keys(S.myst).length;
+  letterBox(`<div class="head"><span>🔍 Cabinet des curiosités</span><span>${n} / ${MYST.length}</span></div><h3>À quoi servaient-ils ?</h3>
+  <div class="body"><p style="margin:0 0 8px">Ces drôles d’objets se cachent au fond des cartons. Trouvez-les tous en chinant !</p>
+  <div class="cgrid">${MYST.map(m=>S.myst[m.id]?`<button data-c="${m.id}"><img src="${ASSETS[m.id]}" alt=""><span>${m.n}</span></button>`:`<button class="lockd" disabled><b>?</b><span>Encore caché</span></button>`).join('')}</div><div id="cInfo"></div></div>
+  <div class="btns"><button class="gold" id="cOk">Fermer</button></div>`);
+  document.querySelectorAll('.cgrid [data-c]').forEach(b=>b.onclick=()=>{click();const m=MYST.find(x=>x.id===b.dataset.c);$('cInfo').innerHTML=`<p><b>${m.n}</b> <i>(${m.ep})</i> — servait à ${m.q[0].charAt(0).toLowerCase()+m.q[0].slice(1)}. ${m.f}</p>`;$('cInfo').scrollIntoView({block:'nearest'})});
+  $('cOk').onclick=()=>{click();closeLetter()}}
+window.curioDlg=curioDlg;window.__M={MYST,mystDlg,mystLeft};
+{const _f2=finish;finish=function(){_f2();if(!R||R.sur||(S.nres||0)<3)return;const L=mystLeft();if(!L.length||Math.random()>.18)return;const m=L[Math.floor(Math.random()*L.length)];
+  setTimeout(()=>{if(!R||$('reveal').classList.contains('hide')||!$('story').classList.contains('hide'))return;mystDlg(m)},1900)}}
+
+const APPV='2026-12-21a';
 /* mise à jour automatique de la version web : si une version plus récente est en ligne, on recharge */
 (function(){if(window.Capacitor||!/^https?:/.test(location.protocol))return;try{fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/const APPV='([^']+)'/);if(m&&m[1]!==APPV){let k;try{k=sessionStorage.getItem('mbv')}catch(e){}if(k===m[1])return;try{sessionStorage.setItem('mbv',m[1])}catch(e){}try{save()}catch(e){}location.replace(location.pathname+'?v='+m[1])}}).catch(()=>{})}catch(e){}})();
 window.__V={as:(...a)=>afterSale(...a),dp:(...a)=>drawPick(...a),dcand:(...a)=>drawCandidates(...a),no:()=>newOrder(),rl:()=>renderLedger(),dc:()=>dailyCheck(),loadColl,packS,unpackS,track,needColls,get S(){return S},VILLES,tSt,vAdvance,curTown,home:()=>chinerHome(),travel:()=>travelDlg(),cab:()=>cabinetDlg(),G:VGAMES,etal:()=>toEtal()};
