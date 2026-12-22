@@ -516,7 +516,7 @@ body.big{zoom:1.12}
 .streak{display:flex;gap:6px;justify-content:center;margin:8px 0}.streak span{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#ebe6dc;font-size:13px;font-weight:800}.streak span.on{background:var(--gold)}
 </style>
 
-<script src="assets1.js?v=0.34"></script><script src="assets2.js?v=0.34"></script><script src="assets3.js?v=0.34"></script><script src="assets4.js?v=0.34"></script><script src="assets5.js?v=0.34"></script><script src="assets6.js?v=0.34"></script><script src="assets7.js?v=0.35"></script><script src="assets8.js?v=1"></script><script src="assets9.js?v=1"></script>
+<script src="assets1.js?v=0.34"></script><script src="assets2.js?v=0.34"></script><script src="assets3.js?v=0.34"></script><script src="assets4.js?v=0.34"></script><script src="assets5.js?v=0.34"></script><script src="assets6.js?v=0.34"></script><script src="assets7.js?v=0.35"></script><script src="assets8.js?v=1"></script><script src="assets9.js?v=1"></script><script src="assets10.js?v=1"></script>
 <script>
 {
 const ASSETS=window.__A;
@@ -6770,7 +6770,19 @@ const MYST=[
  {id:'my_faceamain',n:'Le face-à-main',ep:'Belle Époque',q:['Lire de près en tenant les verres à la main','Admirer les pierres précieuses','Se protéger du soleil'],
   f:'Ces lunettes sans branches se tenaient par le manche devant les yeux, le temps de lire un menu ou un programme. Les élégantes les portaient au bout d’une chaîne.'},
  {id:'my_verriere',n:'La verrière',ep:'XVIIIe siècle',q:['Rafraîchir les verres à pied dans l’eau glacée','Laver les légumes','Présenter les fruits'],
-  f:'Remplie d’eau glacée, elle accueillait les verres à pied tête en bas, leur pied calé dans les échancrures du bord : ils étaient bien frais pour servir le vin.'}];
+  f:'Remplie d’eau glacée, elle accueillait les verres à pied tête en bas, leur pied calé dans les échancrures du bord : ils étaient bien frais pour servir le vin.'},
+ {id:'my_baratte',n:'La baratte à beurre',ep:'XIXe siècle',q:['Transformer la crème en beurre','Fouler le raisin','Laver le linge'],
+  f:'On versait la crème dans le tonneau, puis on montait et descendait le bâton sans s’arrêter. Au bout d’une demi-heure ou plus, les grains de beurre se séparaient du petit-lait. Les bras s’en souvenaient !'},
+ {id:'my_egrugeoir',n:'L’égrugeoir',ep:'XIXe siècle',q:['Écraser le gros sel en sel fin','Battre les œufs en neige','Broyer les couleurs du peintre'],
+  f:'Le sel s’achetait en gros grains, moins cher que le sel fin. On en écrasait un peu à la fois dans ce petit mortier de bois : le bois ne rouille pas au contact du sel, contrairement au fer.'},
+ {id:'my_mouches',n:'La boîte à mouches',ep:'XVIIIe siècle',q:['Ranger de faux grains de beauté','Garder les mouches de pêche','Conserver des boutons de deuil'],
+  f:'Les « mouches » étaient de petits morceaux de taffetas noir que l’on collait sur le visage pour faire ressortir la blancheur de la peau. Le miroir du couvercle permettait d’en remettre une en plein bal !'},
+ {id:'my_portemontre',n:'Le porte-montre',ep:'XIXe siècle',q:['Poser sa montre pour en faire une pendulette','Exposer une médaille militaire','Suspendre une clochette de table'],
+  f:'Le soir, on sortait sa montre du gousset et on l’accrochait à ce petit support, sur la table de nuit ou la cheminée : elle devenait une pendulette, à l’abri des chocs.'},
+ {id:'my_sceau',n:'Le sceau à cacheter',ep:'XIXe siècle',q:['Fermer les lettres à la cire','Décorer le beurre','Marquer le cuir des selles'],
+  f:'On faisait couler un peu de cire chaude sur le pli de la lettre, puis on y pressait le sceau gravé d’initiales ou d’armoiries. Un cachet brisé, et l’on savait que la lettre avait été ouverte !'},
+ {id:'my_barbe',n:'Le plat à barbe',ep:'XVIIIe siècle',q:['Se faire raser sans se mouiller','Servir le poisson','Laver les pieds des bébés'],
+  f:'L’échancrure se calait contre le cou du client : l’eau savonneuse retombait dans le plat et non sur ses habits. C’est aussi l’enseigne des barbiers, et Don Quichotte en a pris un pour un casque !'}];
 function mystLeft(){S.myst=S.myst||{};return MYST.filter(m=>!S.myst[m.id]&&ASSETS[m.id])}
 function mystDlg(m){S.myst=S.myst||{};const ord=[0,1,2].sort(()=>Math.random()-.5);let done=0;
   letterBox(`<div class="head"><span>🔍 Objet mystère</span><span>${Object.keys(S.myst||{}).length} / ${MYST.length}</span></div>
@@ -6779,7 +6791,7 @@ function mystDlg(m){S.myst=S.myst||{};const ord=[0,1,2].sort(()=>Math.random()-.
   document.querySelectorAll('.mq button').forEach(b=>b.onclick=()=>{if(done)return;done=1;const ok=b.dataset.i==='0',g=ok?80:25;
     document.querySelectorAll('.mq button').forEach(x=>{x.disabled=true;if(x.dataset.i==='0')x.classList.add('good');else if(x===b)x.classList.add('bad')});
     S.myst[m.id]=ok?2:1;S.coins+=g;save();updateTop();ok?(chime(),confetti()):click();try{dmTick('myst',1)}catch(e){}
-    $('mRes').innerHTML=`<h3 style="text-align:center;margin:10px 0 4px">${ok?'Bravo, c’est exactement ça !':'Presque ! C’était pour '+m.q[0].charAt(0).toLowerCase()+m.q[0].slice(1)+'.'}</h3>
+    $('mRes').innerHTML=`<h3 style="text-align:center;margin:10px 0 4px">${ok?'Bravo, c’est exactement ça\u00a0!':'Presque ! C’était pour '+m.q[0].charAt(0).toLowerCase()+m.q[0].slice(1)+'.'}</h3>
      <p><b>${m.n}</b> <i>(${m.ep})</i> — ${m.f}</p><p style="text-align:center"><b>+${g} 🪙</b> · il rejoint votre cabinet des curiosités.</p>
      <div class="btns"><button class="gold" id="mOk">Fascinant !</button></div>`;
     $('mOk').onclick=()=>{click();closeLetter()};$('letter').scrollTop=9999})}
@@ -6794,7 +6806,7 @@ window.curioDlg=curioDlg;window.__M={MYST,mystDlg,mystLeft};
 {const _f2=finish;finish=function(){_f2();if(!R||R.sur||(S.nres||0)<3)return;const L=mystLeft();if(!L.length||Math.random()>.2)return;const m=L[Math.floor(Math.random()*L.length)];
   setTimeout(()=>{if(!R||$('reveal').classList.contains('hide')||!$('story').classList.contains('hide'))return;mystDlg(m)},1900)}}
 
-const APPV='2026-12-21b';
+const APPV='2026-12-22a';
 /* mise à jour automatique de la version web : si une version plus récente est en ligne, on recharge */
 (function(){if(window.Capacitor||!/^https?:/.test(location.protocol))return;try{fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/const APPV='([^']+)'/);if(m&&m[1]!==APPV){let k;try{k=sessionStorage.getItem('mbv')}catch(e){}if(k===m[1])return;try{sessionStorage.setItem('mbv',m[1])}catch(e){}try{save()}catch(e){}location.replace(location.pathname+'?v='+m[1])}}).catch(()=>{})}catch(e){}})();
 window.__V={as:(...a)=>afterSale(...a),dp:(...a)=>drawPick(...a),dcand:(...a)=>drawCandidates(...a),no:()=>newOrder(),rl:()=>renderLedger(),dc:()=>dailyCheck(),loadColl,packS,unpackS,track,needColls,get S(){return S},VILLES,tSt,vAdvance,curTown,home:()=>chinerHome(),travel:()=>travelDlg(),cab:()=>cabinetDlg(),G:VGAMES,etal:()=>toEtal()};
