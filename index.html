@@ -6596,7 +6596,7 @@ const VAUTRIN={id:'vautrin',ic:'🕴️',n:'M. Vautrin',r:'l’agent immobilier'
 function clLevel(id){return S.cl[id]||0}
 function clientsFor(obj){const k=COLL[obj.id];let L=CLIENTS.slice();
   L.sort((a,b)=>(b.likes.includes(k)?1:0)-(a.likes.includes(k)?1:0)+rnd2(-.6,.6));
-  if(Math.random()<.12)L.splice(1,0,VAUTRIN);if(noelOn()&&(COLL[obj.id]==='noel'?Math.random()<.6:Math.random()<.2))L.unshift(PERE_NOEL);return L}
+  if(Math.random()<.12)L.splice(1,0,VAUTRIN);if(noelOn()&&!nyOn()&&(COLL[obj.id]==='noel'?Math.random()<.6:Math.random()<.2))L.unshift(PERE_NOEL);return L}
 function offerOf(c,val){const k=COLL[R.obj.id];let f=rnd2(.78,.98)-(c.low||0)+(c.bonus||0);
   if(c.likes.includes(k))f+=.14;if(c.fin&&c.fin===R.fin)f+=.14;if(c.col&&R.sur&&R.sur.k==='rare')f+=.25;
   f+=Math.min(.15,clLevel(c.id)*.03);return Math.max(5,Math.round(val*f))}
@@ -6806,7 +6806,155 @@ window.curioDlg=curioDlg;window.__M={MYST,mystDlg,mystLeft};
 {const _f2=finish;finish=function(){_f2();if(!R||R.sur||(S.nres||0)<3)return;const L=mystLeft();if(!L.length||Math.random()>.2)return;const m=L[Math.floor(Math.random()*L.length)];
   setTimeout(()=>{if(!R||$('reveal').classList.contains('hide')||!$('story').classList.contains('hide'))return;mystDlg(m)},1900)}}
 
-const APPV='2026-12-22a';
+/* ---------- L’arrière-boutique : fusion d’objets (v1.3) ---------- */
+(function(){
+const NEED_RES=3,N=30,GAIN=6,AD=8,TR=60,VAL=[1,2,5,12,30],PAY=[0,4,10,24],UP=[150,400],OPEN={h:0,j:0,t:3,l:7};
+const FAM={h:['Horlogerie',['reveil','montre','metronome','coucou','pendule'],['Réveil','Montre','Métronome','Coucou','Pendule']],
+ j:['Jouets',['toupie','bilboquet','ours','train','cheval'],['Toupie','Bilboquet','Ours','Train','Cheval à bascule']],
+ t:['Belle table',['bolquimper','assiettemoustiers','pichet','huilier','theiere'],['Bol','Assiette','Pichet','Huilier','Théière']],
+ l:['Lumières',['bougeoir','lanternetempete','lampe','candelabre','lampeartnouveau'],['Bougeoir','Lampe tempête','Lampe à pétrole','Candélabre','Lampe Art nouveau']]};
+const KS=Object.keys(FAM),CLI=['Mme Rose','Jules','M. Gaston','Lucie','Dr Morel','Gaby'];
+const R0=Math.random,rn=n=>R0()*n|0,calm=matchMedia('(prefers-reduced-motion:reduce)').matches,E=()=>S.et;
+const nm=id=>FAM[id[0]][2][id[1]-1],pic=id=>{const f=FAM[id[0]];return`<img src="${img(f[1][id[1]-1])}" alt="" draggable="false">`};
+const pl=(n,w)=>`${nfmt(n)} ${w}${n>1?'s':''}`;
+function fresh(){const b=Array(N).fill(0),l=Array(N).fill(1);for(let i=10;i<20;i++)l[i]=0;
+ for(let i=0;i<N;i++)if(l[i])b[i]=(i<5||i>24?'hjt'[rn(3)]:'hj'[rn(2)])+(R0()<.35?2:1);
+ b[11]=b[13]='h1';b[16]=b[18]='j1';
+ return{v:1,b,l,stock:20,done:0,mg:0,lvl:0,vit:[],seen:['h1','j1'],o:[{id:'h2',c:0},{id:'j2',c:1},{id:'j3',c:2}]}}
+function valid(e){try{return e&&e.v===1&&e.b.length===N&&e.l.length===N&&e.o.length===3&&e.b.every(x=>!x||/^[hjtl][1-5]$/.test(x))&&e.o.every(o=>/^[hjtl][2-4]$/.test(o.id))}catch(_){return false}}
+function ensure(){if(!valid(S.et)){S.et=fresh();save()}}
+const open=()=>!!S.notaire&&(S.nres||0)>=NEED_RES;
+const fams=()=>KS.filter(k=>E().done>=OPEN[k]);
+/* famille en cours : la malle la favorise et les clients ne la réclament pas, pour que la pièce maîtresse arrive à coup sûr */
+const focus=()=>fams().find(k=>!E().vit.includes(k));
+const pickD=()=>{const f=fams(),k=focus();return k&&R0()<.3?k:f[rn(f.length)]},pickO=()=>{const k=focus(),f=fams().filter(x=>x!==k);return f[rn(f.length)]};
+function order(){const e=E(),cs=[0,1,2,3,4,5].filter(c=>!e.o.some(o=>o.c===c)),c=cs[rn(cs.length)];for(let t=0;t<40;t++){const id=pickO()+(e.vit.length&&R0()<.15?4:R0()<.55?2:3);if(!e.o.some(o=>o.id===id))return{id,c}}return{id:'j3',c}}
+/* --- écran --- */
+const st=document.createElement('style');st.textContent=`
+#remise{position:relative}#remise .rmbg{position:absolute;left:-16px;right:-16px;top:-16px;height:190px;background:center 70%/cover;z-index:0}#remise .rmbg::after{content:"";position:absolute;inset:0;background:linear-gradient(#12352ed0,#12352e59 55%,#f5f3ee)}
+#remise>*{position:relative}.rmtop{display:flex;align-items:center;gap:10px;margin-bottom:10px;color:#fff}.rmtop h2{flex:1;font-size:21px;color:#fff;white-space:nowrap}
+.rmtop button{min-height:44px;padding:6px 12px;font-size:15px;background:#12352ed0;border:1px solid #f2b33d99;box-shadow:none}.rmtop button:disabled{opacity:.45}
+#rmO{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:10px}
+#rmO button{display:block;background:linear-gradient(#fff,#fdf6e6);color:var(--ink);border-radius:14px;padding:7px 6px 6px;text-align:center;box-shadow:0 6px 16px #12352e33;min-height:0}
+#rmO b{display:block;font-size:13px;line-height:1.1;color:var(--wood2)}#rmO img{width:52px;height:52px;object-fit:contain;margin:3px auto;display:block}
+#rmO span{display:block;border-radius:10px;padding:5px 2px;font-size:14px;background:#ece6d9;color:#5f5850}
+#rmO .ok{box-shadow:0 0 0 2px var(--gold),0 6px 16px #12352e40}#rmO .ok span{background:var(--gold);color:var(--ink)}
+#rmB{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;padding:10px;border-radius:20px;background:linear-gradient(160deg,#3d8a79,#1f5c50);box-shadow:inset 0 0 0 2px var(--gold),inset 0 0 0 5px #1a4d43,0 5px 0 #143e36,0 14px 26px #12352e40;touch-action:none;user-select:none;-webkit-user-select:none}
+#rmB button{height:var(--ch,56px);min-height:0;border-radius:10px;background:#fbf5e8;box-shadow:inset 0 2px 5px #6b4e2333;padding:3px;touch-action:none;transform:none;-webkit-touch-callout:none}
+#remise img,#rmG img{pointer-events:none;-webkit-user-drag:none}#rmB img{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 3px 2px #5a3c1a40)}
+#rmB .sel{box-shadow:0 0 0 3px var(--gold)}#rmB .same{background:#ffe6a6}#rmB .lift img{opacity:.2}
+#rmB .lock{background:linear-gradient(90deg,#0000 42%,#f3e3bf 42% 58%,#0000 58%),linear-gradient(#e2bf8b 0 48%,#c99f66 48% 51%,#d8b27b 51%);box-shadow:inset 0 0 0 1px #b98d54}
+#rmB .pop img{animation:rmpop .42s cubic-bezier(.2,1.5,.4,1)}@keyframes rmpop{0%{transform:scale(.3)}}#rmB .hint img{animation:rmwig .7s ease-in-out 2}@keyframes rmwig{25%{transform:rotate(-9deg) scale(1.08)}75%{transform:rotate(9deg) scale(1.08)}}
+#rmG{position:fixed;left:0;top:0;z-index:40;width:84px;height:84px;pointer-events:none;display:none;filter:drop-shadow(0 12px 8px #12352e60)}#rmG img,.rmfx img{width:100%;height:100%;object-fit:contain}
+#rmM{min-height:34px;margin:10px 0 2px;display:grid;place-items:center;text-align:center;font-size:15px;line-height:1.3;color:#5f5850}
+.rmdock{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr);gap:8px;position:relative}
+.rmdock button{height:104px;border-radius:18px;background:#fff;color:var(--ink);box-shadow:0 3px 0 #ddd6ca,0 8px 18px #2e2a2714;padding:6px 4px;font-size:15px;line-height:1.15;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:3px}
+.rmdock img{height:50px;width:100%;object-fit:contain}.rmdock small{font-size:13px;font-weight:700;color:#6b645c}#rmD{background:linear-gradient(#ffd77c,var(--gold));box-shadow:0 4px 0 #c98d22}#rmD small{color:var(--ink)}#rmD img{height:56px}#rmV.hot{background:#ffe6a6;box-shadow:0 0 0 3px var(--gold)}
+body.big .rmtop h2{font-size:18px}.rmc #rmO img{width:38px;height:38px}.rmc .rmdock button{height:84px}.rmc .rmdock img,.rmc #rmD img{height:36px}.rmc #rmM{min-height:24px;margin:8px 0 0;font-size:14px}
+#rmU{width:100%;margin-top:12px;background:var(--wood)}#rmU:disabled{background:#e7e2d9;color:#5f5850;box-shadow:none}
+#remise h3{font-size:20px;margin:24px 0 4px}#remise h4{margin:14px 0 6px;font-family:Fraunces,Georgia,serif;font-size:17px}.rmp{margin:0 0 10px;color:#5f5850;font-size:15px}
+#rmT{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:12px 12px 18px;border-radius:18px;background:linear-gradient(#174a40,#2f7a6b);box-shadow:inset 0 0 0 2px var(--gold),inset 0 -12px 0 #8a5a2b}#rmT img{width:100%;aspect-ratio:1;object-fit:contain;display:block}
+.rmno img{filter:brightness(0);opacity:.22}.rmr{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}.rmr div{font-size:13px;line-height:1.1;text-align:center;overflow-wrap:break-word;hyphens:auto}.rmr span{display:block;background:#fff;border-radius:12px;padding:6px;margin-bottom:4px}.rmr img{width:100%;aspect-ratio:1;object-fit:contain;display:block}
+.rmfx{position:fixed;left:0;top:0;z-index:39;pointer-events:none}.rmst{width:14px;height:14px;background:var(--gold);clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
+.rmBtn{width:100%;margin:10px 0;background:linear-gradient(#ffd77c,var(--gold));color:var(--ink);display:flex;align-items:center;gap:10px;text-align:left;padding:8px 14px}.rmBtn img{width:46px;height:46px;object-fit:contain}.rmBtn:disabled{background:#ebe6db;color:#5f5850;box-shadow:none;opacity:1}.rmBtn:disabled img{filter:grayscale(.7);opacity:.75}.rmBtn small{display:block;font-weight:700;font-size:13px}`;document.head.appendChild(st);
+const sec=document.createElement('section');sec.id='remise';sec.className='hide';sec.innerHTML=`<div class="rmbg" id="rmBg"></div><div class="rmtop"><button id="rmX">‹ Retour</button><h2>L’arrière-boutique</h2><button id="rmZ" aria-label="Annuler le dernier geste">↶</button></div>
+<div id="rmO"></div><div id="rmB"></div><p id="rmM" role="status"></p><div class="rmdock"><button id="rmD"></button><button id="rmH"></button><button id="rmV"></button></div><button id="rmU"></button>
+<h3>Les pièces maîtresses</h3><p class="rmp" id="rmP"></p><div id="rmT"></div><h3>Les familles</h3><p class="rmp">Deux objets identiques donnent le suivant.</p><div id="rmA"></div>`;
+$('etal').parentNode.appendChild(sec);$('rmB').innerHTML=Array.from({length:N},(_,i)=>`<button data-i="${i}"></button>`).join('');$('rmO').innerHTML='<button></button>'.repeat(3);
+const gh=document.createElement('div');gh.id='rmG';document.body.appendChild(gh);
+const cells=[...$('rmB').children],tick=[...$('rmO').children];let undo=null,sel=-1,pop=[],msg='',d=null,it=0,busy=false;
+{const _s=show;show=function(id){_s(id==='remise'?'':id);if(id==='remise')document.body.dataset.scr=id;sec.classList.toggle('hide',id!=='remise');if(id!=='remise'){clearTimeout(it);undo=null;sel=-1;stop()}}}
+const zoom=()=>{const w=gh.offsetWidth;return w?gh.getBoundingClientRect().width/w:1};
+const mid=e=>{const r=e.getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2]};
+function fly(cls,a,b,ms,html,z){if(calm)return;const e=document.createElement('div');e.className='rmfx '+cls;e.innerHTML=html||'';if(z)e.style.width=e.style.height=z+'px';document.body.appendChild(e);const k=e.getBoundingClientRect().width/e.offsetWidth||1,h=(z||14)/2,p=(x,y)=>`translate(${x/k-h}px,${y/k-h}px)`;
+ const an=e.animate([{transform:p(a[0],a[1]),opacity:1},{transform:p((a[0]+b[0])/2,Math.min(a[1],b[1])-26),opacity:1,offset:.5},{transform:p(b[0],b[1])+' scale(.4)',opacity:.2}],{duration:ms,easing:'ease-in-out'});an.onfinish=an.oncancel=()=>e.remove()}
+const stars=(el,n)=>{const c=mid(el);for(let i=0;i<n;i++){const a=i/n*6.28,q=34+R0()*34;fly('rmst',c,[c[0]+Math.cos(a)*q,c[1]+Math.sin(a)*q],480+R0()*260)}};
+const put=(e,h)=>{if(e._h!==h){e._h=h;e.innerHTML=h}};
+const have=id=>E().b.some((x,i)=>x===id&&!E().l[i]),want=()=>(E().o.find(o=>!have(o.id))||E().o[0]).id;
+function pay(n){S.coins+=n;updateTop();bump()}
+function draw(){const e=E();
+ cells.forEach((c,i)=>{const id=e.b[i],L=e.l[i];put(c,L||!id?'':pic(id));c.className=(L?'lock ':'')+(i===sel?'sel ':'')+(sel>=0&&i!==sel&&!L&&id&&id===e.b[sel]&&id[1]<5?'same ':'');c.setAttribute('aria-label',L?'Carton fermé':id?nm(id):'Case vide');if(pop.includes(i)){void c.offsetWidth;c.classList.add('pop')}});pop=[];
+ e.o.forEach((o,i)=>{const ok=have(o.id),t=tick[i];t.className=ok?'ok':'';put(t,`<b>${CLI[o.c]}</b>${pic(o.id)}<span>${ok?'Donner ':''}+${PAY[o.id[1]-1]}</span>`);t.setAttribute('aria-label',`${CLI[o.c]} cherche : ${nm(o.id)}, ${PAY[o.id[1]-1]} pièces`)});
+ const w=want();put($('rmD'),`<img src="${img('malle')}" alt="">Ouvrir la malle<small>${e.stock?pl(e.stock,'objet'):'vide'}</small>`);put($('rmH'),`${pic(w[0]+(w[1]-1))}Pièce utile<small>${Ads.lbl()}</small>`);put($('rmV'),`<img src="${img('caisse')}" alt="">Vendre<small>glissez ici</small>`);
+ $('rmZ').disabled=!undo;const u=UP[e.lvl];$('rmU').disabled=!u||S.coins<u;$('rmU').textContent=u?`Améliorer la malle : ${u} 🪙`:'Malle au niveau maximum';
+ put($('rmT'),KS.map(k=>`<div class="${e.vit.includes(k)?'':'rmno'}">${pic(k+5)}</div>`).join(''));$('rmP').textContent=e.vit.length<4?`${e.vit.length} sur 4. Le dernier objet de chaque famille vient s’y poser.`:'Les quatre pièces maîtresses sont réunies !';
+ put($('rmA'),KS.map(k=>{const n=OPEN[k]-e.done;return`<h4>${FAM[k][0]}${n>0?` · dans ${pl(n,'client')}`:''}</h4><div class="rmr">${FAM[k][2].map((x,i)=>{const y=e.seen.includes(k+(i+1));return`<div class="${y?'':'rmno'}"><span>${pic(k+(i+1))}</span>${y?x:'?'}</div>`}).join('')}</div>`}).join(''));
+ $('rmM').textContent=msg||(e.mg?e.l.some(x=>x)?'Fusionnez à côté d’un carton pour l’ouvrir.':'Chaque objet restauré remplit la malle.':'Glissez un réveil sur l’autre pour les fusionner.');fit();save();idle()}
+/* l’établi s’ajuste à la hauteur de l’écran : la malle reste toujours visible */
+function fit(){if(sec.classList.contains('hide'))return;const B=$('rmB'),D=sec.querySelector('.rmdock'),z=B.getBoundingClientRect().width/B.offsetWidth||1,H=innerHeight/z;sec.classList.toggle('rmc',H<720);
+ const top=(B.getBoundingClientRect().top+scrollY)/z,w=(B.clientWidth-40)/5,rest=D.offsetHeight+($('rmM').offsetHeight+(H<720?8:12))+8;sec.style.setProperty('--ch',Math.max(36,Math.min(w*.9,(H-top-rest-20-25)/6)).toFixed(1)+'px')}
+addEventListener('resize',fit);
+function idle(){clearTimeout(it);it=setTimeout(()=>{if(d||sel>=0||sec.classList.contains('hide')||!$('story').classList.contains('hide'))return;const e=E(),ok=(x,i)=>x&&!e.l[i]&&x[1]<5;for(let i=0;i<N;i++)if(ok(e.b[i],i))for(let j=i+1;j<N;j++)if(e.b[j]===e.b[i]&&!e.l[j]){[i,j].forEach(k=>{cells[k].classList.remove('hint');void cells[k].offsetWidth;cells[k].classList.add('hint')});return}},6000)}
+const know=id=>{if(!E().seen.includes(id))E().seen.push(id)},keep=()=>{undo={e:JSON.stringify(S.et),c:S.coins}};
+function move(a,b){const e=E(),x=e.b[a],y=e.b[b];sel=-1;if(a===b||!x||e.l[a]||e.l[b]){if(e.l[b])msg='Ce carton s’ouvre en fusionnant juste à côté.';return draw()}
+ if(x===y&&x[1]<5){keep();const id=x[0]+(+x[1]+1),nw=!e.seen.includes(id);e.b[a]=0;e.b[b]=id;e.mg++;pop=[b];know(id);msg=(nw?'Nouveau : ':'')+nm(id);let op=0;
+  [b%5?b-1:-1,b%5<4?b+1:-1,b-5,b+5].forEach(j=>{if(j>=0&&j<N&&e.l[j]){e.l[j]=0;know(e.b[j]);pop.push(j);op=1}});
+  const q=392*Math.pow(2,id[1]/6);[1,1.25,1.5].forEach((m,i)=>tone(q*m,.5,'sine',.1,0,i*.08));if(op)tone(190,.14,'triangle',.18,70);buzz(12);
+  if(id[1]==='5'&&!e.vit.includes(id[0])){e.vit.push(id[0]);e.b[b]=0;undo=null;pay(TR);draw();return tresor(id)}
+  draw();return stars(cells[b],nw?16:9)}
+ keep();e.b[a]=y;e.b[b]=x;msg='';pop=[b];tone(190,.12,'triangle',.12,80);draw()}
+function tresor(id){chime();confetti();const n=E().vit.length;trackOnce('rmt'+n,'arriere-boutique/piece-maitresse-'+n,'Arrière-boutique : pièce maîtresse '+n);
+ letterBox(`<div class="head"><span>Pièce maîtresse</span><span>${n} / 4</span></div><div style="text-align:center"><img src="${img(FAM[id[0]][1][4])}" alt="" style="width:min(60vw,220px);height:min(60vw,220px);object-fit:contain"><h3>${nm(id)}</h3></div><div class="body"><p style="text-align:center">La plus belle pièce de la famille « ${FAM[id[0]][0]} ».<br><b>+${TR} 🪙</b>${n===4?'<br>Les quatre pièces maîtresses sont réunies : Huguette serait fière de vous !':''}</p></div><div class="btns"><button class="gold" id="rmOk">L’exposer</button></div>`);$('rmOk').onclick=()=>{click();closeLetter();idle()}}
+function sell(i){const e=E(),id=e.b[i];sel=-1;if(!id||e.l[i])return draw();keep();e.b[i]=0;const p=VAL[id[1]-1];msg=`${nm(id)} : +${pl(p,'pièce')}`;coin();pay(p);draw()}
+function add(id,src){const e=E(),L=e.b.map((x,i)=>x?-1:i).filter(i=>i>=0);sel=-1;if(!L.length)return false;const i=L[rn(L.length)];e.b[i]=id;know(id);undo=null;pop=[i];fly('',mid(src),mid(cells[i]),380,pic(id),60);tone(300,.12,'triangle',.12,480);buzz(8);return true}
+const full=()=>{if(E().b.every(x=>x)){msg='C’est plein : fusionnez, ou glissez un objet sur la caisse.';tone(150,.15,'triangle',.12);draw();return true}return false};
+function vide(){letterBox(`<div class="head"><span>L’arrière-boutique</span><span>La malle</span></div><h3>La malle est vide</h3><div class="body"><p>Chaque objet que vous restaurez en rapporte <b>${GAIN}</b> de plus à fusionner.</p></div><div class="btns"><button class="gold" id="rmGo">Aller restaurer un objet</button><button class="adbtn" id="rmAd">${Ads.lbl()} : ${AD} objets tout de suite</button><button class="ghost" id="rmNo">Fermer</button></div>`);
+ $('rmGo').onclick=()=>{closeLetter();toEtal();goTab('chiner')};$('rmNo').onclick=()=>{click();closeLetter()};$('rmAd').onclick=async()=>{if(busy)return;busy=true;$('rmAd').disabled=true;const ok=await Ads.show('malle');busy=false;closeLetter();if(ok){E().stock+=AD;undo=null;msg=`${AD} objets de plus dans la malle.`;chime();draw()}}}
+$('rmD').onclick=()=>{audio();const e=E();if(full())return;if(e.stock<1)return vide();const r=R0(),c=[[.3,0],[.45,.12],[.45,.3]][e.lvl];e.stock--;msg='';add(pickD()+(r<c[1]?3:r<c[1]+c[0]?2:1),$('rmD'));draw()};
+$('rmH').onclick=async()=>{audio();if(busy||full())return;busy=true;const w=want(),ok=await Ads.show('piece');busy=false;if(!ok||full())return;const id=w[0]+(w[1]-1);add(id,$('rmH'));msg=`${nm(id)} : juste ce qu’il fallait.`;draw()};
+$('rmV').onclick=()=>{audio();if(sel>=0)sell(sel);else{msg='Glissez un objet sur la caisse pour le vendre.';draw()}};
+$('rmU').onclick=()=>{const u=UP[E().lvl];if(!u||S.coins<u)return;audio();S.coins-=u;E().lvl++;undo=null;updateTop();chime();msg='La malle contient maintenant de plus belles pièces.';draw();stars($('rmD'),16)};
+$('rmZ').onclick=()=>{if(!undo)return;S.et=JSON.parse(undo.e);S.coins=undo.c;undo=null;sel=-1;msg='Geste annulé.';click();updateTop();draw()};
+$('rmX').onclick=()=>{click();from==='chiner'?chinerHome():toEtal()};
+tick.forEach((t,k)=>t.onclick=()=>{audio();const e=E(),o=e.o[k],i=e.b.findIndex((x,i)=>x===o.id&&!e.l[i]);if(i<0){msg=`${CLI[o.c]} cherche : ${nm(o.id)}`;return draw()}
+ const p=PAY[o.id[1]-1],a=mid(cells[i]),bef=fams().length;e.b[i]=0;e.done++;e.o[k]=order();sel=-1;undo=null;const f=fams();msg=f.length>bef?`Nouvelle famille dans la malle : ${FAM[f[f.length-1]][0].toLowerCase()} !`:`${CLI[o.c]} vous remercie : +${p} pièces`;fly('',a,mid(t),420,pic(o.id),60);coin();buzz(15);pay(p);if([10,50,100].includes(e.done))trackOnce('rmc'+e.done,'arriere-boutique/clients-'+e.done,'Arrière-boutique : '+e.done+' clients');draw()});
+function tap(i){const e=E();if(sel<0){if(e.l[i])msg='Ce carton s’ouvre en fusionnant juste à côté.';else if(e.b[i]){sel=i;msg=`${nm(e.b[i])} : touchez son jumeau pour fusionner.`}draw()}else if(sel===i){sel=-1;msg='';draw()}else move(sel,i)}
+const at=e=>{const x=document.elementFromPoint(e.clientX,e.clientY);return x&&x.closest('#rmB button,#rmV')};
+function stop(){gh.style.display='none';$('rmV').classList.remove('hot');cells.forEach(c=>c.classList.remove('lift'));d=null}
+$('rmB').addEventListener('pointerdown',e=>{const c=e.target.closest('button');if(!c||d)return;audio();d={i:+c.dataset.i,x:e.clientX,y:e.clientY,p:e.pointerId,on:0}});
+$('rmB').addEventListener('contextmenu',e=>e.preventDefault());
+addEventListener('pointermove',e=>{if(!d||e.pointerId!==d.p||!E().b[d.i]||E().l[d.i])return;
+ if(!d.on){if(Math.hypot(e.clientX-d.x,e.clientY-d.y)<8)return;d.on=1;sel=d.i;draw();cells[d.i].classList.add('lift');gh.innerHTML=pic(E().b[d.i]);gh.style.display='block'}
+ const z=zoom();gh.style.transform=`translate(${e.clientX/z-42}px,${e.clientY/z-60}px)`;$('rmV').classList.toggle('hot',at(e)===$('rmV'))});
+addEventListener('pointerup',e=>{if(!d||e.pointerId!==d.p)return;const i=d.i,on=d.on,t=at(e);stop();if(!on)return tap(i);sel=-1;if(t===$('rmV'))sell(i);else if(t&&+t.dataset.i!==i)move(i,+t.dataset.i);else draw()});
+addEventListener('pointercancel',()=>{if(d){stop();sel=-1;draw()}});
+$('rmB').addEventListener('click',e=>{if(e.detail===0){const c=e.target.closest('button');if(c)tap(+c.dataset.i)}});
+/* --- liens avec le reste du jeu --- */
+function toRemise(){audio();ensure();R=null;sel=-1;undo=null;msg='';$('rmBg').style.backgroundImage=`url(${stageImg(stageOf())})`;show('remise');draw();trackOnce('remise','arriere-boutique/ouverture','Arrière-boutique ouverte');
+ if(!S.etIntro){S.etIntro=1;save();letterBox(`<div class="head"><span>L’arrière-boutique</span><span>Huguette</span></div><h3>La malle aux doubles</h3><div class="body"><p>« Dans l’arrière-boutique, j’ai laissé une malle pleine de doubles. Mettez deux objets identiques ensemble : on en tire toujours un plus beau ! »</p><p>Servez les clients, ouvrez les cartons et réunissez les quatre pièces maîtresses. Chaque objet restauré remplit la malle.</p></div><div class="btns"><button class="gold" id="rmI">Voir la malle</button></div>`);$('rmI').onclick=()=>{click();closeLetter();idle()}}}
+{const _a=afterSale;afterSale=function(){const r=_a.apply(this,arguments);if(open()){ensure();S.et.stock=Math.min(200,S.et.stock+GAIN);save()}return r}}
+/* bouton visible sans descendre : sous l’image de la boutique et sous « Où chiner aujourd’hui ? » ; cadenas tant que ce n’est pas ouvert */
+let from='etal';
+function entry(id,after){let b=$(id);if(!S.notaire){if(b)b.remove();return}const ok=open();if(ok)ensure();
+ if(!b){b=document.createElement('button');b.id=id;b.className='rmBtn';b.onclick=()=>{if(!open())return;from=id==='rmBtnC'?'chiner':'etal';toRemise()}}
+ if(after.nextElementSibling!==b)after.insertAdjacentElement('afterend',b);b.disabled=!ok;const n=NEED_RES-(S.nres||0);
+ put(b,`<img src="${img('malle')}" alt=""><span>${ok?'':'🔒 '}L’arrière-boutique<small>${ok?S.et.stock?pl(S.et.stock,'objet')+' à fusionner':'Restaurez un objet pour remplir la malle':`Fusionnez les trésors : encore ${pl(n,'objet')} à restaurer`}</small></span>`)}
+{const _t=toEtal;toEtal=function(){const r=_t.apply(this,arguments);entry('rmBtn',$('etalScene'));return r}}
+{const _c=chinerHome;chinerHome=function(){const r=_c.apply(this,arguments);entry('rmBtnC',$('chSub'));return r}}
+{const _s=sceneFor;sceneFor=function(){const b=$('rmBtnC');if(b)b.remove();return _s.apply(this,arguments)}}
+window.__RM={open:toRemise,fresh,valid};
+})();
+
+/* ---------- Décor du Nouvel An (26 décembre → 15 janvier) ; Noël revient tout seul du 1er au 25 décembre ---------- */
+function nyOn(){const d=new Date(),m=d.getMonth(),j=d.getDate();return (m===11&&j>=26)||(m===0&&j<=15)}
+{const _ne=noelEtal;noelEtal=function(){const sc=$('etalScene');if(!sc)return;const on=nyOn();let y=$('ny'),bn=$('nyBan');sc.classList.toggle('nouvelan',on);
+ if(!on){if(y)y.remove();if(bn)bn.remove();return _ne()}
+ ['snow','noelBan'].forEach(i=>{const e=$(i);if(e)e.remove()});sc.classList.remove('noel');
+ const d=new Date(),yr=d.getFullYear()+(d.getMonth()===11?1:0);
+ if(!y||y.dataset.y!==String(yr)){if(y)y.remove();y=document.createElement('div');y.id='ny';y.dataset.y=yr;
+  const T=[...'BONNE'],U=[...'ANNÉE'],V=[...String(yr)],L=T.concat('',U,'',V),n=L.length,w=360/n,C=[['#f6d27a','#c98d22','#3a2a08'],['#2f7a6b','#184c41','#ffe9b0'],['#fffaf0','#e4d6b8','#7a5410']];
+  const cy=x=>{const t=(x%120)/120;return 5+13*4*t*(1-t)};let p='M0 5';for(let k=0;k<3;k++)p+=` Q${k*120+60} 31 ${k*120+120} 5`;
+  let i=0;const fl=L.map((c,k)=>{const x=(k+.5)*w,t=cy(x);if(!c)return`<path transform="translate(${x} ${t+9})" d="M0-8 2.300-2.300 8 0 2.300 2.300 0 8-2.300 2.300-8 0-2.300-2.300z" fill="#ffe08a"/>`;const q=k>n-5?0:i++%3,h=w/2-1;return`<g transform="translate(${x} ${t})"><path d="M${-h} 0H${h}V19L0 27 ${-h} 19z" fill="url(#nyg${q})"/><text y="16" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-weight="700" font-size="13.500" fill="${C[q][2]}">${c}</text></g>`}).join('');
+  const col=['#ffd56b','#f2b33d','#fff3cf','#5fae94','#e8c98a'];
+  y.innerHTML=`<svg viewBox="0 0 360 50" role="img" aria-label="Bonne année ${yr}"><defs>${C.map((c,k)=>`<linearGradient id="nyg${k}" x1="0" y1="0" x2="0" y2="1"><stop stop-color="${c[0]}"/><stop offset="1" stop-color="${c[1]}"/></linearGradient>`).join('')}</defs><path d="${p}" fill="none" stroke="#f2d08a" stroke-width="1.500"/>${fl}</svg>`+
+   Array.from({length:24},(_,k)=>`<i style="left:${Math.random()*100}%;width:${4+Math.random()*4}px;height:${7+Math.random()*6}px;background:${col[k%5]};animation-duration:${7+Math.random()*6}s;animation-delay:${-Math.random()*13}s"></i>`).join('');sc.appendChild(y)}
+ if(!bn){bn=document.createElement('div');bn.id='nyBan';bn.className='ledger nyban';sc.parentNode.insertBefore(bn,sc.nextSibling)}
+ const av=d.getMonth()===11,ob=noelOn();
+ bn.innerHTML=`<div class="row"><span class="lbl">${av?'Le réveillon approche':'Bonne année '+yr+' !'}</span><span class="qcount">jusqu’au 15 janvier</span></div><div class="next">${av?'Saint-Chinon accroche ses fanions pour accueillir '+yr+'.':'Tout Saint-Chinon vous souhaite de belles trouvailles.'}${ob?` Des objets de Noël se cachent encore dans les cartons jusqu’au 6 janvier : <b>${noelFound()} / ${NOEL.length}</b> trouvés.`:''}</div>`}}
+{const st=document.createElement('style');st.textContent=`#ny{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:2}#ny svg{position:absolute;left:0;top:0;width:100%;z-index:1;filter:drop-shadow(0 3px 3px rgba(0,0,0,.45))}
+#ny i{position:absolute;top:-16px;border-radius:1px;animation:nyf linear infinite}@keyframes nyf{to{transform:translateY(560px) translateX(26px) rotate3d(1,.6,.3,900deg)}}
+.nouvelan .catsay{top:32%;z-index:4}.nyban{border:2px solid var(--gold);background:linear-gradient(180deg,#fffaf0,#fff)}.nyban .lbl{color:var(--wood2)}@media (prefers-reduced-motion:reduce){#ny i{display:none}}`;document.head.appendChild(st)}
+const APPV='2026-12-27b';
 /* mise à jour automatique de la version web : si une version plus récente est en ligne, on recharge */
 (function(){if(window.Capacitor||!/^https?:/.test(location.protocol))return;try{fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/const APPV='([^']+)'/);if(m&&m[1]!==APPV){let k;try{k=sessionStorage.getItem('mbv')}catch(e){}if(k===m[1])return;try{sessionStorage.setItem('mbv',m[1])}catch(e){}try{save()}catch(e){}location.replace(location.pathname+'?v='+m[1])}}).catch(()=>{})}catch(e){}})();
 window.__V={as:(...a)=>afterSale(...a),dp:(...a)=>drawPick(...a),dcand:(...a)=>drawCandidates(...a),no:()=>newOrder(),rl:()=>renderLedger(),dc:()=>dailyCheck(),loadColl,packS,unpackS,track,needColls,get S(){return S},VILLES,tSt,vAdvance,curTown,home:()=>chinerHome(),travel:()=>travelDlg(),cab:()=>cabinetDlg(),G:VGAMES,etal:()=>toEtal()};
