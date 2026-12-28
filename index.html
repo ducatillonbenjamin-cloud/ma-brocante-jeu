@@ -2,6 +2,12 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
+<script>/* langue : lien ?l=, sinon choix enregistré, sinon langue du téléphone ; une partie déjà commencée reste en français */
+(function(){var me=document.documentElement.lang,K='mb-langue',l=null,s=null,q=(location.search.match(/[?&]l=(fr|en)\b/)||[])[1];
+try{l=localStorage.getItem(K);s=localStorage.getItem('mabrocante_proto_v1')}catch(e){}
+if(q)l=q;if(l!=='fr'&&l!=='en')l=s||/^fr/i.test(navigator.language||'fr')?'fr':'en';
+try{localStorage.setItem(K,l)}catch(e){}
+if(l!==me)location.replace((l==='en'?'en.html':'index.html')+'?l='+l)})()</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Ma Brocante — prototype</title>
 <meta name="claude:search" content="Prototype jouable d'un jeu mobile cosy de restauration d'objets anciens. On choisit un carton au vide-grenier, puis on nettoie, dérouille, recolle, revisse, ravive et polit un objet du doigt avant de découvrir son avant/après et une anecdote. Ambiance brocante chaleureuse, bois et crème, avec un chat de boutique.">
@@ -154,6 +160,7 @@ button.wood{background:var(--wood)}button.gold{background:var(--gold);color:#2e2
 .vmap .vdest{flex-shrink:0}
 .toast{pointer-events:none}
 .buy small.miss{display:block;font-size:11px;font-weight:600;opacity:.85;margin-top:2px}</style>
+<style>.langs{display:flex;gap:8px;justify-content:center;margin-top:14px}.langs button{min-height:44px;padding:8px 16px;font-size:15px;box-shadow:none;background:#fff;color:var(--wood2);border:2px solid #d9d3c8}.langs button[aria-pressed=true]{background:var(--wood);border-color:var(--wood);color:#fff}#intro>.langs{position:absolute;top:max(8px,env(safe-area-inset-top));left:10px;z-index:6;margin:0;gap:6px}#intro>.langs button{min-height:36px;padding:4px 12px;font-size:14px}@media (max-width:640px){#intro .isign{margin-top:calc(56px + env(safe-area-inset-top))}}@media (max-height:640px){#intro .ibottom p{display:none}}.h2l{display:flex;align-items:center;justify-content:space-between;gap:10px}.lpill{min-height:36px;padding:4px 12px;font-size:14px;box-shadow:none;background:#fff;color:var(--wood2);border:2px solid #d9d3c8;flex-shrink:0}.setrow .langs{margin:0;gap:6px;flex-shrink:0}.setrow .langs button{padding:8px 11px;font-size:14px}</style>
 </head>
 <body>
 
@@ -214,7 +221,7 @@ body.on-intro main{max-width:none;padding:0}
 .ibottom .foot{margin-top:14px;font:600 11px Fraunces,serif;letter-spacing:.2em;text-transform:uppercase;color:#bfa57c;opacity:.8}
 @media (prefers-reduced-motion:reduce){#introBg,.isign,#startBtn,.motes i{animation:none}}
 </style>
-<section id="intro" class="hide">
+<section id="intro" class="hide"><div class="langs" role="group" aria-label="Langue"><button data-lang="fr" lang="fr" aria-pressed="true">Français</button><button data-lang="en" lang="en" aria-pressed="false">English</button></div>
   <div id="introBg"></div><div class="motes" id="motes"></div>
   <div class="isign"><span class="ch l"></span><span class="ch r"></span><div class="plank">
     <small>Saint-Chinon-sur-Lys</small>
@@ -248,7 +255,7 @@ body.on-intro main{max-width:none;padding:0}
 .progress{display:flex;gap:10px;align-items:center;margin-top:12px;font-size:13px;color:var(--soft);font-weight:600}.progress .pbar{flex:1;height:10px;border-radius:9px;background:#e8e3da;overflow:hidden}.progress .pbar i{display:block;height:100%;background:var(--gold);border-radius:9px}.progress i{flex:1;height:8px;border-radius:9px;background:#e8e3da}.progress i.on{background:var(--gold)}
 </style>
 <section id="etal" class="hide">
-  <h2>Votre étal</h2>
+  <div class="h2l"><h2>Votre étal</h2><button class="lpill" data-lang="en" lang="en">🌐 English</button></div>
   <p class="sub" id="etalSub">Les objets que vous gardez s'exposent sur la table. Caressez Moustache !</p>
   <div class="scene" id="etalScene">
     <div class="shelf" id="shelf"></div>
@@ -5089,10 +5096,14 @@ function renderTabs(id){const T=$('tabs');if(!T)return;const vis=TABSCR.includes
    const dv=(qOpen(0)&&QUARTIERS.some((q,i)=>qOpen(i)&&q.shops.some(s=>!own(s.id)&&S.coins>=s.price)))||TOOLS.some(t=>!hasTool(t.id)&&S.coins>=t.price)||!!S.vt;
    T.querySelector('[data-tab=etal] .dot').classList.toggle('show',dq&&id!=='etal');T.querySelector('[data-tab=ville] .dot').classList.toggle('show',dv&&id!=='ville')}catch(e){}}
 function goTab(t){audio();click();if(t==='etal')toEtal();else if(t==='chiner')$('chinerBtn').click();else if(t==='ville')toVille();else if(t==='album')$('albumBtn').click();else if(t==='moi')moiDlg()}
+
+/* ---------- Langue ---------- */
+function setLang(l){if(l===document.documentElement.lang)return;try{save()}catch(e){}try{localStorage.setItem('mb-langue',l)}catch(e){}location.replace((l==='en'?'en.html':'index.html')+'?l='+l)}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-lang]');if(b){click();setLang(b.dataset.lang)}});
 function applySettings(){document.body.classList.toggle('big',!!S.big)}
 function setDlg(){const row=(k,t,d,def)=>{const on=S[k]===undefined?def:!!S[k];return `<div class="setrow"><div><b>${t}</b><small>${d}</small></div><button class="sw${on?' on':''}" data-k="${k}" data-def="${def}">${on?'Oui':'Non'}</button></div>`};
   letterBox(`<div class="head"><span>Réglages</span><span>Ma Brocante</span></div><h3>⚙️ Réglages</h3><div class="body">
-  ${row('music','Musique','La petite valse de la boutique',true)}${row('sfx','Bruitages','Frottements, pièces, clochettes',true)}${row('vib','Vibrations','Petites vibrations du téléphone',true)}
+  <div class="setrow"><div><b>Langue</b><small>La partie est gardée</small></div><div class="langs" role="group" aria-label="Langue"><button data-lang="fr" lang="fr" aria-pressed="true">Français</button><button data-lang="en" lang="en" aria-pressed="false">English</button></div></div>${row('music','Musique','La petite valse de la boutique',true)}${row('sfx','Bruitages','Frottements, pièces, clochettes',true)}${row('vib','Vibrations','Petites vibrations du téléphone',true)}
   ${row('easy','Restauration facile','Il faut frotter moins longtemps',false)}${row('big','Texte plus grand','Agrandit tout l’affichage',false)}</div>
   <div class="btns"><button class="ghost" id="setSave">💾 Sauvegarde de la partie</button><button class="ghost" id="setReset" style="color:#b3261e;border-color:#b3261e">🔄 Réinitialiser la partie</button><button class="gold" id="setOk">Fermer</button></div>`);
   document.querySelectorAll('.sw').forEach(b=>b.onclick=()=>{const k=b.dataset.k,cur=S[k]===undefined?b.dataset.def==='true':!!S[k],v=!cur;S[k]=v;save();b.classList.toggle('on',v);b.textContent=v?'Oui':'Non';
@@ -6954,7 +6965,7 @@ function nyOn(){const d=new Date(),m=d.getMonth(),j=d.getDate();return (m===11&&
 {const st=document.createElement('style');st.textContent=`#ny{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:2}#ny svg{position:absolute;left:0;top:0;width:100%;z-index:1;filter:drop-shadow(0 3px 3px rgba(0,0,0,.45))}
 #ny i{position:absolute;top:-16px;border-radius:1px;animation:nyf linear infinite}@keyframes nyf{to{transform:translateY(560px) translateX(26px) rotate3d(1,.6,.3,900deg)}}
 .nouvelan .catsay{top:32%;z-index:4}.nyban{border:2px solid var(--gold);background:linear-gradient(180deg,#fffaf0,#fff)}.nyban .lbl{color:var(--wood2)}@media (prefers-reduced-motion:reduce){#ny i{display:none}}`;document.head.appendChild(st)}
-const APPV='2026-12-27b';
+const APPV='2026-12-29en2';
 /* mise à jour automatique de la version web : si une version plus récente est en ligne, on recharge */
 (function(){if(window.Capacitor||!/^https?:/.test(location.protocol))return;try{fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/const APPV='([^']+)'/);if(m&&m[1]!==APPV){let k;try{k=sessionStorage.getItem('mbv')}catch(e){}if(k===m[1])return;try{sessionStorage.setItem('mbv',m[1])}catch(e){}try{save()}catch(e){}location.replace(location.pathname+'?v='+m[1])}}).catch(()=>{})}catch(e){}})();
 window.__V={as:(...a)=>afterSale(...a),dp:(...a)=>drawPick(...a),dcand:(...a)=>drawCandidates(...a),no:()=>newOrder(),rl:()=>renderLedger(),dc:()=>dailyCheck(),loadColl,packS,unpackS,track,needColls,get S(){return S},VILLES,tSt,vAdvance,curTown,home:()=>chinerHome(),travel:()=>travelDlg(),cab:()=>cabinetDlg(),G:VGAMES,etal:()=>toEtal()};
