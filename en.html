@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <script>/* langue : lien ?l=, sinon choix enregistré, sinon langue du téléphone ; une partie déjà commencée reste en français */
-(function(){var me=document.documentElement.lang,K='mb-langue',l=null,s=null,q=(location.search.match(/[?&]l=(fr|en)\b/)||[])[1];
+(function(){var me=document.documentElement.lang,K='mb-langue',OK=/^(fr|en|de)$/,l=null,s=null,q=(location.search.match(/[?&]l=(fr|en|de)\b/)||[])[1],n=(navigator.language||'fr').slice(0,2).toLowerCase();
 try{l=localStorage.getItem(K);s=localStorage.getItem('mabrocante_proto_v1')}catch(e){}
-if(q)l=q;if(l!=='fr'&&l!=='en')l=s||/^fr/i.test(navigator.language||'fr')?'fr':'en';
+if(q)l=q;if(!OK.test(l||''))l=s?'fr':OK.test(n)?n:'en';
 try{localStorage.setItem(K,l)}catch(e){}
-if(l!==me)location.replace((l==='en'?'en.html':'index.html')+'?l='+l)})()</script>
+if(l!==me)location.replace((l==='fr'?'index':l)+'.html?l='+l)})()</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Ma Brocante</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -160,6 +160,7 @@ button.wood{background:var(--wood)}button.gold{background:var(--gold);color:#2e2
 .toast{pointer-events:none}
 .buy small.miss{display:block;font-size:11px;font-weight:600;opacity:.85;margin-top:2px}</style>
 <style>.langs{display:flex;gap:8px;justify-content:center;margin-top:14px}.langs button{min-height:44px;padding:8px 16px;font-size:15px;box-shadow:none;background:#fff;color:var(--wood2);border:2px solid #d9d3c8}.langs button[aria-pressed=true]{background:var(--wood);border-color:var(--wood);color:#fff}#intro>.langs{position:absolute;top:max(8px,env(safe-area-inset-top));left:10px;z-index:6;margin:0;gap:6px}#intro>.langs button{min-height:36px;padding:4px 12px;font-size:14px}@media (max-width:640px){#intro .isign{margin-top:calc(56px + env(safe-area-inset-top))}}@media (max-height:640px){#intro .ibottom p{display:none}}.h2l{display:flex;align-items:center;justify-content:space-between;gap:10px}.lpill{min-height:36px;padding:4px 12px;font-size:14px;box-shadow:none;background:#fff;color:var(--wood2);border:2px solid #d9d3c8;flex-shrink:0}.setrow .langs{margin:0;gap:6px;flex-shrink:0}.setrow .langs button{padding:8px 11px;font-size:14px}</style>
+<style>.lsel{display:inline-flex;align-items:center;gap:2px;min-height:44px;padding:0 6px 0 12px;font-size:14px;font-weight:800;background:#fff;color:var(--wood2);border:2px solid #d9d3c8;border-radius:12px;flex-shrink:0}.lsel select{font:inherit;color:inherit;background:transparent;border:0;min-height:40px;padding:0 4px;cursor:pointer}@media (max-width:400px){#intro>.langs button{padding:4px 9px;font-size:13px}}</style>
 </head>
 <body>
 
@@ -220,7 +221,7 @@ body.on-intro main{max-width:none;padding:0}
 .ibottom .foot{margin-top:14px;font:600 11px Fraunces,serif;letter-spacing:.2em;text-transform:uppercase;color:#bfa57c;opacity:.8}
 @media (prefers-reduced-motion:reduce){#introBg,.isign,#startBtn,.motes i{animation:none}}
 </style>
-<section id="intro" class="hide"><div class="langs" role="group" aria-label="Language"><button data-lang="fr" lang="fr" aria-pressed="false">Français</button><button data-lang="en" lang="en" aria-pressed="true">English</button></div>
+<section id="intro" class="hide"><div class="langs" role="group" aria-label="Language"><button data-lang="fr" lang="fr" aria-pressed="false">Français</button><button data-lang="en" lang="en" aria-pressed="true">English</button><button data-lang="de" lang="de" aria-pressed="false">Deutsch</button></div>
   <div id="introBg"></div><div class="motes" id="motes"></div>
   <div class="isign"><span class="ch l"></span><span class="ch r"></span><div class="plank">
     <small>Saint-Chinon-sur-Lys</small>
@@ -254,7 +255,7 @@ body.on-intro main{max-width:none;padding:0}
 .progress{display:flex;gap:10px;align-items:center;margin-top:12px;font-size:13px;color:var(--soft);font-weight:600}.progress .pbar{flex:1;height:10px;border-radius:9px;background:#e8e3da;overflow:hidden}.progress .pbar i{display:block;height:100%;background:var(--gold);border-radius:9px}.progress i{flex:1;height:8px;border-radius:9px;background:#e8e3da}.progress i.on{background:var(--gold)}
 </style>
 <section id="etal" class="hide">
-  <div class="h2l"><h2>Your stall</h2><button class="lpill" data-lang="fr" lang="fr">🌐 Français</button></div>
+  <div class="h2l"><h2>Your stall</h2><label class="lsel">🌐 <select data-langsel aria-label="Language"><option value="fr" lang="fr">Français</option><option value="en" lang="en" selected>English</option><option value="de" lang="de">Deutsch</option></select></label></div>
   <p class="sub" id="etalSub">The objects you keep are displayed on the table. Pet Moustache!</p>
   <div class="scene" id="etalScene">
     <div class="shelf" id="shelf"></div>
@@ -5097,12 +5098,13 @@ function renderTabs(id){const T=$('tabs');if(!T)return;const vis=TABSCR.includes
 function goTab(t){audio();click();if(t==='etal')toEtal();else if(t==='chiner')$('chinerBtn').click();else if(t==='ville')toVille();else if(t==='album')$('albumBtn').click();else if(t==='moi')moiDlg()}
 
 /* ---------- Langue ---------- */
-function setLang(l){if(l===document.documentElement.lang)return;try{save()}catch(e){}try{localStorage.setItem('mb-langue',l)}catch(e){}location.replace((l==='en'?'en.html':'index.html')+'?l='+l)}
+function setLang(l){if(l===document.documentElement.lang)return;try{save()}catch(e){}try{localStorage.setItem('mb-langue',l)}catch(e){}location.replace((l==='fr'?'index':l)+'.html?l='+l)}
+document.addEventListener('change',e=>{const s=e.target.closest&&e.target.closest('[data-langsel]');if(s)setLang(s.value)});
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-lang]');if(b){click();setLang(b.dataset.lang)}});
 function applySettings(){document.body.classList.toggle('big',!!S.big)}
 function setDlg(){const row=(k,t,d,def)=>{const on=S[k]===undefined?def:!!S[k];return `<div class="setrow"><div><b>${t}</b><small>${d}</small></div><button class="sw${on?' on':''}" data-k="${k}" data-def="${def}">${on?'Yes':'No'}</button></div>`};
   letterBox(`<div class="head"><span>Settings</span><span>Ma Brocante</span></div><h3>⚙️ Settings</h3><div class="body">
-  <div class="setrow"><div><b>Language</b><small>Your game is kept</small></div><div class="langs" role="group" aria-label="Language"><button data-lang="fr" lang="fr" aria-pressed="false">Français</button><button data-lang="en" lang="en" aria-pressed="true">English</button></div></div>${row('music','Music','The shop’s little waltz',true)}${row('sfx','Sound effects','Rubbing, coins, little bells',true)}${row('vib','Vibration','Small phone vibrations',true)}
+  <div class="setrow"><div><b>Language</b><small>Your game is kept</small></div><label class="lsel">🌐 <select data-langsel aria-label="Language"><option value="fr" lang="fr">Français</option><option value="en" lang="en" selected>English</option><option value="de" lang="de">Deutsch</option></select></label></div>${row('music','Music','The shop’s little waltz',true)}${row('sfx','Sound effects','Rubbing, coins, little bells',true)}${row('vib','Vibration','Small phone vibrations',true)}
   ${row('easy','Easy restoration','Less rubbing needed',false)}${row('big','Larger text','Makes everything bigger',false)}</div>
   <div class="btns"><button class="ghost" id="setSave">💾 Game backup</button><button class="ghost" id="setReset" style="color:#b3261e;border-color:#b3261e">🔄 Reset the game</button><button class="gold" id="setOk">Close</button></div>`);
   document.querySelectorAll('.sw').forEach(b=>b.onclick=()=>{const k=b.dataset.k,cur=S[k]===undefined?b.dataset.def==='true':!!S[k],v=!cur;S[k]=v;save();b.classList.toggle('on',v);b.textContent=v?'Yes':'No';
@@ -5580,7 +5582,7 @@ const _dol=drawObjectLayers;drawObjectLayers=function(g,before){_dol(g,before);i
     if(t==='tache')L.spots.forEach(s=>{const a=before?1:1-s.gone;if(a<=0)return;g.globalAlpha=a;g.fillStyle=s.k<.5?'rgba(70,45,25,.75)':'rgba(40,40,30,.7)';g.beginPath();g.ellipse(s.x,s.y,s.r,s.r*.7,s.k*3,0,Math.PI*2);g.fill();g.globalAlpha=1;if(!before&&!s.gone&&cur===L){g.strokeStyle='rgba(255,230,140,'+(.4+.3*Math.sin(now/200))+')';g.lineWidth=2;g.beginPath();g.arc(s.x,s.y,s.r+6,0,7);g.stroke()}});
     if(t==='etiquette')L.labs.forEach(l=>{if(!before&&l.gone)return;g.save();g.translate(before?l.ox:l.x,before?l.oy:l.y);g.rotate(l.a);g.fillStyle='#f3ead2';g.strokeStyle='#b9a77e';g.lineWidth=2;g.fillRect(-38,-18,76,36);g.strokeRect(-38,-18,76,36);g.fillStyle='#6b4f2a';g.font='700 18px Georgia,serif';g.textAlign='center';g.fillText(l.txt,0,6);g.restore()});
     if(t==='clous')L.nails.forEach(n=>{if(!before&&n.out>=1)return;const lift=before?0:n.out*30;g.fillStyle='#5b3a1e';g.fillRect(n.x-3,n.y-lift-2,6,lift+4);g.fillStyle='#7a4a22';g.beginPath();g.arc(n.x,n.y-lift,9,0,7);g.fill();g.fillStyle='#a8662c';g.beginPath();g.arc(n.x-2,n.y-lift-2,4,0,7);g.fill();if(live&&n.h0){const k=Math.min(1,(now-n.h0)/650);g.strokeStyle='#f2b33d';g.lineWidth=5;g.beginPath();g.arc(n.x,n.y,20,-1.57,-1.57+k*6.28);g.stroke()}});
-    if(t==='huile')L.oils.forEach(o=>{if(before||!o.ok){g.strokeStyle='rgba(120,60,20,.8)';g.lineWidth=3;g.beginPath();g.arc(o.x,o.y,10,0,7);g.stroke();if(live){g.fillStyle='#7a4a22';g.font='700 15px Nunito,sans-serif';g.textAlign='center';g.fillText('couic',o.x,o.y-18+Math.sin(now/120)*2)}}else if(now-o.t<900){const k=(now-o.t)/900;g.fillStyle=`rgba(214,170,40,${1-k})`;g.beginPath();g.arc(o.x,o.y-40+k*40,7,0,7);g.fill()}});
+    if(t==='huile')L.oils.forEach(o=>{if(before||!o.ok){g.strokeStyle='rgba(120,60,20,.8)';g.lineWidth=3;g.beginPath();g.arc(o.x,o.y,10,0,7);g.stroke();if(live){g.fillStyle='#7a4a22';g.font='700 15px Nunito,sans-serif';g.textAlign='center';g.fillText('squeak',o.x,o.y-18+Math.sin(now/120)*2)}}else if(now-o.t<900){const k=(now-o.t)/900;g.fillStyle=`rgba(214,170,40,${1-k})`;g.beginPath();g.arc(o.x,o.y-40+k*40,7,0,7);g.fill()}});
     if(t==='remonter'&&live){g.save();g.translate(L.cx,L.cy);g.strokeStyle='rgba(47,122,107,.35)';g.lineWidth=6;g.setLineDash([10,12]);g.beginPath();g.arc(0,0,170,0,7);g.stroke();g.setLineDash([]);window.__otKey&&__otKey(g,0,0,L.turn);g.restore()}
     if(t==='pinceau'&&(live||before)){const P=L.path;g.save();g.lineCap='round';g.lineJoin='round';
       g.beginPath();P.forEach((p,i)=>i?g.lineTo(p.x,p.y):g.moveTo(p.x,p.y));g.strokeStyle='rgba(255,255,255,.9)';g.lineWidth=16;g.stroke();
@@ -6964,12 +6966,12 @@ function nyOn(){const d=new Date(),m=d.getMonth(),j=d.getDate();return (m===11&&
 {const st=document.createElement('style');st.textContent=`#ny{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:2}#ny svg{position:absolute;left:0;top:0;width:100%;z-index:1;filter:drop-shadow(0 3px 3px rgba(0,0,0,.45))}
 #ny i{position:absolute;top:-16px;border-radius:1px;animation:nyf linear infinite}@keyframes nyf{to{transform:translateY(560px) translateX(26px) rotate3d(1,.6,.3,900deg)}}
 .nouvelan .catsay{top:32%;z-index:4}.nyban{border:2px solid var(--gold);background:linear-gradient(180deg,#fffaf0,#fff)}.nyban .lbl{color:var(--wood2)}@media (prefers-reduced-motion:reduce){#ny i{display:none}}`;document.head.appendChild(st)}
-const APPV='2026-12-30outils';
+const APPV='2026-12-30de';
 /* mise à jour automatique de la version web : si une version plus récente est en ligne, on recharge */
 (function(){if(window.Capacitor||!/^https?:/.test(location.protocol))return;try{fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/const APPV='([^']+)'/);if(m&&m[1]!==APPV){let k;try{k=sessionStorage.getItem('mbv')}catch(e){}if(k===m[1])return;try{sessionStorage.setItem('mbv',m[1])}catch(e){}try{save()}catch(e){}location.replace(location.pathname+'?v='+m[1])}}).catch(()=>{})}catch(e){}})();
 /* ---------- Les vrais outils de l'atelier (v1.5) : posés sur l'établi, ils suivent le doigt ---------- */
 (function(){
-const FR=document.documentElement.lang!=='en',t2=(f,e)=>FR?f:e;
+const LG=document.documentElement.lang,TD={"Dusting brush":"Staubpinsel","Soft bristles lift dust without scratching.":"Die weichen Borsten lösen Staub, ohne zu kratzen.","Boar-bristle brush":"Wildschweinborstenbürste","The cabinetmaker’s brush: dense and faster.":"Die Bürste der Kunsttischler: dicht und schneller.","Brass brush":"Messingbürste","Brass wires strip the rust, not the metal.":"Messingdrähte lösen den Rost, nicht das Metall.","Fine steel wool":"Feine Stahlwolle","Very fine steel threads that clean and polish.":"Hauchfeine Stahlfäden entrosten und polieren.","Chamois leather":"Fensterleder","A very soft leather that shines without streaks.":"Ein sehr weiches Leder: glänzt ohne Streifen.","Color-reviving brush":"Auffrischpinsel","Spreads the product that wakes up faded colors.":"Trägt das Mittel auf, das matte Farben weckt.","Flathead screwdriver":"Schlitzschraubendreher","Steel blade and wooden handle to tighten screws.":"Stahlklinge und Holzgriff zum Festziehen.","Ratchet screwdriver":"Ratschenschraubendreher","Its brass mechanism tightens without letting go.":"Zieht dank Messingratsche ohne Umgreifen fest.","Glue brush":"Leimpinsel","A little warm glue and the pieces hold.":"Etwas warmer Leim, und die Teile halten.","Clamp":"Schraubzwinge","Holds the pieces tight while the glue sets.":"Hält die Teile fest, während der Leim trocknet.","Blower bulb":"Blasebalg","A puff of air chases dust out of corners.":"Ein Luftstoß bläst den Staub aus den Ecken.","Glass spray bottle":"Sprühflasche aus Glas","A fine mist that softens stuck dirt.":"Feiner Nebel, der festen Schmutz aufweicht.","Natural sponge":"Naturschwamm","Barely damp, it soaks up water stains.":"Kaum feucht, nimmt er Wasserflecken auf.","Cotton cloth":"Baumwolltuch","Quick back-and-forth strokes remove grease.":"Schnell hin und her gerieben, löst es Fett.","Ostrich-feather duster":"Staubwedel","Its feathers catch cobwebs.":"Seine Straußenfedern fangen Spinnweben.","Cotton pad":"Wattebausch","Held in tongs, it dabs the grime away.":"In der Zange gehalten, tupft er Schmutz weg.","Paint scraper":"Farbschaber","Its wide blade lifts old paint.":"Seine breite Klinge hebt alte Farbe ab.","Cotton swab":"Wattestäbchen","Removes one stain without touching the rest.":"Löst einen Fleck, ohne den Rest zu berühren.","Beeswax":"Bienenwachs","Rubbed in small circles, it feeds and protects.":"In kleinen Kreisen eingerieben: pflegt und schützt.","Varnish brush":"Lackpinsel","Long, even strokes for a smooth varnish.":"Lange, gleichmäßige Striche für glatten Lack.","Fine brush":"Feiner Pinsel","A painter’s tip for small touch-ups.":"Die Malerspitze für kleine Ausbesserungen.","Pincers":"Kneifzange","Its jaws grip the nail and pull it out.":"Ihre Backen packen den Nagel und ziehen ihn raus.","Oil can":"Ölkännchen","One drop from the spout and nothing squeaks.":"Ein Tropfen aus der Tülle, und nichts quietscht.","Clock key":"Uhrenschlüssel","It winds the spring of the mechanism.":"Er zieht die Feder des Uhrwerks auf.","Flexible spatula":"Biegsamer Spachtel","Slides under a label without harming the surface.":"Gleitet unters Etikett, ohne etwas zu zerkratzen.","Horseshoe magnet":"Hufeisenmagnet","Picks up filings and pins in one pass.":"Sammelt Späne und Nadeln in einem Zug auf.","Expert’s loupe":"Expertenlupe","To find the hallmark that proves the origin.":"Findet die Punze, die die Herkunft beweist.","Wooden mallet":"Holzhammer","Straightens metal without marking it.":"Richtet Metall, ohne Spuren zu hinterlassen.","Your toolbox":"Dein Werkzeugkasten","Buy tools":"Werkzeuge kaufen","You own all 4 tools":"Du hast alle 4 Werkzeuge"," · you can buy one!":" · Kauf möglich!"," · they speed up restoring":" · damit geht es schneller"},t2=(f,e)=>LG==='en'?e:LG==='de'?TD[e]:f;
 /* image, point de contact (0-1), taille, rotation en main, nom, à quoi il sert ; u = outil acheté qui le remplace */
 const O={
  brosse0:[.12,.14,250,-90,t2('Brosse à dépoussiérer','Dusting brush'),t2('Ses poils souples décollent la poussière sans rayer.','Soft bristles lift dust without scratching.')],
