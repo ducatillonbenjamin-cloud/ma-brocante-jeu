@@ -522,7 +522,7 @@ body.big{zoom:1.12}
 .streak{display:flex;gap:6px;justify-content:center;margin:8px 0}.streak span{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#ebe6dc;font-size:13px;font-weight:800}.streak span.on{background:var(--gold)}
 </style>
 
-<script src="assets1.js?v=0.34"></script><script src="assets2.js?v=0.34"></script><script src="assets3.js?v=0.34"></script><script src="assets4.js?v=0.34"></script><script src="assets5.js?v=0.34"></script><script src="assets6.js?v=0.34"></script><script src="assets7.js?v=0.35"></script><script src="assets8.js?v=1"></script><script src="assets9.js?v=1"></script><script src="assets10.js?v=1"></script>
+<script src="assets1.js?v=0.34"></script><script src="assets2.js?v=0.34"></script><script src="assets3.js?v=0.34"></script><script src="assets4.js?v=0.34"></script><script src="assets5.js?v=0.34"></script><script src="assets6.js?v=0.34"></script><script src="assets7.js?v=0.35"></script><script src="assets8.js?v=1"></script><script src="assets9.js?v=1"></script><script src="assets10.js?v=1"></script><script src="assets11.js?v=1"></script>
 <script>
 {
 const ASSETS=window.__A;
@@ -4693,7 +4693,7 @@ function loop(now){
   drawObjectLayers(ctx,false);
   const L=A.steps[A.cur];
   if(L&&L.type==='glue'){L.pieces.filter(p=>!p.placed).forEach(p=>{ctx.save();const r=A.drag&&A.drag.p===p?0:p.rot;ctx.translate(p.x+p.w/2,p.y+p.h/2);ctx.rotate(r);ctx.shadowColor='rgba(0,0,0,.35)';ctx.shadowBlur=10;ctx.shadowOffsetY=4;ctx.drawImage(p.c,-p.w/2,-p.h/2);ctx.restore()})}
-  else{ctx.fillStyle='rgba(110,85,50,.6)';ctx.font='800 26px Nunito,sans-serif';ctx.textAlign='center';ctx.fillText(L?'Restoration bench':'✨ All done ✨',W/2,TRAY+95);ctx.textAlign='start'}
+  else{ctx.fillStyle='rgba(110,85,50,.6)';ctx.font='800 26px Nunito,sans-serif';ctx.textAlign='center';ctx.fillText(L?'':'✨ All done ✨',W/2,TRAY+95);ctx.textAlign='start'}
   if(A.shine>0){const k=(now-A.shine)/1000;if(k>1.2)A.shine=-1;else{ctx.save();ctx.globalCompositeOperation='source-atop';const tmp=mk(),tg=tmp.getContext('2d');tg.drawImage(A.full,0,0);tg.globalCompositeOperation='source-in';const x=-200+k*900;const gr=tg.createLinearGradient(x-90,0,x+90,200);gr.addColorStop(0,'rgba(255,255,255,0)');gr.addColorStop(.5,'rgba(255,255,255,.75)');gr.addColorStop(1,'rgba(255,255,255,0)');tg.fillStyle=gr;tg.fillRect(0,0,OBJ,OBJ);ctx.restore();ctx.drawImage(tmp,0,0)}}
   if(L&&now-A.idle>8000&&$('hand').classList.contains('hide'))showHand(L);
   requestAnimationFrame(loop);
@@ -5581,7 +5581,7 @@ const _dol=drawObjectLayers;drawObjectLayers=function(g,before){_dol(g,before);i
     if(t==='etiquette')L.labs.forEach(l=>{if(!before&&l.gone)return;g.save();g.translate(before?l.ox:l.x,before?l.oy:l.y);g.rotate(l.a);g.fillStyle='#f3ead2';g.strokeStyle='#b9a77e';g.lineWidth=2;g.fillRect(-38,-18,76,36);g.strokeRect(-38,-18,76,36);g.fillStyle='#6b4f2a';g.font='700 18px Georgia,serif';g.textAlign='center';g.fillText(l.txt,0,6);g.restore()});
     if(t==='clous')L.nails.forEach(n=>{if(!before&&n.out>=1)return;const lift=before?0:n.out*30;g.fillStyle='#5b3a1e';g.fillRect(n.x-3,n.y-lift-2,6,lift+4);g.fillStyle='#7a4a22';g.beginPath();g.arc(n.x,n.y-lift,9,0,7);g.fill();g.fillStyle='#a8662c';g.beginPath();g.arc(n.x-2,n.y-lift-2,4,0,7);g.fill();if(live&&n.h0){const k=Math.min(1,(now-n.h0)/650);g.strokeStyle='#f2b33d';g.lineWidth=5;g.beginPath();g.arc(n.x,n.y,20,-1.57,-1.57+k*6.28);g.stroke()}});
     if(t==='huile')L.oils.forEach(o=>{if(before||!o.ok){g.strokeStyle='rgba(120,60,20,.8)';g.lineWidth=3;g.beginPath();g.arc(o.x,o.y,10,0,7);g.stroke();if(live){g.fillStyle='#7a4a22';g.font='700 15px Nunito,sans-serif';g.textAlign='center';g.fillText('couic',o.x,o.y-18+Math.sin(now/120)*2)}}else if(now-o.t<900){const k=(now-o.t)/900;g.fillStyle=`rgba(214,170,40,${1-k})`;g.beginPath();g.arc(o.x,o.y-40+k*40,7,0,7);g.fill()}});
-    if(t==='remonter'&&live){g.save();g.translate(L.cx,L.cy);g.strokeStyle='rgba(47,122,107,.35)';g.lineWidth=6;g.setLineDash([10,12]);g.beginPath();g.arc(0,0,170,0,7);g.stroke();g.setLineDash([]);g.rotate(L.turn);g.fillStyle='#c9a23c';g.fillRect(-6,-60,12,60);g.beginPath();g.ellipse(0,-72,22,14,0,0,7);g.fill();g.restore()}
+    if(t==='remonter'&&live){g.save();g.translate(L.cx,L.cy);g.strokeStyle='rgba(47,122,107,.35)';g.lineWidth=6;g.setLineDash([10,12]);g.beginPath();g.arc(0,0,170,0,7);g.stroke();g.setLineDash([]);window.__otKey&&__otKey(g,0,0,L.turn);g.restore()}
     if(t==='pinceau'&&(live||before)){const P=L.path;g.save();g.lineCap='round';g.lineJoin='round';
       g.beginPath();P.forEach((p,i)=>i?g.lineTo(p.x,p.y):g.moveTo(p.x,p.y));g.strokeStyle='rgba(255,255,255,.9)';g.lineWidth=16;g.stroke();
       g.setLineDash([14,10]);g.strokeStyle='#1f5f56';g.lineWidth=6;g.stroke();g.setLineDash([]);
@@ -5593,7 +5593,7 @@ const _dol=drawObjectLayers;drawObjectLayers=function(g,before){_dol(g,before);i
     if(t==='loupe'&&live){if(!L.seen){const k=(performance.now()/700)%1,d=L.lx>0?Math.hypot(L.lx-L.hm.x,L.ly-L.hm.y):999,a=.35+.35*Math.sin(k*6.28);g.save();g.globalAlpha=Math.max(.15,a);g.fillStyle='#fff3c4';g.font='700 26px serif';g.textAlign='center';g.fillText('✦',L.hm.x,L.hm.y+9);g.restore();if(L.lx>0){g.save();g.beginPath();g.arc(L.lx,L.ly,62,0,7);g.strokeStyle=d<60?'rgba(90,200,120,.95)':d<150?'rgba(240,170,60,.85)':'rgba(255,255,255,.6)';g.lineWidth=6;g.stroke();g.restore()}}if(L.seen){g.fillStyle='#d4a13a';g.font='800 22px Georgia,serif';g.textAlign='center';g.fillText('✦ 1891 ✦',L.hm.x,L.hm.y)}if(L.lx>0){g.save();g.beginPath();g.arc(L.lx,L.ly,52,0,7);g.clip();g.fillStyle='rgba(255,250,225,.25)';g.fillRect(0,0,W,H);if(Math.hypot(L.lx-L.hm.x,L.ly-L.hm.y)<60){g.fillStyle='#a6782a';g.font='700 16px Georgia,serif';g.textAlign='center';g.fillText('hallmark',L.hm.x,L.hm.y)}g.restore();g.strokeStyle='#6b4f2a';g.lineWidth=7;g.beginPath();g.arc(L.lx,L.ly,52,0,7);g.stroke();g.beginPath();g.moveTo(L.lx+37,L.ly+37);g.lineTo(L.lx+80,L.ly+80);g.lineWidth=12;g.stroke()}}
     if(t==='redresser'&&(live||before)){g.fillStyle='rgba(60,40,25,.35)';g.beginPath();g.ellipse(L.dx,L.dy,30,16,0,0,7);g.fill();if(live){const x=W-70,y0=120,h=360;g.fillStyle='#eee';g.fillRect(x,y0,22,h);g.fillStyle='rgba(95,174,148,.85)';g.fillRect(x,y0+h*(1-L.zone[1]),22,h*(L.zone[1]-L.zone[0]));g.fillStyle='#d9573c';g.fillRect(x-6,y0+h*(1-L.v)-3,34,6)}}
   }
-  if(!before&&cur&&cur.type==='aimant'&&A.mag){g.font='44px serif';g.textAlign='center';g.fillText('🧲',A.mag.x,A.mag.y+14)}
+  
   if(!before&&cur&&cur.type==='spray'&&A.hold){const k=(now/60)%1;g.fillStyle='rgba(180,220,240,.35)';for(let i=0;i<10;i++){g.beginPath();g.arc(A.hold.x+rnd(-40,40),A.hold.y+rnd(-40,40),rnd(2,5),0,7);g.fill()}}
 };
 function loupeOk(L){if(L.seen)return;L.seen=1;chime();buzz&&buzz(30);S.coins+=5;save();updateTop();toast('🔍 Hallmark found: the object is genuine! +5 🪙');setTimeout(()=>{if(!L.done&&A&&A.steps[A.cur]===L)stepDone()},700)}
@@ -6964,9 +6964,107 @@ function nyOn(){const d=new Date(),m=d.getMonth(),j=d.getDate();return (m===11&&
 {const st=document.createElement('style');st.textContent=`#ny{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:2}#ny svg{position:absolute;left:0;top:0;width:100%;z-index:1;filter:drop-shadow(0 3px 3px rgba(0,0,0,.45))}
 #ny i{position:absolute;top:-16px;border-radius:1px;animation:nyf linear infinite}@keyframes nyf{to{transform:translateY(560px) translateX(26px) rotate3d(1,.6,.3,900deg)}}
 .nouvelan .catsay{top:32%;z-index:4}.nyban{border:2px solid var(--gold);background:linear-gradient(180deg,#fffaf0,#fff)}.nyban .lbl{color:var(--wood2)}@media (prefers-reduced-motion:reduce){#ny i{display:none}}`;document.head.appendChild(st)}
-const APPV='2026-12-29en2';
+const APPV='2026-12-30outils';
 /* mise à jour automatique de la version web : si une version plus récente est en ligne, on recharge */
 (function(){if(window.Capacitor||!/^https?:/.test(location.protocol))return;try{fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/const APPV='([^']+)'/);if(m&&m[1]!==APPV){let k;try{k=sessionStorage.getItem('mbv')}catch(e){}if(k===m[1])return;try{sessionStorage.setItem('mbv',m[1])}catch(e){}try{save()}catch(e){}location.replace(location.pathname+'?v='+m[1])}}).catch(()=>{})}catch(e){}})();
+/* ---------- Les vrais outils de l'atelier (v1.5) : posés sur l'établi, ils suivent le doigt ---------- */
+(function(){
+const FR=document.documentElement.lang!=='en',t2=(f,e)=>FR?f:e;
+/* image, point de contact (0-1), taille, rotation en main, nom, à quoi il sert ; u = outil acheté qui le remplace */
+const O={
+ brosse0:[.12,.14,250,-90,t2('Brosse à dépoussiérer','Dusting brush'),t2('Ses poils souples décollent la poussière sans rayer.','Soft bristles lift dust without scratching.')],
+ brosse1:[.12,.14,270,-90,t2('Brosse en soie de sanglier','Boar-bristle brush'),t2('La brosse des ébénistes : dense, elle va plus vite.','The cabinetmaker’s brush: dense and faster.')],
+ metal:[.16,.3,260,-90,t2('Brosse en laiton','Brass brush'),t2('Ses fils de laiton arrachent la rouille, pas le métal.','Brass wires strip the rust, not the metal.')],
+ laine:[.5,.5,190,0,t2('Laine d’acier fine','Fine steel wool'),t2('Des fils d’acier très fins qui dérouillent et polissent.','Very fine steel threads that clean and polish.')],
+ chamois:[.5,.5,190,0,t2('Peau de chamois','Chamois leather'),t2('Un cuir très doux pour faire briller sans traces.','A very soft leather that shines without streaks.')],
+ large:[.13,.15,260,-90,t2('Pinceau à raviver','Color-reviving brush'),t2('Il étale le produit qui réveille les couleurs ternies.','Spreads the product that wakes up faded colors.')],
+ tournevis0:[.02,.02,250,-90,t2('Tournevis plat','Flathead screwdriver'),t2('Lame d’acier et manche en bois pour resserrer les vis.','Steel blade and wooden handle to tighten screws.')],
+ tournevis1:[.02,.02,280,-90,t2('Tournevis à cliquet','Ratchet screwdriver'),t2('Son mécanisme en laiton serre sans relâcher la main.','Its brass mechanism tightens without letting go.')],
+ colle:[.06,.06,230,-90,t2('Pinceau à colle','Glue brush'),t2('Un peu de colle chaude, et les morceaux tiennent.','A little warm glue and the pieces hold.')],
+ serre:[.42,.12,220,0,t2('Serre-joint','Clamp'),t2('Il tient les morceaux serrés pendant que la colle prend.','Holds the pieces tight while the glue sets.')],
+ poire:[.02,.02,250,-90,t2('Poire soufflante','Blower bulb'),t2('Un souffle d’air chasse la poussière des recoins.','A puff of air chases dust out of corners.')],
+ spray:[.02,.31,270,0,t2('Vaporisateur en verre','Glass spray bottle'),t2('Une brume fine qui ramollit la saleté collée.','A fine mist that softens stuck dirt.')],
+ eponge:[.5,.5,190,0,t2('Éponge naturelle','Natural sponge'),t2('À peine humide, elle boit les taches d’eau.','Barely damp, it soaks up water stains.')],
+ chiffon:[.4,.4,210,0,t2('Chiffon de coton','Cotton cloth'),t2('En allers-retours rapides, il enlève le gras.','Quick back-and-forth strokes remove grease.')],
+ plumeau:[.25,.25,270,-90,t2('Plumeau en autruche','Ostrich-feather duster'),t2('Ses plumes attrapent les toiles d’araignée.','Its feathers catch cobwebs.')],
+ coton:[.2,.2,250,-90,t2('Tampon de coton','Cotton pad'),t2('Tenu par une pince, il décolle la crasse par petits coups.','Held in tongs, it dabs the grime away.')],
+ grattoir:[.13,.14,260,-90,t2('Grattoir','Paint scraper'),t2('Sa lame large soulève la vieille peinture.','Its wide blade lifts old paint.')],
+ batonnet:[.06,.06,240,-90,t2('Bâtonnet de coton','Cotton swab'),t2('Pour détacher un point précis, sans toucher autour.','Removes one stain without touching the rest.')],
+ cire:[.5,.5,190,0,t2('Cire d’abeille','Beeswax'),t2('Au chiffon, en petits cercles, elle nourrit et protège.','Rubbed in small circles, it feeds and protects.')],
+ vernis:[.12,.14,260,-90,t2('Pinceau à vernis','Varnish brush'),t2('De grands coups réguliers pour un vernis bien lisse.','Long, even strokes for a smooth varnish.')],
+ pinceau:[.01,.01,250,-90,t2('Pinceau fin','Fine brush'),t2('La pointe du peintre, pour les petites retouches.','A painter’s tip for small touch-ups.')],
+ tenaille:[.14,.14,250,-90,t2('Tenaille','Pincers'),t2('Ses mâchoires attrapent le clou et l’arrachent.','Its jaws grip the nail and pull it out.')],
+ burette:[.01,.02,260,-90,t2('Burette à huile','Oil can'),t2('Une goutte au bout du bec, et plus rien ne grince.','One drop from the spout and nothing squeaks.')],
+ cle:[.5,.5,230,0,t2('Clé d’horloger','Clock key'),t2('Elle retend le ressort du mécanisme.','It winds the spring of the mechanism.')],
+ spatule:[.03,.03,250,-90,t2('Spatule souple','Flexible spatula'),t2('Elle se glisse sous l’étiquette sans abîmer le dessous.','Slides under a label without harming the surface.')],
+ aimant:[.5,.5,190,0,t2('Aimant en fer à cheval','Horseshoe magnet'),t2('Il ramasse limaille et épingles d’un seul passage.','Picks up filings and pins in one pass.')],
+ loupe:[.275,.27,205,0,t2('Loupe d’expert','Expert’s loupe'),t2('Pour trouver le poinçon qui prouve l’origine.','To find the hallmark that proves the origin.')],
+ maillet:[.3,.3,250,-90,t2('Maillet en bois','Wooden mallet'),t2('Il redresse le métal sans le marquer.','Straightens metal without marking it.')]};
+const STEP={dust:['brosse0','brosse','brosse1'],color:['large','brosse','brosse1'],rust:['metal','laine','laine'],polish:['chamois','laine','laine'],screw:['tournevis0','tournevis','tournevis1'],glue:['colle','serre','serre'],
+ souffle:['poire'],spray:['spray'],eponge:['eponge'],chiffon:['chiffon'],toile:['plumeau'],tampon:['coton'],grattoir:['grattoir'],tache:['batonnet'],cire:['cire'],vernis:['vernis'],pinceau:['pinceau'],clous:['tenaille'],huile:['burette'],remonter:['cle'],etiquette:['spatule'],aimant:['aimant'],loupe:['loupe'],redresser:['maillet']};
+const SHOPIMG={brosse:'brosse1',tournevis:'tournevis1',serre:'serre',laine:'laine'};
+const src=k=>(window.__A||{})['ot_'+k]||'',IM={};
+function im(k){if(!IM[k]){IM[k]=new Image();IM[k].src=src(k)}return IM[k]}
+function toolOf(type){const s=STEP[type];return s?(s[1]&&hasTool(s[1])?s[2]:s[0]):null}
+const held=k=>k==='cire'?'chiffon':k;               // la boîte de cire reste sur l'établi, on frotte avec le chiffon
+const REST={x:104,y:TRAY+92};                       // place de l'outil posé
+let P=null,down=false,upAt=0,kind=null,pose=null,tilt=0;
+/* carte de l'outil au-dessus de l'objet */
+{const st=document.createElement('style');st.textContent=`#otCard{display:flex;align-items:center;gap:10px;margin:0 0 8px;background:#fff;border:2px solid var(--line);border-radius:14px;padding:6px 10px}#otCard img{width:54px;height:54px;object-fit:contain;flex-shrink:0}#otCard b{display:block;font-size:15px;line-height:1.2;color:var(--wood2)}#otCard #instr{margin:2px 0 0;text-align:left;min-height:0}
+.otse{width:52px;height:52px;object-fit:contain;flex-shrink:0}.otgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}.otgrid button{background:#fff;border:2px solid var(--line);box-shadow:none;color:var(--ink);padding:8px 4px;font-size:13px;line-height:1.15;border-radius:12px;display:flex;flex-direction:column;align-items:center;gap:4px}.otgrid img{width:52px;height:52px;object-fit:contain}.oth{margin:14px 0 0;font-size:16px}`;document.head.appendChild(st)}
+const card=document.createElement('div');card.id='otCard';const ins=$('instr');ins.parentNode.insertBefore(card,ins);
+card.innerHTML='<img alt=""><div><b></b></div>';card.lastChild.appendChild(ins);
+const _en=enterStep;enterStep=function(){const r=_en.apply(this,arguments);const L=A&&A.steps[A.cur];if(L){const k=toolOf(L.type);kind=k;P=null;pose=null;if(k){im(k);im(held(k));card.firstChild.src=src(k);card.querySelector('b').textContent=O[k][4]}}return r};
+/* suivi du doigt */
+work.addEventListener('pointerdown',e=>{if(!A)return;P=pos(e);down=true;tilt=0;
+  const L=A.steps[A.cur];if(L&&L.type==='screw'){const s=L.screws.find(s=>s.t0);if(s)P={x:s.x,y:s.y}}
+  if(L&&L.type==='clous'&&A.nail)P={x:A.nail.x,y:A.nail.y}});
+work.addEventListener('pointermove',e=>{if(!A||!down)return;const p=pos(e);if(P)tilt+=(Math.max(-14,Math.min(14,(p.x-P.x)*.9))-tilt)*.25;const L=A.steps[A.cur];if(L&&(L.type==='screw'||L.type==='clous'))return;P=p});
+const off=()=>{if(down){down=false;upAt=performance.now()}};work.addEventListener('pointerup',off);work.addEventListener('pointercancel',off);
+function paint(g,k,x,y,size,rot,ax,ay,sh){const i=im(k);if(!i.complete||!i.naturalWidth)return;const s=size/Math.max(i.naturalWidth,i.naturalHeight),w=i.naturalWidth*s,h=i.naturalHeight*s;
+  g.save();g.translate(x,y);g.rotate(rot*Math.PI/180);if(sh){g.shadowColor='rgba(50,30,10,.38)';g.shadowBlur=sh;g.shadowOffsetX=4;g.shadowOffsetY=sh*.7}g.drawImage(i,-w*ax,-h*ay,w,h);g.restore()}
+function wrap(g,t,x,y,w,lh){let l='';for(const m of t.split(' ')){const n=l?l+' '+m:m;if(l&&g.measureText(n).width>w){g.fillText(l,x,y);y+=lh;l=m}else l=n}g.fillText(l,x,y)}
+function draw(now){const L=A&&A.steps[A.cur];if(!L||L.done)return;const k=toolOf(L.type);if(!k)return;if(k!==kind){kind=k;pose=null}
+  const g=ctx,t=L.type,o=O[k],h=held(k),q=O[h],glue=t==='glue';
+  /* sur l'établi : l'outil et sa définition */
+  if(!glue){g.save();g.textAlign='left';g.fillStyle='#4a3417';g.font='800 27px Nunito,sans-serif';g.fillText(o[4],214,TRAY+52);g.fillStyle='rgba(74,52,23,.88)';g.font='700 23px Nunito,sans-serif';wrap(g,o[5],214,TRAY+86,400,29);g.restore()}
+  if(t==='remonter'){paint(g,k,REST.x,REST.y,150,0,.5,.5,8);return}      // la clé tourne déjà au centre
+  if(t==='loupe'){if(L.lx>0)paint(g,k,L.lx,L.ly,205,0,q[0],q[1],12);else paint(g,k,REST.x,REST.y,150,0,.5,.5,8);return}
+  const wait={screw:480,clous:400,huile:600,tache:320,souffle:320,tampon:320}[t]||140,on=P&&(down||now-upAt<wait);
+  if(k!==h)paint(g,k,REST.x,REST.y,150,0,.5,.5,8);
+  let T;
+  if(on){let x=P.x,y=P.y,r=(q[3]&&P.y<200?0:q[3])+tilt,off=0;const since=now-upAt;
+    if(t==='spray'){x+=34;y-=70}
+    if(t==='screw'){const s=L.screws.find(s=>s.t0);r+=Math.sin(now/38)*(s?9:0)}
+    if(t==='clous'){const n=L.nails.find(n=>n.h0&&n.out<1);if(n&&down)x+=Math.sin(now/30)*3;const l=L.nails.find(n=>Math.hypot(n.x-P.x,n.y-P.y)<2&&n.out>=1);if(l)y-=34}
+    if(t==='tampon'||t==='souffle')off=down?0:Math.min(26,since*.12);
+    if(t==='huile')off=26;
+    if(t==='redresser')r+=L.v*-18;
+    if(glue){x-=8;y-=6}
+    T={x,y:y-off,s:q[2],r,ax:q[0],ay:q[1]}}
+  else{if(glue&&!pose)return;T=glue?{x:700,y:-60,s:q[2],r:q[3],ax:q[0],ay:q[1]}:k!==h?{x:REST.x+40,y:REST.y-10,s:110,r:0,ax:.5,ay:.5}:{x:REST.x,y:REST.y,s:158,r:0,ax:.5,ay:.5}}
+  if(!pose)pose={...T};else{const f=on?(down?.6:.45):.2;for(const c in T)pose[c]+=(T[c]-pose[c])*f}
+  if(!on)tilt*=.8;
+  const lift=on;
+  if(k!==h&&!on)return;
+  paint(g,h,pose.x,pose.y,pose.s,pose.r,pose.ax,pose.ay,lift?14:8)}
+const _lp=loop;loop=function(now){_lp(now);if(A&&!$('atelier').classList.contains('hide'))try{draw(now)}catch(e){}};
+window.__otKey=(g,x,y,r)=>paint(g,'cle',x,y,210,r*180/Math.PI,.5,.5,12);
+/* Ville : vraies images à la place des émojis, et toute la caisse à outils */
+const _tv=toVille;toVille=function(){const r=_tv.apply(this,arguments);const m=$('villeMap'),b=m.querySelectorAll('.quart')[0];if(!b)return r;b.id='etabli';
+  b.querySelectorAll('.shop').forEach((s,i)=>{const T=TOOLS[i],e=s.querySelector('.se');if(T&&e){const n=document.createElement('img');n.className='otse';n.alt='';n.src=src(SHOPIMG[T.id]);e.replaceWith(n)}});
+  const base=Object.keys(O).filter(k=>!['brosse1','tournevis1','laine','serre'].includes(k));
+  b.insertAdjacentHTML('beforeend',`<h3 class="oth">${t2('Votre caisse à outils','Your toolbox')}</h3><div class="otgrid">${base.map(k=>`<button data-ot="${k}"><img src="${src(k)}" alt="">${O[k][4]}</button>`).join('')}</div>`);
+  b.querySelectorAll('[data-ot]').forEach(x=>x.onclick=()=>{click();const o=O[x.dataset.ot];toast(`<b>${o[4]}</b><br>${o[5]}`,3200)});return r};
+/* accès direct aux achats depuis la boutique */
+function toTools(){audio();click();toVille();const go=()=>{const e=$('etabli');if(e)scrollTo(0,Math.max(0,e.getBoundingClientRect().top+scrollY-70))};go();setTimeout(go,120)}
+const _et=toEtal;toEtal=function(){const r=_et.apply(this,arguments);let b=$('otBtn');if(!S.notaire){if(b)b.remove();return r}
+  if(!b){b=document.createElement('button');b.id='otBtn';b.className='rmBtn';b.onclick=toTools}
+  const a=$('rmBtn')||$('etalScene');if(a.nextElementSibling!==b)a.insertAdjacentElement('afterend',b);const n=(S.tools||[]).length,can=TOOLS.some(t=>!hasTool(t.id)&&S.coins>=t.price);
+  b.innerHTML=`<img src="${src('tournevis1')}" alt=""><span>${t2('Acheter des outils','Buy tools')}<small>${n>=4?t2('Vos 4 outils sont là','You own all 4 tools'):`${n} / 4${can?t2(' · achat possible !',' · you can buy one!'):t2(' · ils accélèrent la restauration',' · they speed up restoring')}`}</small></span>`;return r};
+window.__OT={O,STEP,src};
+})();
+
 window.__V={as:(...a)=>afterSale(...a),dp:(...a)=>drawPick(...a),dcand:(...a)=>drawCandidates(...a),no:()=>newOrder(),rl:()=>renderLedger(),dc:()=>dailyCheck(),loadColl,packS,unpackS,track,needColls,get S(){return S},VILLES,tSt,vAdvance,curTown,home:()=>chinerHome(),travel:()=>travelDlg(),cab:()=>cabinetDlg(),G:VGAMES,etal:()=>toEtal()};
 
 }
